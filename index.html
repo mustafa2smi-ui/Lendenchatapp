@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Lene Den Pro v14</title>
+    <title>Lene Den Pro v15</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -18,7 +18,7 @@
             --text-accent: #00ffcc;
             --num-color: #25d366;
             --input-bg: #2a3942;
-            --border-col: rgba(255,255,255,0.13);
+            --border-col: rgba(255,255,255,0.14);
         }
 
         [data-theme="light"] {
@@ -33,66 +33,77 @@
             --text-accent: #075e54;
             --num-color: #128c7e;
             --input-bg: #ffffff;
-            --border-col: rgba(0,0,0,0.13);
+            --border-col: rgba(0,0,0,0.14);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { height: 100%; width: 100%; overflow: hidden; position: fixed; }
         body { font-family: 'Segoe UI', sans-serif; background-color: var(--app-bg); color: var(--text-main); display: flex; flex-direction: column; transition: background 0.2s; }
 
-        /* COMPACT SLIM TOP HEADER */
-        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 2px 8px rgba(0,0,0,0.35); position: relative; }
-        header { padding: 5px 8px; display: flex; align-items: center; gap: 5px; height: 48px; }
+        /* SYSTEMATIC 2-ROW TOP HEADER */
+        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.35); position: relative; }
+        
+        .hdr-top-row {
+            padding: 7px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 8px; }
 
-        .hdr-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 3px 4px; flex-shrink: 0; }
+        .hdr-btn {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white;
+            font-size: 15px; cursor: pointer; padding: 4px 8px; border-radius: 7px; line-height: 1.2;
+        }
+        .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
         .new-btn {
             background: rgba(0,255,204,0.16); color: #00ffcc; border: 1px solid rgba(0,255,204,0.45);
-            padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
         [data-theme="light"] .new-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
 
-        .cust-inputs-wrap { flex: 1; display: flex; gap: 4px; position: relative; min-width: 0; }
-        .hdr-input {
-            width: 50%; padding: 5px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.12); color: #ffffff; font-size: 12px; outline: none; height: 32px;
-        }
-        .hdr-input::placeholder { color: rgba(255,255,255,0.65); }
-        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.35); }
-
         .type-pill {
-            padding: 4px 7px; border-radius: 12px; font-size: 10px; font-weight: bold; cursor: pointer;
-            border: 1px solid #00ffcc; background: rgba(0,255,204,0.15); color: #00ffcc; flex-shrink: 0;
+            padding: 4px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
+            border: 1px solid #00ffcc; background: rgba(0,255,204,0.15); color: #00ffcc;
         }
-        .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.2); color: #ffb703; }
+        .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.22); color: #ffb703; }
         [data-theme="light"] .type-pill { color: #fff; border-color: #fff; }
         [data-theme="light"] .type-pill.agency { background: #ffb703; color: #111; border-color: #ffb703; }
 
         .bt-btn {
-            background: rgba(255,255,255,0.12); color: #ccc; border: 1px solid rgba(255,255,255,0.25);
-            padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+            background: rgba(255,255,255,0.1); color: #ddd; border: 1px solid rgba(255,255,255,0.2);
+            padding: 4px 7px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
         .bt-btn.connected { background: #25d366; color: #000; border-color: #25d366; }
 
         .pdf-btn {
-            background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b;
-            padding: 4px 7px; border-radius: 12px; font-size: 10px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+            background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b;
+            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
+
+        /* Row 2: Clean Spaced Customer Inputs */
+        .hdr-input-row { padding: 5px 12px 8px; display: flex; gap: 10px; position: relative; }
+        .hdr-input {
+            flex: 1; min-width: 0; padding: 7px 10px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
+            color: #ffffff; font-size: 13px; outline: none;
+        }
+        .hdr-input::placeholder { color: rgba(255,255,255,0.65); }
+        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.35); }
 
         /* MATCH DROPDOWN */
         #match-dropdown {
-            display: none; position: absolute; top: 36px; left: 0; right: 0;
+            display: none; position: absolute; top: 42px; left: 12px; right: 12px;
             background: var(--stats-bg); color: var(--text-main); border: 1px solid var(--border-col);
             border-radius: 8px; max-height: 190px; overflow-y: auto; z-index: 4000;
             box-shadow: 0 8px 20px rgba(0,0,0,0.45);
         }
-        .match-item { padding: 9px 11px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+        .match-item { padding: 10px 12px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
         .match-item:hover { background: rgba(0,168,132,0.18); }
 
-        /* SLIM COMPACT STATS BAR */
-        .stats-bar { display: flex; justify-content: space-around; padding: 4px 4px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); height: 36px; align-items: center; }
-        .stat-item { flex: 1; text-align: center; font-size: 9px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.15; }
+        /* COMPACT STATS BAR */
+        .stats-bar { display: flex; justify-content: space-around; padding: 5px 6px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
+        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.2; }
         .stat-item:last-child { border-right: none; }
-        .stat-item b { display: block; font-size: 13px; }
+        .stat-item b { display: block; font-size: 14px; margin-top: 1px; }
 
         /* CHAT AREA & WATERMARK */
         #chat-wrapper { flex-grow: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
@@ -140,84 +151,106 @@
             border-top: 1px dashed var(--border-col); margin-top: 7px; padding-top: 5px;
             display: flex; justify-content: space-between; align-items: center; font-size: 10px; gap: 8px;
         }
-        .card-actions { display: flex; gap: 11px; align-items: center; }
+        .card-actions { display: flex; gap: 12px; align-items: center; }
         .act-btn { cursor: pointer; font-size: 14px; background: none; border: none; color: var(--text-main); }
 
-        /* FOOTER */
+        /* WHATSAPP-STYLE CLEAN FOOTER WITH THREE-DOT MENU */
         footer {
-            flex-shrink: 0; background: var(--stats-bg); padding: 7px 8px;
-            display: flex; align-items: flex-end; gap: 6px; z-index: 2000; border-top: 1px solid var(--border-col);
+            flex-shrink: 0; background: var(--stats-bg); padding: 8px 10px;
+            display: flex; align-items: flex-end; gap: 8px; z-index: 2000; border-top: 1px solid var(--border-col); position: relative;
         }
-        .foot-pill {
-            background: #0a192f; color: #00ffcc; border: 1px solid #00ffcc; height: 42px; padding: 0 9px;
-            border-radius: 20px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+        .more-dots-btn {
+            background: var(--input-bg); color: var(--text-accent); border: 1px solid var(--border-col);
+            width: 44px; height: 44px; border-radius: 50%; font-size: 20px; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .foot-pill.inv-mode { border-color: #ffb703; color: #ffb703; }
-        [data-theme="light"] .foot-pill { background: #075e54; color: #ffffff; border: none; }
-        [data-theme="light"] .foot-pill.inv-mode { background: #128c7e; color: #ffffff; }
+
+        /* Quick Action Popover above Three-Dot Button */
+        #moreMenuPopover {
+            display: none; position: absolute; bottom: 60px; left: 10px;
+            background: var(--stats-bg); border: 1px solid var(--text-accent); border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5); overflow: hidden; z-index: 4500; min-width: 195px;
+        }
+        #moreMenuPopover.show { display: block; animation: popFade 0.15s ease-out; }
+        @keyframes popFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .pop-item {
+            padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px;
+            font-weight: bold; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-col);
+        }
+        .pop-item:last-child { border-bottom: none; }
+        .pop-item:hover { background: rgba(0,168,132,0.18); }
 
         #chatInput {
-            flex: 1; padding: 10px 12px; border-radius: 20px; border: 1px solid var(--border-col);
-            outline: none; font-size: 14px; min-height: 42px; max-height: 105px; resize: none;
+            flex: 1; padding: 11px 15px; border-radius: 22px; border: 1px solid var(--border-col);
+            outline: none; font-size: 15px; min-height: 44px; max-height: 110px; resize: none;
             background: var(--input-bg); color: var(--text-main); font-family: inherit;
         }
         .send-btn {
-            background: #00a884; color: white; border: none; width: 42px; height: 42px;
-            border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            background: #00a884; color: white; border: none; width: 44px; height: 44px;
+            border-radius: 50%; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
 
-        /* SIDEBAR */
+        /* SIDEBAR WITH INDIVIDUAL DELETE */
         #sidebar { position: fixed; left: -100%; top: 0; width: 85%; max-width: 340px; height: 100%; background: var(--header-bg); z-index: 5000; transition: 0.3s; color: white; display: flex; flex-direction: column; }
         #sidebar.open { left: 0; }
-        .sb-item { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .sb-item { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .sb-info { flex: 1; cursor: pointer; min-width: 0; }
+        .sb-del-btn {
+            background: rgba(255,75,43,0.18); color: #ff6b6b; border: 1px solid rgba(255,75,43,0.4);
+            padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; flex-shrink: 0;
+        }
 
-        /* BOTTOM SLIDE DRAWER (FOR BOTH ENTRY & INVOICE BUILDER) */
+        /* KEYPAD-AWARE BOTTOM SLIDE DRAWERS */
         .sheet-backdrop {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62);
             z-index: 5500; align-items: flex-end; justify-content: center;
         }
         .sheet-backdrop.show { display: flex; }
         .bottom-sheet {
             background: var(--stats-bg); color: var(--text-main); width: 100%; max-width: 500px;
-            border-top-left-radius: 18px; border-top-right-radius: 18px; padding: 14px 16px 18px;
+            border-top-left-radius: 16px; border-top-right-radius: 16px;
             border-top: 2px solid var(--text-accent); box-shadow: 0 -8px 25px rgba(0,0,0,0.5);
-            animation: slideUp 0.22s ease-out; max-height: 85vh; display: flex; flex-direction: column;
+            animation: slideUp 0.2s ease-out; max-height: 92%; display: flex; flex-direction: column; overflow: hidden;
         }
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        
+        .sheet-header { padding: 10px 15px 6px; flex-shrink: 0; }
+        .sheet-handle { width: 38px; height: 4px; background: var(--border-col); border-radius: 4px; margin: 0 auto 8px; }
+        .sheet-scroll-body { padding: 4px 15px 8px; overflow-y: auto; flex: 1; }
+        .sheet-sticky-footer {
+            padding: 8px 15px 12px; background: var(--stats-bg); border-top: 1px solid var(--border-col);
+            flex-shrink: 0; display: flex; gap: 8px;
         }
-        .sheet-handle { width: 40px; height: 4px; background: var(--border-col); border-radius: 4px; margin: 0 auto 10px; }
 
-        .tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
-        .tab-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border-col); background: transparent; color: var(--text-main); font-weight: bold; font-size: 12px; cursor: pointer; }
+        .tab-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .tab-btn { flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--border-col); background: transparent; color: var(--text-main); font-weight: bold; font-size: 12px; cursor: pointer; }
         .tab-btn.active { background: #00a884; color: white; border-color: #00a884; }
 
-        .m-field { margin-bottom: 9px; }
+        .m-field { margin-bottom: 8px; }
         .m-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
         .m-field input, .m-field select {
-            width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-col);
+            width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-col);
             background: var(--input-bg); color: var(--text-main); font-size: 14px; outline: none;
         }
 
         /* INVOICE BUILDER ROWS & QTY CONTROLS */
         .inv-builder-list {
-            max-height: 170px; overflow-y: auto; border: 1px solid var(--border-col);
-            border-radius: 8px; margin-bottom: 10px; background: var(--app-bg);
+            max-height: 115px; overflow-y: auto; border: 1px solid var(--border-col);
+            border-radius: 8px; margin-bottom: 8px; background: var(--app-bg);
         }
         .inv-b-row {
             display: flex; align-items: center; justify-content: space-between; gap: 6px;
-            padding: 7px 9px; border-bottom: 1px solid var(--border-col); font-size: 13px;
+            padding: 6px 8px; border-bottom: 1px solid var(--border-col); font-size: 12px;
         }
         .inv-b-row.active-focus { background: rgba(0, 255, 204, 0.1); border-left: 3px solid var(--text-accent); }
-        .qty-box { display: flex; align-items: center; gap: 5px; }
+        .qty-box { display: flex; align-items: center; gap: 4px; }
         .q-btn {
             width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-col);
             background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 15px; cursor: pointer;
         }
-        .add-row-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: 6px; margin-bottom: 10px; align-items: center; }
+        .add-row-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: 6px; align-items: center; }
         .add-row-grid input {
-            padding: 9px; border-radius: 8px; border: 1px solid var(--border-col);
+            padding: 8px 9px; border-radius: 8px; border: 1px solid var(--border-col);
             background: var(--input-bg); color: var(--text-main); font-size: 13px; outline: none; width: 100%;
         }
 
@@ -248,21 +281,26 @@
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
 
-<!-- COMPACT SLIM TOP HEADER -->
+<!-- SYSTEMATIC 2-ROW TOP HEADER -->
 <div id="top-locked">
-    <header>
-        <button class="hdr-btn" onclick="toggleSidebar()">☰</button>
-        <button class="new-btn" onclick="startNewCustomer()" title="New Khata">+ New</button>
-        <div class="cust-inputs-wrap">
-            <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Name" oninput="onCustomerInput()" autocomplete="off">
-            <input type="tel" id="custMobile" class="hdr-input" maxlength="10" placeholder="Mobile (10)" oninput="onCustomerInput()" autocomplete="off">
-            <div id="match-dropdown"></div>
+    <div class="hdr-top-row">
+        <div class="hdr-left-group">
+            <button class="hdr-btn" onclick="toggleSidebar()" title="Saved List">☰</button>
+            <button class="new-btn" onclick="startNewCustomer()" title="New Khata">+ New</button>
+            <button id="custTypeBtn" class="type-pill" onclick="toggleCustomerType()">General</button>
         </div>
-        <button id="custTypeBtn" class="type-pill" onclick="toggleCustomerType()">General</button>
-        <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Connect Shreyans 58mm">🖨️BT</button>
-        <button class="hdr-btn" onclick="toggleTheme()" style="font-size:15px;">🌓</button>
-        <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
-    </header>
+        <div class="hdr-right-group">
+            <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
+            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Connect Shreyans 58mm">🖨️BT</button>
+            <button class="hdr-btn" onclick="toggleTheme()" title="Theme">🌓</button>
+            <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
+        </div>
+    </div>
+    <div class="hdr-input-row">
+        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off">
+        <input type="tel" id="custMobile" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off">
+        <div id="match-dropdown"></div>
+    </div>
     <div class="stats-bar">
         <div class="stat-item"><span id="lblBill">TOTAL BILL</span><b id="sumBill" style="color:#ff4b2b;">0.00</b></div>
         <div class="stat-item"><span id="lblJama">TOTAL JAMA</span><b id="sumJama" style="color:#25d366;">0.00</b></div>
@@ -276,100 +314,113 @@
     <div id="chat-container"></div>
 </div>
 
-<!-- FOOTER -->
+<!-- WHATSAPP-STYLE FOOTER -->
 <footer>
-    <button class="foot-pill" onclick="openEntrySheet()">+ Entry</button>
-    <button class="foot-pill inv-mode" onclick="openInvoiceBuilder()">🧾 Invoice</button>
+    <div id="moreMenuPopover">
+        <div class="pop-item" onclick="closeMoreMenu(); openEntrySheet();">📝 Receipt / Bill Entry</div>
+        <div class="pop-item" onclick="closeMoreMenu(); openInvoiceBuilder();">🧾 Create Invoice (Qty)</div>
+    </div>
+    <button class="more-dots-btn" id="moreDotsBtn" onclick="toggleMoreMenu()" title="More Options">⋮</button>
     <textarea id="chatInput" placeholder="Quick list: Aalu 5*10..." onkeydown="handleEnter(event)" onblur="handleBlur()"></textarea>
     <button class="send-btn" onclick="processBillingChat()">➤</button>
 </footer>
 
-<!-- BOTTOM SLIDE SHEET 1: RECEIPT & BILL ENTRY -->
+<!-- BOTTOM SLIDE SHEET 1: RECEIPT & BILL ENTRY (STICKY FOOTER FOR KEYPAD) -->
 <div id="entryBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeEntrySheet()">
     <div class="bottom-sheet">
-        <div class="sheet-handle"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <b id="modalTitle">New Parchi Entry</b>
-            <span onclick="closeEntrySheet()" style="font-size:22px; cursor:pointer;">&times;</span>
-        </div>
-        <div class="tab-row">
-            <button class="tab-btn active" id="tabReceipt" onclick="switchEntryTab('receipt')">Receipt (Jama)</button>
-            <button class="tab-btn" id="tabBill" onclick="switchEntryTab('bill')">Bill Entry</button>
-        </div>
-
-        <div id="formReceipt">
-            <div class="m-field">
-                <label id="lblRecAmt">Jama Amount (₹) *</label>
-                <input type="number" id="recAmount" placeholder="Ex: 500">
+        <div class="sheet-header">
+            <div class="sheet-handle"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <b id="modalTitle">New Parchi Entry</b>
+                <span onclick="closeEntrySheet()" style="font-size:22px; cursor:pointer;">&times;</span>
             </div>
-            <div class="m-field">
-                <label>Date & Time</label>
-                <input type="datetime-local" id="recDateTime">
-            </div>
-            <div class="m-field">
-                <label id="lblRecPerson">Receiver / Donor Name *</label>
-                <input type="text" id="recPerson" maxlength="30" placeholder="Kisne jama kiya / liya">
+            <div class="tab-row" style="margin-bottom:2px;">
+                <button class="tab-btn active" id="tabReceipt" onclick="switchEntryTab('receipt')">Receipt (Jama)</button>
+                <button class="tab-btn" id="tabBill" onclick="switchEntryTab('bill')">Bill Entry</button>
             </div>
         </div>
 
-        <div id="formBill" style="display:none;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="sheet-scroll-body">
+            <div id="formReceipt">
                 <div class="m-field">
-                    <label>Bill Number</label>
-                    <input type="text" id="billNo" placeholder="B-101">
+                    <label id="lblRecAmt">Jama Amount (₹) *</label>
+                    <input type="number" id="recAmount" placeholder="Ex: 500">
                 </div>
-                <div class="m-field">
-                    <label>Bill Date</label>
-                    <input type="date" id="billDate">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="m-field">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="recDateTime">
+                    </div>
+                    <div class="m-field">
+                        <label id="lblRecPerson">Receiver / Donor *</label>
+                        <input type="text" id="recPerson" maxlength="30" placeholder="Name">
+                    </div>
                 </div>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <div class="m-field">
-                    <label>Bill Amount (₹) *</label>
-                    <input type="number" id="billAmount" placeholder="Ex: 1200">
+
+            <div id="formBill" style="display:none;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="m-field">
+                        <label>Bill Number</label>
+                        <input type="text" id="billNo" placeholder="B-101">
+                    </div>
+                    <div class="m-field">
+                        <label>Bill Date</label>
+                        <input type="date" id="billDate">
+                    </div>
                 </div>
-                <div class="m-field">
-                    <label>Payment Mode</label>
-                    <select id="billMode">
-                        <option value="Credit">Credit (Udhaar)</option>
-                        <option value="Cash">Cash (Nagad)</option>
-                    </select>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="m-field">
+                        <label>Bill Amount (₹) *</label>
+                        <input type="number" id="billAmount" placeholder="Ex: 1200">
+                    </div>
+                    <div class="m-field">
+                        <label>Payment Mode</label>
+                        <select id="billMode">
+                            <option value="Credit">Credit (Udhaar)</option>
+                            <option value="Cash">Cash (Nagad)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <button onclick="saveSheetEntry()" style="width:100%; padding:11px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; font-size:14px; margin-top:4px; cursor:pointer;">Save Record</button>
+        <div class="sheet-sticky-footer">
+            <button onclick="saveSheetEntry()" style="width:100%; padding:11px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; font-size:14px; cursor:pointer;">✔ Save Record</button>
+        </div>
     </div>
 </div>
 
-<!-- BOTTOM SLIDE SHEET 2: STRUCTURED INVOICE BUILDER (ITEM, PRICE, QTY -/+) -->
+<!-- BOTTOM SLIDE SHEET 2: STRUCTURED INVOICE BUILDER (STICKY BUTTONS ABOVE KEYPAD) -->
 <div id="invBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeInvoiceBuilder()">
     <div class="bottom-sheet">
-        <div class="sheet-handle"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <b id="invSheetTitle">Create Invoice (Items & Qty)</b>
-            <span onclick="closeInvoiceBuilder()" style="font-size:22px; cursor:pointer;">&times;</span>
-        </div>
-
-        <!-- Live Item Rows (Auto-scrolls to newest item) -->
-        <div id="invBuilderList" class="inv-builder-list">
-            <div style="padding:14px; text-align:center; font-size:12px; color:var(--text-muted);">Niche item name aur price daal kar + Add dabayein</div>
-        </div>
-
-        <!-- Add Item Controls -->
-        <div class="add-row-grid">
-            <input type="text" id="ibName" placeholder="Item Name (e.g. Parle G)" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('ibPrice').focus();}">
-            <input type="number" id="ibPrice" placeholder="Price ₹" onkeydown="if(event.key==='Enter'){event.preventDefault(); addBuilderItem();}">
-            <div class="qty-box">
-                <button class="q-btn" type="button" onclick="stepBuilderDraftQty(-1)">-</button>
-                <span id="ibDraftQty" style="min-width:18px; text-align:center; font-weight:bold;">1</span>
-                <button class="q-btn" type="button" onclick="stepBuilderDraftQty(1)">+</button>
+        <div class="sheet-header">
+            <div class="sheet-handle"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <b id="invSheetTitle">Create Invoice (Items & Qty)</b>
+                <span onclick="closeInvoiceBuilder()" style="font-size:22px; cursor:pointer;">&times;</span>
             </div>
         </div>
 
-        <div style="display:flex; gap:8px;">
-            <button type="button" onclick="addBuilderItem()" style="flex:1; padding:10px; background:var(--input-bg); color:var(--text-accent); border:1px solid var(--text-accent); border-radius:8px; font-weight:bold; cursor:pointer;">+ Add Item</button>
-            <button type="button" onclick="saveStructuredInvoice()" style="flex:1.4; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">Save Invoice (₹<span id="ibGrandTotal">0</span>)</button>
+        <div class="sheet-scroll-body">
+            <div id="invBuilderList" class="inv-builder-list">
+                <div style="padding:12px; text-align:center; font-size:12px; color:var(--text-muted);">Item name aur price daal kar + Add dabayein</div>
+            </div>
+
+            <div class="add-row-grid">
+                <input type="text" id="ibName" placeholder="Item Name" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('ibPrice').focus();}">
+                <input type="number" id="ibPrice" placeholder="Rate ₹" onkeydown="if(event.key==='Enter'){event.preventDefault(); addBuilderItem();}">
+                <div class="qty-box">
+                    <button class="q-btn" type="button" onclick="stepBuilderDraftQty(-1)">-</button>
+                    <span id="ibDraftQty" style="min-width:18px; text-align:center; font-weight:bold;">1</span>
+                    <button class="q-btn" type="button" onclick="stepBuilderDraftQty(1)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet-sticky-footer">
+            <button type="button" onclick="addBuilderItem()" style="flex:1; padding:10px; background:var(--input-bg); color:var(--text-accent); border:1px solid var(--text-accent); border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer;">+ Add Item</button>
+            <button type="button" onclick="saveStructuredInvoice()" style="flex:1.4; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer;">Save Invoice (₹<span id="ibGrandTotal">0</span>)</button>
         </div>
     </div>
 </div>
@@ -378,12 +429,15 @@
 <div id="printArea"></div>
 
 <script>
-    let customers = JSON.parse(localStorage.getItem('ld_v14_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v14_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('ld_v15_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('ld_v15_chats')) || {};
     let activeID = null;
-    let selectedCustType = 'General'; // 'General' or 'Agency'
+    let selectedCustType = 'General';
     let currentTab = 'receipt';
     let editIndex = null;
+
+    // Undo History Stack (Max 15 snapshots)
+    let undoStack = [];
 
     // Structured Invoice Builder State
     let builderItems = [];
@@ -395,6 +449,45 @@
 
     const mathRegex = /(\d+(\.\d+)?)\s*([\+\-\*\/])\s*(\d+(\.\d+)?)/;
 
+    // --- UNDO MANAGER ---
+    function pushUndoState() {
+        undoStack.push({
+            customers: JSON.stringify(customers),
+            chats: JSON.stringify(chats),
+            activeID: activeID
+        });
+        if (undoStack.length > 15) undoStack.shift();
+        document.getElementById('undoBtn').disabled = false;
+    }
+
+    function performUndo() {
+        if (undoStack.length === 0) return;
+        const prev = undoStack.pop();
+        customers = JSON.parse(prev.customers);
+        chats = JSON.parse(prev.chats);
+        localStorage.setItem('ld_v15_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
+
+        if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
+            selectCustomer(prev.activeID);
+        } else {
+            activeID = null;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            renderMessages();
+        }
+        renderSidebarList();
+        document.getElementById('undoBtn').disabled = (undoStack.length === 0);
+    }
+
+    // --- THREE-DOT POPOVER MENU ---
+    function toggleMoreMenu() {
+        document.getElementById('moreMenuPopover').classList.toggle('show');
+    }
+    function closeMoreMenu() {
+        document.getElementById('moreMenuPopover').classList.remove('show');
+    }
+
     // --- CUSTOMER TYPE & NEW BUTTON ---
     function toggleCustomerType() {
         selectedCustType = (selectedCustType === 'General') ? 'Agency' : 'General';
@@ -402,8 +495,9 @@
         if (activeID) {
             const c = customers.find(x => x.id === activeID);
             if (c) {
+                pushUndoState();
                 c.type = selectedCustType;
-                localStorage.setItem('ld_v14_cust', JSON.stringify(customers));
+                localStorage.setItem('ld_v15_cust', JSON.stringify(customers));
             }
         }
     }
@@ -461,11 +555,11 @@
         if (!cust) {
             cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('ld_v14_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v15_cust', JSON.stringify(customers));
         } else {
             cust.name = name;
             cust.type = selectedCustType;
-            localStorage.setItem('ld_v14_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v15_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
@@ -535,7 +629,7 @@
         renderMessages();
     }
 
-    // --- SIDEBAR & THEME ---
+    // --- SIDEBAR & INDIVIDUAL DELETE WITH CONFIRMATION ---
     function toggleSidebar() {
         renderSidebarList();
         document.getElementById('sidebar').classList.toggle('open');
@@ -545,14 +639,35 @@
         const q = (document.getElementById('sbSearch').value || '').toLowerCase();
         const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.mobile.includes(q));
         document.getElementById('customerList').innerHTML = filtered.map(c => `
-            <div class="sb-item" onclick="selectCustomer('${c.id}')">
-                <div>
+            <div class="sb-item">
+                <div class="sb-info" onclick="selectCustomer('${c.id}')">
                     <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'General'}</span>
                     <br><small style="opacity:0.75;">${c.mobile}</small>
                 </div>
-                <span>❯</span>
+                <button class="sb-del-btn" onclick="deleteSavedCustomer('${c.id}')" title="Delete Khata">🗑️</button>
             </div>
-        `).join('') || '<div style="padding:15px; opacity:0.6;">No record found</div>';
+        `).join('') || '<div style="padding:15px; opacity:0.6;">No saved khata found</div>';
+    }
+
+    function deleteSavedCustomer(id) {
+        const c = customers.find(x => x.id === id);
+        if (!c) return;
+        const ok = confirm(`Kya aap "${c.name}" (${c.mobile}) aur unka poora khata delete karna chahte hain?`);
+        if (!ok) return;
+
+        pushUndoState();
+        customers = customers.filter(x => x.id !== id);
+        delete chats[id];
+        localStorage.setItem('ld_v15_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
+
+        if (activeID === id) {
+            activeID = null;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            renderMessages();
+        }
+        renderSidebarList();
     }
 
     function toggleTheme() {
@@ -618,6 +733,7 @@
         let text = input.value.trim();
         if (!text) return;
 
+        pushUndoState();
         let total = 0;
         text.split('\n').forEach(l => {
             const nums = l.match(/\d+(\.\d+)?/g);
@@ -647,7 +763,7 @@
             });
         }
 
-        localStorage.setItem('ld_v14_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
         input.value = '';
         renderMessages();
     }
@@ -690,6 +806,10 @@
         }
 
         document.getElementById('entryBackdrop').classList.add('show');
+        setTimeout(() => {
+            if (currentTab === 'receipt') document.getElementById('recAmount').focus();
+            else document.getElementById('billAmount').focus();
+        }, 120);
     }
 
     function closeEntrySheet() {
@@ -716,6 +836,7 @@
             const person = document.getElementById('recPerson').value.trim();
             if (!amt || amt <= 0 || !person) return alert("Amount aur Receiver/Donor Name zaroori hai!");
 
+            pushUndoState();
             const record = { kind: 'receipt', amount: amt, time: dt, person: person, deleted: false, edited: editIndex !== null };
             if (editIndex !== null) chats[cust.id][editIndex] = record;
             else chats[cust.id].push(record);
@@ -726,12 +847,13 @@
             const mode = document.getElementById('billMode').value;
             if (!amt || amt <= 0) return alert("Valid Bill Amount dalein!");
 
+            pushUndoState();
             const record = { kind: 'bill', billNo: bNo, billDate: bDate, amount: amt, mode: mode, time: bDate, deleted: false, edited: editIndex !== null };
             if (editIndex !== null) chats[cust.id][editIndex] = record;
             else chats[cust.id].push(record);
         }
 
-        localStorage.setItem('ld_v14_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
         closeEntrySheet();
         renderMessages();
     }
@@ -778,7 +900,7 @@
         const price = parseFloat(priceEl.value);
 
         if (!name || isNaN(price) || price <= 0) {
-            alert("Item Name aur valid Price dalein!");
+            alert("Item Name aur valid Rate dalein!");
             nameEl.focus();
             return;
         }
@@ -806,7 +928,7 @@
         let grand = 0;
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:14px; text-align:center; font-size:12px; color:var(--text-muted);">Niche item name aur price daal kar + Add dabayein</div>`;
+            listEl.innerHTML = `<div style="padding:12px; text-align:center; font-size:12px; color:var(--text-muted);">Item name aur price daal kar + Add dabayein</div>`;
             document.getElementById('ibGrandTotal').innerText = '0';
             return;
         }
@@ -832,7 +954,6 @@
 
         document.getElementById('ibGrandTotal').innerText = grand.toFixed(2);
 
-        // Auto-scroll to keep latest/active item clearly visible
         if (scrollToBottom) {
             listEl.scrollTop = listEl.scrollHeight;
         }
@@ -843,6 +964,7 @@
         if (!cust) return;
         if (builderItems.length === 0) return alert("Kam se kam 1 item add karein!");
 
+        pushUndoState();
         let total = 0;
         builderItems.forEach(it => total += it.price * it.qty);
 
@@ -867,7 +989,7 @@
             });
         }
 
-        localStorage.setItem('ld_v14_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
         closeInvoiceBuilder();
         renderMessages();
     }
@@ -988,12 +1110,26 @@
         }
     }
 
+    // --- CHAT DELETE WITH CONFIRMATION ---
     function delMsg(i) {
         const cust = getValidCustomer();
         if (!cust) return;
+        const item = chats[cust.id][i];
+        if (!item || item.deleted) return;
+
+        const ok = confirm(`Kya aap Record #${i + 1} (₹${parseFloat(item.amount).toFixed(2)}) ko cancel/delete karna chahte hain?`);
+        if (!ok) return;
+
+        pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('ld_v14_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v15_chats', JSON.stringify(chats));
         renderMessages();
+    }
+
+    // --- BLANK CHECK HELPER ---
+    function hasActiveRecords(custId) {
+        if (!custId || !chats[custId] || chats[custId].length === 0) return false;
+        return chats[custId].some(m => !m.deleted);
     }
 
     // --- SHREYANS 58MM DIRECT WEB BLUETOOTH + BROWSER PRINT FALLBACK ---
@@ -1038,7 +1174,7 @@
 
     async function sendEscPosToPrinter(lines) {
         const encoder = new TextEncoder();
-        const init = new Uint8Array([0x1B, 0x40]); // ESC @ Initialize
+        const init = new Uint8Array([0x1B, 0x40]);
         const feedCut = new Uint8Array([0x0A, 0x0A, 0x0A]);
         const textBytes = encoder.encode(lines.join('\n'));
 
@@ -1047,7 +1183,6 @@
         fullPayload.set(textBytes, init.length);
         fullPayload.set(feedCut, init.length + textBytes.length);
 
-        // Send in 20-byte BLE chunks for Shreyans SRS588 stability
         const chunkSize = 20;
         for (let offset = 0; offset < fullPayload.length; offset += chunkSize) {
             const slice = fullPayload.slice(offset, offset + chunkSize);
@@ -1060,7 +1195,7 @@
     }
 
     function pad58(left, right) {
-        const max = 32; // 58mm paper = 32 chars
+        const max = 32;
         const space = Math.max(1, max - left.length - right.length);
         return left + ' '.repeat(space) + right;
     }
@@ -1068,9 +1203,12 @@
     async function printRecord(i) {
         const cust = getValidCustomer();
         if (!cust) return;
+        if (!hasActiveRecords(cust.id) || !chats[cust.id][i] || chats[cust.id][i].deleted) {
+            alert("Print karne ke liye koi active record nahi hai!");
+            return;
+        }
         const m = chats[cust.id][i];
 
-        // 1. If Shreyans 58mm Bluetooth Printer is connected -> Direct ESC/POS Print
         if (btCharacteristic && btDevice && btDevice.gatt.connected) {
             try {
                 let escLines = [
@@ -1121,7 +1259,6 @@
             }
         }
 
-        // 2. Fallback: Existing 58mm Browser / RawBT / Desktop Print
         const pArea = document.getElementById('printArea');
         let bodyContent = '';
         if (m.kind === 'receipt') {
@@ -1178,6 +1315,10 @@
     function downloadPDF() {
         const cust = getValidCustomer();
         if (!cust) return;
+        if (!hasActiveRecords(cust.id)) {
+            alert("PDF banane ke liye koi active record nahi hai!");
+            return;
+        }
 
         const target = document.getElementById('chat-wrapper');
         const opt = {
@@ -1203,8 +1344,11 @@
     }
 
     document.addEventListener('click', e => {
-        if (!e.target.closest('.cust-inputs-wrap')) {
+        if (!e.target.closest('.hdr-input-row')) {
             document.getElementById('match-dropdown').style.display = 'none';
+        }
+        if (!e.target.closest('#moreDotsBtn') && !e.target.closest('#moreMenuPopover')) {
+            closeMoreMenu();
         }
     });
 </script>
