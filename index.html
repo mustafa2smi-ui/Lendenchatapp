@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Len-Den Pro v12</title>
+    <title>Lene Den Pro</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            /* Default Dark Theme */
             --header-bg: #0a192f;
             --app-bg: #000000;
             --stats-bg: #0d1117;
             --msg-plus: #005c4b;
             --msg-minus: #202c33;
+            --card-paper: #161f26;
             --text-main: #e9edef;
+            --text-muted: #8899af;
             --text-accent: #00ffcc;
             --num-color: #25d366;
             --input-bg: #2a3942;
+            --border-col: rgba(255,255,255,0.12);
         }
 
         [data-theme="light"] {
@@ -25,91 +27,380 @@
             --stats-bg: #ffffff;
             --msg-plus: #dcf8c6;
             --msg-minus: #ffffff;
-            --text-main: #303030;
+            --card-paper: #fffdf7;
+            --text-main: #222222;
+            --text-muted: #666666;
             --text-accent: #075e54;
             --num-color: #128c7e;
             --input-bg: #ffffff;
+            --border-col: rgba(0,0,0,0.12);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { height: 100%; width: 100%; overflow: hidden; position: fixed; }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--app-bg); color: var(--text-main); display: flex; flex-direction: column; transition: 0.3s; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--app-bg); color: var(--text-main); display: flex; flex-direction: column; transition: background 0.2s; }
 
-        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-        header { padding: 10px 15px; display: flex; align-items: center; height: 60px; }
-        
-        .stats-bar { display: flex; justify-content: space-around; padding: 12px 5px; background: var(--stats-bg); border-bottom: 1px solid rgba(128,128,128,0.2); }
-        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; border-right: 1px solid rgba(128,128,128,0.2); }
-        .stat-item b { display: block; font-size: 16px; margin-top: 4px; color: var(--num-color); }
+        /* TOP LOCKED HEADER */
+        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.35); position: relative; }
+        header { padding: 8px 10px; display: flex; align-items: center; gap: 6px; min-height: 60px; }
 
-        #chat-container { flex-grow: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; background-image: radial-gradient(rgba(128,128,128,0.1) 1px, transparent 1px); background-size: 20px 20px; }
+        .cust-inputs-wrap { flex: 1; display: flex; gap: 6px; position: relative; min-width: 0; }
+        .hdr-input {
+            width: 50%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.12); color: #ffffff; font-size: 13px; outline: none;
+        }
+        .hdr-input::placeholder { color: rgba(255,255,255,0.65); }
+        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.3); }
 
-        .message { max-width: 85%; padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); position: relative; white-space: pre-wrap; line-height: 1.5; }
-        .msg-plus { align-self: flex-end; background: var(--msg-plus); border-top-right-radius: 0; }
-        .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 0; }
-        .msg-info { border-top: 1px solid rgba(128,128,128,0.2); margin-top: 8px; padding-top: 5px; display: flex; justify-content: space-between; font-size: 11px; }
+        /* Dropdown for Customer Search Match */
+        #match-dropdown {
+            display: none; position: absolute; top: 42px; left: 0; right: 0;
+            background: var(--stats-bg); color: var(--text-main); border: 1px solid var(--border-col);
+            border-radius: 8px; max-height: 200px; overflow-y: auto; z-index: 4000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .match-item { padding: 10px 12px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; font-size: 13px; }
+        .match-item:hover { background: rgba(0,168,132,0.18); }
 
-        footer { flex-shrink: 0; background: rgba(128,128,128,0.1); padding: 12px; display: flex; align-items: flex-end; gap: 10px; z-index: 2000; }
-        #chatInput { flex: 1; padding: 12px 18px; border-radius: 24px; border: 1px solid rgba(128,128,128,0.3); outline: none; font-size: 16px; min-height: 45px; max-height: 120px; resize: none; background: var(--input-bg); color: var(--text-main); }
-        .send-btn { background: #00a884; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .hdr-btn { background: none; border: none; color: white; font-size: 20px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+        .pdf-btn { background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; padding: 5px 9px; border-radius: 16px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
 
-        .theme-toggle { background: none; border: none; font-size: 20px; cursor: pointer; margin-left: 10px; }
-        #sidebar { position: fixed; left: -100%; top: 0; width: 85%; height: 100%; background: var(--header-bg); z-index: 5000; transition: 0.4s; color: white; }
+        /* STATS BAR */
+        .stats-bar { display: flex; justify-content: space-around; padding: 9px 4px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
+        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); }
+        .stat-item:last-child { border-right: none; }
+        .stat-item b { display: block; font-size: 15px; margin-top: 2px; }
+
+        /* CHAT AREA & WATERMARK */
+        #chat-wrapper { flex-grow: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        #watermark {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-22deg);
+            font-size: 34px; font-weight: 900; letter-spacing: 2px; color: var(--text-main);
+            opacity: 0.07; pointer-events: none; user-select: none; white-space: nowrap; z-index: 1;
+        }
+        #chat-container {
+            flex-grow: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column;
+            background-image: radial-gradient(rgba(128,128,128,0.12) 1px, transparent 1px);
+            background-size: 20px 20px; z-index: 2; -webkit-overflow-scrolling: touch;
+        }
+
+        /* NOTEBOOK STYLE CARDS */
+        .message {
+            max-width: 88%; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px;
+            font-size: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.22); position: relative; line-height: 1.45;
+        }
+        .msg-plus { align-self: flex-end; background: var(--msg-plus); border-top-right-radius: 0; border-left: 4px solid #25d366; }
+        .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 0; border-left: 4px solid #ff4b2b; }
+        .msg-invoice {
+            align-self: flex-start; width: 88%; background: var(--card-paper);
+            border: 1.5px solid var(--text-accent); border-top: 5px solid var(--text-accent); border-radius: 8px;
+        }
+        .msg-deleted { opacity: 0.5; text-decoration: line-through; filter: grayscale(1); }
+
+        .parchi-header {
+            display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;
+            text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 5px; margin-bottom: 6px;
+            border-bottom: 1px dashed var(--border-col); color: var(--text-accent);
+        }
+        .notebook-lines {
+            font-family: 'Courier New', monospace; font-size: 14px; white-space: pre-wrap;
+            background-image: repeating-linear-gradient(transparent, transparent 21px, var(--border-col) 22px);
+            line-height: 22px; padding: 2px 0;
+        }
+        .parchi-meta { font-size: 12px; margin-top: 4px; color: var(--text-muted); }
+
+        .msg-info {
+            border-top: 1px dashed var(--border-col); margin-top: 8px; padding-top: 6px;
+            display: flex; justify-content: space-between; align-items: center; font-size: 11px; gap: 8px;
+        }
+        .card-actions { display: flex; gap: 10px; align-items: center; }
+        .act-btn { cursor: pointer; font-size: 13px; background: none; border: none; color: var(--text-main); }
+
+        /* FOOTER */
+        footer {
+            flex-shrink: 0; background: var(--stats-bg); padding: 8px 10px;
+            display: flex; align-items: flex-end; gap: 7px; z-index: 2000; border-top: 1px solid var(--border-col);
+        }
+        .entry-btn {
+            background: #0a192f; color: #00ffcc; border: 1px solid #00ffcc; height: 45px; padding: 0 11px;
+            border-radius: 22px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+        }
+        [data-theme="light"] .entry-btn { background: #075e54; color: #ffffff; border: none; }
+
+        #chatInput {
+            flex: 1; padding: 10px 14px; border-radius: 22px; border: 1px solid var(--border-col);
+            outline: none; font-size: 15px; min-height: 45px; max-height: 115px; resize: none;
+            background: var(--input-bg); color: var(--text-main); font-family: inherit;
+        }
+        .send-btn {
+            background: #00a884; color: white; border: none; width: 45px; height: 45px;
+            border-radius: 50%; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        /* SIDEBAR */
+        #sidebar { position: fixed; left: -100%; top: 0; width: 85%; max-width: 340px; height: 100%; background: var(--header-bg); z-index: 5000; transition: 0.35s; color: white; display: flex; flex-direction: column; }
         #sidebar.open { left: 0; }
+        .sb-item { padding: 13px 15px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+
+        /* ENTRY MODAL (RECEIPT & BILL) */
+        #entryModal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+            z-index: 6000; align-items: center; justify-content: center; padding: 15px;
+        }
+        #entryModal.show { display: flex; }
+        .modal-card {
+            background: var(--stats-bg); color: var(--text-main); width: 100%; max-width: 380px;
+            border-radius: 14px; padding: 18px; border: 1px solid var(--border-col); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .tab-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--border-col); background: transparent; color: var(--text-main); font-weight: bold; cursor: pointer; }
+        .tab-btn.active { background: #00a884; color: white; border-color: #00a884; }
+        .m-field { margin-bottom: 10px; }
+        .m-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+        .m-field input, .m-field select {
+            width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-col);
+            background: var(--input-bg); color: var(--text-main); font-size: 14px; outline: none;
+        }
+
+        /* PRINT MODAL (58MM THERMAL + DESKTOP) */
+        #printArea { display: none; }
+        @media print {
+            body * { visibility: hidden !important; }
+            #printArea, #printArea * { visibility: visible !important; }
+            #printArea {
+                display: block !important; position: fixed; left: 0; top: 0;
+                width: 58mm; font-family: 'Courier New', monospace; color: #000 !important;
+                background: #fff !important; padding: 4px; font-size: 12px; line-height: 1.35;
+            }
+        }
     </style>
 </head>
 <body>
 
+<!-- SIDEBAR SAVED CUSTOMERS -->
 <div id="sidebar">
-    <div style="padding:25px; border-bottom: 1px solid rgba(255,255,255,0.1);">Customer List <span onclick="toggleSidebar()" style="float:right;">&times;</span></div>
-    <div style="padding:15px;">
-        <input type="text" id="cName" placeholder="Name" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:none;">
-        <button onclick="addNewCustomer()" style="width:100%; padding:10px; background:#00a884; color:white; border:none; border-radius:5px;">+ Add</button>
+    <div style="padding:18px; border-bottom:1px solid rgba(255,255,255,0.15); display:flex; justify-content:space-between; align-items:center;">
+        <b>Saved Customers</b>
+        <span onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;">&times;</span>
     </div>
-    <div id="customerList"></div>
+    <div style="padding:10px;">
+        <input type="text" id="sbSearch" oninput="renderSidebarList()" placeholder="Search name or mobile..." style="width:100%; padding:9px; border-radius:8px; border:none; outline:none;">
+    </div>
+    <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
 
+<!-- TOP LOCKED HEADER -->
 <div id="top-locked">
     <header>
-        <button onclick="toggleSidebar()" style="background:none; border:none; color:white; font-size:24px; margin-right:15px;">☰</button>
-        <div style="flex:1">
-            <div id="headName" style="font-weight:bold;">Len-Den Pro v12</div>
-            <div id="headInfo" style="font-size:11px; opacity:0.8;">Select Customer</div>
+        <button class="hdr-btn" onclick="toggleSidebar()">☰</button>
+        <div class="cust-inputs-wrap">
+            <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off">
+            <input type="tel" id="custMobile" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off">
+            <div id="match-dropdown"></div>
         </div>
-        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
-        <button onclick="downloadPDF()" style="background:transparent; color:white; border:1px solid white; padding:5px 10px; border-radius:20px; font-size:10px; margin-left:10px;">PDF</button>
+        <button class="hdr-btn" onclick="toggleTheme()" title="Theme">🌓</button>
+        <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
     </header>
     <div class="stats-bar">
-        <div class="stat-item">BILL<b id="sumBill" style="color:#ff4b2b;">0</b></div>
-        <div class="stat-item">JAMA<b id="sumJama" style="color:#25d366;">0</b></div>
-        <div class="stat-item">NET<b id="sumNet" style="color:var(--text-accent);">0</b></div>
+        <div class="stat-item">TOTAL BILL<b id="sumBill" style="color:#ff4b2b;">0.00</b></div>
+        <div class="stat-item">TOTAL JAMA<b id="sumJama" style="color:#25d366;">0.00</b></div>
+        <div class="stat-item">NET CREDIT<b id="sumNet" style="color:var(--text-accent);">0.00</b></div>
     </div>
 </div>
 
-<div id="chat-container"></div>
+<!-- CHAT AREA WITH WATERMARK -->
+<div id="chat-wrapper">
+    <div id="watermark">Lene Den Pro</div>
+    <div id="chat-container"></div>
+</div>
 
+<!-- FOOTER -->
 <footer>
-   <textarea id="chatInput" placeholder="Aalu 5*10 or +100..." onkeydown="handleEnter(event)" onblur="handleBlur()"></textarea>
-    <button class="send-btn" onclick="processChat()">➤</button>
+    <button class="entry-btn" onclick="openEntryModal()">+ Entry</button>
+    <textarea id="chatInput" placeholder="Billing: Aalu 5*10 (Enter)..." onkeydown="handleEnter(event)" onblur="handleBlur()"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="processBillingChat()">➤</button>
 </footer>
 
-<script>
-    let customers = JSON.parse(localStorage.getItem('ld_v12_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v12_chats')) || {};
-    let activeID = null;
+<!-- RECEIPT & BILL MODAL -->
+<div id="entryModal">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <b id="modalTitle">New Entry</b>
+            <span onclick="closeEntryModal()" style="font-size:22px; cursor:pointer;">&times;</span>
+        </div>
+        <div class="tab-row">
+            <button class="tab-btn active" id="tabReceipt" onclick="switchEntryTab('receipt')">Receipt (Jama)</button>
+            <button class="tab-btn" id="tabBill" onclick="switchEntryTab('bill')">Bill Entry</button>
+        </div>
 
-    // Universal Math Regex (+, -, *, / sab ke liye)
+        <!-- Receipt Form -->
+        <div id="formReceipt">
+            <div class="m-field">
+                <label>Jama Amount (₹) *</label>
+                <input type="number" id="recAmount" placeholder="Ex: 500">
+            </div>
+            <div class="m-field">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="recDateTime">
+            </div>
+            <div class="m-field">
+                <label>Receiver / Donor Name *</label>
+                <input type="text" id="recPerson" maxlength="30" placeholder="Kisne jama kiya / liya">
+            </div>
+        </div>
+
+        <!-- Bill Form -->
+        <div id="formBill" style="display:none;">
+            <div class="m-field">
+                <label>Bill Number</label>
+                <input type="text" id="billNo" placeholder="Ex: BILL-101">
+            </div>
+            <div class="m-field">
+                <label>Bill Date</label>
+                <input type="date" id="billDate">
+            </div>
+            <div class="m-field">
+                <label>Bill Amount (₹) *</label>
+                <input type="number" id="billAmount" placeholder="Ex: 1200">
+            </div>
+            <div class="m-field">
+                <label>Payment Mode</label>
+                <select id="billMode">
+                    <option value="Credit">Credit (Udhaar)</option>
+                    <option value="Cash">Cash (Nagad Jama)</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="saveModalEntry()" style="width:100%; padding:11px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; font-size:15px; margin-top:6px; cursor:pointer;">Save Record</button>
+    </div>
+</div>
+
+<!-- HIDDEN 58MM PRINT CONTAINER -->
+<div id="printArea"></div>
+
+<script>
+    let customers = JSON.parse(localStorage.getItem('ld_v13_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('ld_v13_chats')) || {};
+    let activeID = null;
+    let currentTab = 'receipt';
+    let editIndex = null;
+
     const mathRegex = /(\d+(\.\d+)?)\s*([\+\-\*\/])\s*(\d+(\.\d+)?)/;
 
-    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
-    
+    // --- VALIDATION GUARD ---
+    function getValidCustomer() {
+        const nameEl = document.getElementById('custName');
+        const mobEl = document.getElementById('custMobile');
+        const name = nameEl.value.trim().replace(/[^a-zA-Z\s.]/g, '');
+        nameEl.value = name;
+        const mobile = mobEl.value.replace(/\D/g, '').slice(0, 10);
+        mobEl.value = mobile;
+
+        if (name.length < 2 || mobile.length !== 10) {
+            alert("Pehle valid Customer Name (min 2 letters) aur 10-digit Mobile Number dalein!");
+            return null;
+        }
+
+        // Auto-find or Auto-create customer
+        let cust = customers.find(c => c.mobile === mobile);
+        if (!cust) {
+            cust = { id: 'C_' + mobile, name: name, mobile: mobile };
+            customers.push(cust);
+            localStorage.setItem('ld_v13_cust', JSON.stringify(customers));
+        } else if (cust.name !== name) {
+            cust.name = name;
+            localStorage.setItem('ld_v13_cust', JSON.stringify(customers));
+        }
+        activeID = cust.id;
+        return cust;
+    }
+
+    // --- HEADER SEARCH & MATCHING ---
+    function onCustomerInput() {
+        const nameVal = document.getElementById('custName').value.trim().toLowerCase();
+        const mobVal = document.getElementById('custMobile').value.replace(/\D/g, '');
+        document.getElementById('custMobile').value = mobVal;
+
+        const dd = document.getElementById('match-dropdown');
+
+        // Exact 10-digit mobile match -> auto load history
+        if (mobVal.length === 10) {
+            const exact = customers.find(c => c.mobile === mobVal);
+            if (exact) {
+                activeID = exact.id;
+                if (!document.getElementById('custName').value.trim()) {
+                    document.getElementById('custName').value = exact.name;
+                }
+                dd.style.display = 'none';
+                renderMessages();
+                return;
+            }
+        }
+
+        if (!nameVal && !mobVal) {
+            dd.style.display = 'none';
+            activeID = null;
+            renderMessages();
+            return;
+        }
+
+        const matches = customers.filter(c =>
+            (nameVal && c.name.toLowerCase().includes(nameVal)) ||
+            (mobVal && c.mobile.includes(mobVal))
+        );
+
+        if (matches.length > 0) {
+            dd.innerHTML = matches.map(c => `
+                <div class="match-item" onclick="selectCustomer('${c.id}')">
+                    <b>${escapeHTML(c.name)}</b>
+                    <span style="color:var(--text-accent);">${c.mobile}</span>
+                </div>
+            `).join('');
+            dd.style.display = 'block';
+        } else {
+            dd.style.display = 'none';
+            activeID = null;
+            renderMessages();
+        }
+    }
+
+    function selectCustomer(id) {
+        const c = customers.find(x => x.id === id);
+        if (!c) return;
+        activeID = c.id;
+        document.getElementById('custName').value = c.name;
+        document.getElementById('custMobile').value = c.mobile;
+        document.getElementById('match-dropdown').style.display = 'none';
+        document.getElementById('sidebar').classList.remove('open');
+        editIndex = null;
+        renderMessages();
+    }
+
+    // --- SIDEBAR & THEME ---
+    function toggleSidebar() {
+        renderSidebarList();
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function renderSidebarList() {
+        const q = (document.getElementById('sbSearch').value || '').toLowerCase();
+        const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.mobile.includes(q));
+        document.getElementById('customerList').innerHTML = filtered.map(c => `
+            <div class="sb-item" onclick="selectCustomer('${c.id}')">
+                <div><b>${escapeHTML(c.name)}</b><br><small style="opacity:0.75;">${c.mobile}</small></div>
+                <span>❯</span>
+            </div>
+        `).join('') || '<div style="padding:15px; opacity:0.6;">No customer found</div>';
+    }
+
     function toggleTheme() {
         const body = document.body;
-        const currentTheme = body.getAttribute('data-theme');
-        if (currentTheme === 'light') body.removeAttribute('data-theme');
+        if (body.getAttribute('data-theme') === 'light') body.removeAttribute('data-theme');
         else body.setAttribute('data-theme', 'light');
     }
 
+    // --- MULTILINE BILLING / INVOICE INPUT ---
     function handleBlur() {
         const el = document.getElementById('chatInput');
         const lines = el.value.split('\n');
@@ -120,7 +411,7 @@
                 try {
                     let match = line.match(mathRegex);
                     return `${line} = ${eval(match[0])}`;
-                } catch(e) { return line; }
+                } catch (e) { return line; }
             }
             return line;
         });
@@ -147,7 +438,7 @@
                     el.value = text.substring(0, lineStart) + newLineText + '\n' + text.substring(lineEnd);
                     let newPos = lineStart + newLineText.length + 1;
                     el.setSelectionRange(newPos, newPos);
-                } catch(err) { addNewLine(el, start, text); }
+                } catch (err) { addNewLine(el, start, text); }
             } else { addNewLine(el, start, text); }
         }
     }
@@ -157,76 +448,315 @@
         el.setSelectionRange(start + 1, start + 1);
     }
 
-    function addNewCustomer() {
-        const name = document.getElementById('cName').value;
-        if(!name) return;
-        const id = 'C' + Date.now();
-        customers.push({ id, name });
-        localStorage.setItem('ld_v12_cust', JSON.stringify(customers));
-        renderCustList();
-    }
+    function processBillingChat() {
+        const cust = getValidCustomer();
+        if (!cust) return;
 
-    function renderCustList() {
-        document.getElementById('customerList').innerHTML = customers.map(c => `<div onclick="selectCust('${c.id}')" style="padding:15px; border-bottom:1px solid rgba(128,128,128,0.2);">${c.name}</div>`).join('');
-    }
-
-    function selectCust(id) {
-        activeID = id;
-        const c = customers.find(x => x.id === id);
-        document.getElementById('headName').innerText = c.name;
-        toggleSidebar();
-        renderMessages();
-    }
-
-    function processChat() {
-        if(!activeID) return;
+        handleBlur(); // Ensure last line math is evaluated
         const input = document.getElementById('chatInput');
         let text = input.value.trim();
-        if(!text) return;
-        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        if(!chats[activeID]) chats[activeID] = [];
-        chats[activeID].push({ text, time, deleted: false });
-        localStorage.setItem('ld_v12_chats', JSON.stringify(chats));
+        if (!text) return;
+
+        let total = 0;
+        text.split('\n').forEach(l => {
+            const nums = l.match(/\d+(\.\d+)?/g);
+            if (nums) total += parseFloat(nums[nums.length - 1]);
+        });
+
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        if (!chats[cust.id]) chats[cust.id] = [];
+
+        if (editIndex !== null) {
+            chats[cust.id][editIndex].text = text;
+            chats[cust.id][editIndex].amount = total;
+            chats[cust.id][editIndex].edited = true;
+            editIndex = null;
+        } else {
+            const invNo = 'INV-' + (chats[cust.id].length + 101);
+            chats[cust.id].push({
+                kind: 'invoice',
+                invNo: invNo,
+                text: text,
+                amount: total,
+                time: timeStr,
+                deleted: false,
+                edited: false
+            });
+        }
+
+        localStorage.setItem('ld_v13_chats', JSON.stringify(chats));
         input.value = '';
         renderMessages();
     }
 
+    // --- ENTRY MODAL (RECEIPT & BILL) ---
+    function openEntryModal(idx = null) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+
+        editIndex = idx;
+        const now = new Date();
+        const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        const todayDate = localISO.slice(0, 10);
+
+        document.getElementById('recDateTime').value = localISO;
+        document.getElementById('billDate').value = todayDate;
+        const nextBill = 'B-' + ((chats[cust.id] ? chats[cust.id].length : 0) + 101);
+        document.getElementById('billNo').value = nextBill;
+        document.getElementById('recAmount').value = '';
+        document.getElementById('recPerson').value = '';
+        document.getElementById('billAmount').value = '';
+        document.getElementById('billMode').value = 'Credit';
+
+        if (idx !== null) {
+            const item = chats[cust.id][idx];
+            document.getElementById('modalTitle').innerText = 'Edit Entry';
+            if (item.kind === 'receipt') {
+                switchEntryTab('receipt');
+                document.getElementById('recAmount').value = item.amount;
+                document.getElementById('recPerson').value = item.person;
+            } else if (item.kind === 'bill') {
+                switchEntryTab('bill');
+                document.getElementById('billNo').value = item.billNo;
+                document.getElementById('billDate').value = item.billDate;
+                document.getElementById('billAmount').value = item.amount;
+                document.getElementById('billMode').value = item.mode;
+            }
+        } else {
+            document.getElementById('modalTitle').innerText = 'New Parchi Entry';
+            switchEntryTab('receipt');
+        }
+
+        document.getElementById('entryModal').classList.add('show');
+    }
+
+    function closeEntryModal() {
+        document.getElementById('entryModal').classList.remove('show');
+        editIndex = null;
+    }
+
+    function switchEntryTab(tab) {
+        currentTab = tab;
+        document.getElementById('tabReceipt').classList.toggle('active', tab === 'receipt');
+        document.getElementById('tabBill').classList.toggle('active', tab === 'bill');
+        document.getElementById('formReceipt').style.display = tab === 'receipt' ? 'block' : 'none';
+        document.getElementById('formBill').style.display = tab === 'bill' ? 'block' : 'none';
+    }
+
+    function saveModalEntry() {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        if (!chats[cust.id]) chats[cust.id] = [];
+
+        if (currentTab === 'receipt') {
+            const amt = parseFloat(document.getElementById('recAmount').value);
+            const dt = document.getElementById('recDateTime').value.replace('T', ' ');
+            const person = document.getElementById('recPerson').value.trim();
+            if (!amt || amt <= 0 || !person) return alert("Amount aur Receiver/Donor Name zaroori hai!");
+
+            const record = { kind: 'receipt', amount: amt, time: dt, person: person, deleted: false, edited: editIndex !== null };
+            if (editIndex !== null) chats[cust.id][editIndex] = record;
+            else chats[cust.id].push(record);
+        } else {
+            const bNo = document.getElementById('billNo').value.trim() || 'B-101';
+            const bDate = document.getElementById('billDate').value;
+            const amt = parseFloat(document.getElementById('billAmount').value);
+            const mode = document.getElementById('billMode').value;
+            if (!amt || amt <= 0) return alert("Valid Bill Amount dalein!");
+
+            const record = { kind: 'bill', billNo: bNo, billDate: bDate, amount: amt, mode: mode, time: bDate, deleted: false, edited: editIndex !== null };
+            if (editIndex !== null) chats[cust.id][editIndex] = record;
+            else chats[cust.id].push(record);
+        }
+
+        localStorage.setItem('ld_v13_chats', JSON.stringify(chats));
+        closeEntryModal();
+        renderMessages();
+    }
+
+    // --- RENDER NOTEBOOK CARDS ---
     function renderMessages() {
         const box = document.getElementById('chat-container');
         box.innerHTML = '';
-        let b = 0, j = 0;
-        if(chats[activeID]) {
+        let totalBill = 0, totalJama = 0;
+
+        if (activeID && chats[activeID]) {
             chats[activeID].forEach((m, i) => {
-                const isJama = m.text.startsWith('+');
-                let total = 0;
-                m.text.split('\n').forEach(l => {
-                    const nums = l.match(/\d+(\.\d+)?/g);
-                    if(nums) total += parseFloat(nums[nums.length-1]);
-                });
-                if(!m.deleted) { if(isJama) j += total; else b += total; }
+                const amt = parseFloat(m.amount) || 0;
+
+                if (!m.deleted) {
+                    if (m.kind === 'receipt') {
+                        totalJama += amt;
+                    } else if (m.kind === 'bill') {
+                        totalBill += amt;
+                        if (m.mode === 'Cash') totalJama += amt;
+                    } else {
+                        totalBill += amt;
+                    }
+                }
+
                 const div = document.createElement('div');
-                div.className = `message ${isJama ? 'msg-plus' : 'msg-minus'} ${m.deleted ? 'msg-deleted' : ''}`;
-                div.innerHTML = `<div class="content"></div><div class="msg-info"><b style="color:var(--num-color)">₹${total.toFixed(2)}</b><span>${m.time} | <span onclick="delMsg(${i})" style="color:#ff4b2b; cursor:pointer;">🗑️</span></span></div>`;
-                div.querySelector('.content').textContent = m.text;
+                const delClass = m.deleted ? 'msg-deleted' : '';
+                const editTag = m.edited ? ' <span style="font-size:10px; opacity:0.75;">(Edited)</span>' : '';
+
+                if (m.kind === 'receipt') {
+                    div.className = `message msg-plus ${delClass}`;
+                    div.innerHTML = `
+                        <div class="parchi-header"><span>✔ JAMA RECEIPT</span><span>${escapeHTML(m.time)}</span></div>
+                        <div style="font-size:18px; font-weight:bold; color:var(--num-color);">₹ ${amt.toFixed(2)}</div>
+                        <div class="parchi-meta">By/To: <b>${escapeHTML(m.person)}</b>${editTag}</div>
+                        ${renderCardFooter(i, m.deleted)}
+                    `;
+                } else if (m.kind === 'bill') {
+                    const isCash = m.mode === 'Cash';
+                    div.className = `message ${isCash ? 'msg-plus' : 'msg-minus'} ${delClass}`;
+                    div.innerHTML = `
+                        <div class="parchi-header"><span>📄 BILL #${escapeHTML(m.billNo)}</span><span>${escapeHTML(m.billDate)}</span></div>
+                        <div style="font-size:18px; font-weight:bold;">₹ ${amt.toFixed(2)} <span style="font-size:12px; padding:2px 6px; border-radius:4px; background:rgba(128,128,128,0.2);">${m.mode}</span></div>
+                        <div class="parchi-meta">Ledger Entry${editTag}</div>
+                        ${renderCardFooter(i, m.deleted)}
+                    `;
+                } else {
+                    div.className = `message msg-invoice ${delClass}`;
+                    div.innerHTML = `
+                        <div class="parchi-header"><span>📒 ESTIMATE / INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
+                        <div class="notebook-lines"></div>
+                        <div style="margin-top:6px; font-weight:bold; color:var(--num-color); font-size:15px;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
+                        ${renderCardFooter(i, m.deleted)}
+                    `;
+                    div.querySelector('.notebook-lines').textContent = m.text;
+                }
                 box.appendChild(div);
             });
         }
-        document.getElementById('sumBill').innerText = b.toFixed(2);
-        document.getElementById('sumJama').innerText = j.toFixed(2);
-        document.getElementById('sumNet').innerText = (j - b).toFixed(2);
+
+        document.getElementById('sumBill').innerText = totalBill.toFixed(2);
+        document.getElementById('sumJama').innerText = totalJama.toFixed(2);
+        document.getElementById('sumNet').innerText = (totalJama - totalBill).toFixed(2);
         box.scrollTop = box.scrollHeight;
     }
 
-    function delMsg(i) { chats[activeID][i].deleted = true; localStorage.setItem('ld_v12_chats', JSON.stringify(chats)); renderMessages(); }
-    function downloadPDF() { html2pdf().from(document.getElementById('chat-container')).set({ margin: 0.2, filename: 'Bill.pdf' }).save(); }
-    
+    function renderCardFooter(i, isDeleted) {
+        if (isDeleted) {
+            return `<div class="msg-info"><span style="color:#ff4b2b; font-weight:bold;">✖ CANCELLED RECORD</span></div>`;
+        }
+        return `
+            <div class="msg-info">
+                <span style="opacity:0.75;">Record #${i + 1}</span>
+                <div class="card-actions">
+                    <button class="act-btn" onclick="editRecord(${i})" title="Edit">✏️</button>
+                    <button class="act-btn" onclick="printRecord(${i})" title="Print 58mm/Desktop">🖨️</button>
+                    <button class="act-btn" onclick="delMsg(${i})" style="color:#ff4b2b;" title="Delete">🗑️</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- EDIT, DELETE, PRINT & PDF ---
+    function editRecord(i) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        const item = chats[cust.id][i];
+        if (!item || item.deleted) return;
+
+        if (item.kind === 'invoice') {
+            editIndex = i;
+            const inp = document.getElementById('chatInput');
+            inp.value = item.text;
+            inp.focus();
+        } else {
+            openEntryModal(i);
+        }
+    }
+
+    function delMsg(i) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        chats[cust.id][i].deleted = true;
+        localStorage.setItem('ld_v13_chats', JSON.stringify(chats));
+        renderMessages();
+    }
+
+    function printRecord(i) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        const m = chats[cust.id][i];
+        const pArea = document.getElementById('printArea');
+
+        let bodyContent = '';
+        if (m.kind === 'receipt') {
+            bodyContent = `
+                <div><b>TYPE: JAMA RECEIPT</b></div>
+                <div>Date: ${escapeHTML(m.time)}</div>
+                <div>By/To: ${escapeHTML(m.person)}</div>
+                <hr style="border-top:1px dashed #000; margin:4px 0;">
+                <div style="font-size:15px;"><b>JAMA: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+            `;
+        } else if (m.kind === 'bill') {
+            bodyContent = `
+                <div><b>BILL NO: ${escapeHTML(m.billNo)}</b></div>
+                <div>Date: ${escapeHTML(m.billDate)}</div>
+                <div>Mode: ${escapeHTML(m.mode)}</div>
+                <hr style="border-top:1px dashed #000; margin:4px 0;">
+                <div style="font-size:15px;"><b>AMOUNT: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+            `;
+        } else {
+            bodyContent = `
+                <div><b>INVOICE: ${escapeHTML(m.invNo || '')}</b></div>
+                <div>Date: ${escapeHTML(m.time)}</div>
+                <hr style="border-top:1px dashed #000; margin:4px 0;">
+                <pre style="font-family:inherit; white-space:pre-wrap;">${escapeHTML(m.text)}</pre>
+                <hr style="border-top:1px dashed #000; margin:4px 0;">
+                <div style="font-size:15px;"><b>TOTAL: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+            `;
+        }
+
+        pArea.innerHTML = `
+            <div style="text-align:center; font-weight:bold; font-size:14px;">LENE DEN PRO</div>
+            <div style="text-align:center; font-size:11px;">Customer: ${escapeHTML(cust.name)}</div>
+            <div style="text-align:center; font-size:11px;">Mob: ${cust.mobile}</div>
+            <hr style="border-top:1px dashed #000; margin:5px 0;">
+            ${bodyContent}
+            <hr style="border-top:1px dashed #000; margin:5px 0;">
+            <div style="text-align:center; font-size:10px;">Thank You!</div>
+        `;
+        window.print();
+    }
+
+    function downloadPDF() {
+        const cust = getValidCustomer();
+        if (!cust) return;
+
+        const target = document.getElementById('chat-wrapper');
+        const opt = {
+            margin: 0.2,
+            filename: `${cust.name}_${cust.mobile}_Khata.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().from(target).set(opt).save();
+    }
+
+    function escapeHTML(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    // VisualViewport keyboard lock
     if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', () => {
             document.body.style.height = window.visualViewport.height + 'px';
-            setTimeout(() => { document.getElementById('chat-container').scrollTop = 999999; }, 200);
+            setTimeout(() => { document.getElementById('chat-container').scrollTop = 999999; }, 150);
         });
     }
-    renderCustList();
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.cust-inputs-wrap')) {
+            document.getElementById('match-dropdown').style.display = 'none';
+        }
+    });
 </script>
 </body>
 </html>
