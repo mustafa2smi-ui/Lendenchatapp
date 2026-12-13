@@ -20,7 +20,7 @@
             --text-accent: #00ffcc;
             --num-color: #25d366;
             --input-bg: #202c33;
-            --border-col: rgba(255,255,255,0.14);
+            --border-col: rgba(255,255,255,0.16);
         }
 
         [data-theme="light"] {
@@ -37,7 +37,7 @@
             --text-accent: #075e54;
             --num-color: #128c7e;
             --input-bg: #ffffff;
-            --border-col: rgba(0,0,0,0.14);
+            --border-col: rgba(0,0,0,0.16);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -229,19 +229,26 @@
         .mode-panel {
             display: none; flex-direction: column; width: 100%;
             background: var(--input-bg); border: 1.5px solid var(--text-accent);
-            border-radius: 12px; padding: 7px 9px; gap: 6px;
+            border-radius: 12px; padding: 6px 8px; gap: 5px;
         }
         .mode-panel.active { display: flex; }
 
         .mode-bar-top {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
             font-size: 11px; font-weight: bold; color: var(--text-accent);
-            border-bottom: 1px dashed var(--border-col); padding-bottom: 3px;
+            border-bottom: 1px dashed var(--border-col); padding-bottom: 4px;
         }
         .mode-close {
-            background: rgba(255,75,43,0.2); color: #ff6b6b; border: none;
-            padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;
+            background: rgba(255,75,43,0.22); color: #ff6b6b; border: 1px solid rgba(255,75,43,0.4);
+            padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0;
         }
+
+        /* Corner % Tax/Disc Pill inside Invoice Top Bar */
+        .pct-corner-btn {
+            background: rgba(255,183,3,0.18); color: #ffb703; border: 1px solid #ffb703;
+            padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+        }
+        .pct-corner-btn.active { background: #ffb703; color: #000; }
 
         .inline-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
         .inline-grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 5px; }
@@ -251,14 +258,14 @@
         }
         .m-inp:focus { border-color: var(--text-accent); }
 
-        /* Invoice Item List */
+        /* Compact Keypad-Safe Invoice List (102px) */
         .inv-mini-list {
-            max-height: 135px; overflow-y: auto; background: var(--app-bg);
+            max-height: 102px; overflow-y: auto; background: var(--app-bg);
             border: 1px solid var(--border-col); border-radius: 7px;
         }
         .inv-mini-row {
             display: flex; align-items: center;
-            padding: 4px 5px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 4px;
+            padding: 3px 5px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 4px;
         }
         .inv-mini-row.latest { background: rgba(0,255,204,0.08); border-left: 3px solid var(--text-accent); }
         
@@ -282,7 +289,7 @@
             background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 13px; cursor: pointer;
         }
         .qty-direct-inp {
-            width: 32px; height: 22px; text-align: center; font-weight: bold; font-size: 12px;
+            width: 30px; height: 22px; text-align: center; font-weight: bold; font-size: 12px;
             background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-col);
             border-radius: 4px; outline: none;
         }
@@ -291,14 +298,21 @@
         .inv-entry-row {
             display: grid; grid-template-columns: 1.7fr 0.95fr auto auto; gap: 5px; align-items: center;
         }
-        .mini-add-btn {
-            background: var(--header-bg); color: var(--text-accent); border: 1px solid var(--text-accent);
-            padding: 6px 8px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer;
-        }
 
-        .tax-disc-row {
-            display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 5px; align-items: center;
+        /* High-Contrast Visible Secondary Button (+ Add / + Add Line) */
+        .secondary-action-btn {
+            background: var(--app-bg); color: var(--text-accent); border: 1.5px solid var(--text-accent);
+            padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer;
+            white-space: nowrap; flex-shrink: 0;
         }
+        .secondary-action-btn:active { opacity: 0.8; }
+
+        /* Collapsible Tax/Disc Drawer inside Invoice */
+        .tax-disc-row {
+            display: none; grid-template-columns: 1fr 1fr 0.9fr; gap: 5px; align-items: center;
+            padding-top: 2px;
+        }
+        .tax-disc-row.show { display: grid; }
         .mini-tag-inp {
             display: flex; align-items: center; background: var(--app-bg); border: 1px solid var(--border-col);
             border-radius: 7px; padding: 3px 6px; gap: 4px; font-size: 11px; color: var(--text-muted);
@@ -308,25 +322,29 @@
             font-size: 12px; font-weight: bold; outline: none; min-width: 0;
         }
 
-        /* $ Order Editable Preview List */
+        /* $ Order Editable Preview List with Per-Row Copy Button */
         .ord-preview-list {
-            max-height: 115px; overflow-y: auto; background: var(--app-bg);
+            max-height: 105px; overflow-y: auto; background: var(--app-bg);
             border: 1px solid var(--border-col); border-radius: 7px; padding: 3px;
         }
         .ord-edit-row {
-            display: flex; align-items: center; gap: 5px; padding: 3px 4px;
+            display: flex; align-items: center; gap: 4px; padding: 3px 4px;
             border-bottom: 1px dashed var(--border-col);
         }
         .ord-edit-row input {
-            flex: 1; background: transparent; border: none; color: var(--text-main);
+            flex: 1; min-width: 0; background: transparent; border: none; color: var(--text-main);
             font-size: 13px; outline: none; padding: 2px 4px;
         }
         .ord-edit-row input:focus { background: var(--input-bg); border-radius: 4px; }
+        .ord-mini-btn {
+            background: var(--input-bg); border: 1px solid var(--border-col); color: var(--text-main);
+            padding: 2px 6px; border-radius: 5px; font-size: 11px; cursor: pointer; flex-shrink: 0;
+        }
 
         .mode-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
         .mode-submit-btn {
-            flex: 1; background: #00a884; color: white; border: none; padding: 7px 10px;
-            border-radius: 18px; font-size: 13px; font-weight: bold; cursor: pointer;
+            flex: 1; background: #008f72; color: #ffffff; border: 1px solid #25d366; padding: 7px 12px;
+            border-radius: 18px; font-size: 13px; font-weight: bold; cursor: pointer; text-align: center;
         }
 
         /* SIDEBAR */
@@ -339,7 +357,7 @@
             padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; flex-shrink: 0;
         }
 
-        /* MODALS (SHOP PROFILE & STATEMENT SETUP) */
+        /* MODALS */
         .center-modal {
             display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
             z-index: 6000; align-items: center; justify-content: center; padding: 14px;
@@ -463,28 +481,31 @@
             <button type="button" class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
         </div>
 
-        <!-- MODE @ : FAST AUTO-ROW INVOICE BUILDER -->
+        <!-- MODE @ : SIMPLE NON-TECHNICAL INVOICE BUILDER -->
         <div id="modeInvoicePanel" class="mode-panel">
             <div class="mode-bar-top">
-                <span id="invModeTitle">🧾 @ INVOICE</span>
-                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+                <input type="text" id="ibWalkinName" class="m-inp" maxlength="30" placeholder="Customer Name (Optional)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" style="padding:4px 7px; font-size:12px;">
+                <span id="invPartyBadge" style="display:none; font-size:12px;"></span>
+                <button type="button" id="pctToggleBtn" class="pct-corner-btn" onclick="toggleTaxDiscRow()" title="Discount & GST">%</button>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕</button>
             </div>
-            <!-- Optional Customer Name for General Walk-in Bills -->
-            <input type="text" id="ibWalkinName" class="m-inp" maxlength="30" placeholder="Bill Customer Name (Optional)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()">
             
             <div id="invMiniList" class="inv-mini-list"></div>
+
+            <!-- 3 Simple Controls: Item Name -> Rate (Enter adds & loops back to Item Name) -> Qty -->
             <div class="inv-entry-row">
-                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvNameEnter(event)">
-                <input type="text" id="ibPrice" class="m-inp" placeholder="Rate (Enter)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvPriceEnter(event)">
+                <input type="text" id="ibName" class="m-inp" placeholder="Item Name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvNameEnter(event)">
+                <input type="text" id="ibPrice" class="m-inp" placeholder="Rate ₹" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvPriceEnter(event)">
                 <div class="qty-ctrl">
                     <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
                     <input type="text" id="ibDraftQty" class="qty-direct-inp" value="1" autocomplete="off" data-lpignore="true" oninput="onDraftQtyTyped(this)">
                     <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(1)">+</button>
                 </div>
-                <button type="button" class="mini-add-btn" onpointerdown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
+                <button type="button" class="secondary-action-btn" onpointerdown="event.preventDefault()" onclick="addInvoiceItem()">+ Add</button>
             </div>
-            <!-- Discount & GST -->
-            <div class="tax-disc-row">
+
+            <!-- Hidden until '%' corner pill is tapped -->
+            <div id="taxDiscRow" class="tax-disc-row">
                 <div class="mini-tag-inp">
                     <span>Disc:</span>
                     <input type="text" id="ibDiscVal" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal(); saveDraftSession();">
@@ -501,22 +522,23 @@
                     Sub: ₹<span id="ibSubTotal">0</span>
                 </div>
             </div>
+
             <div class="mode-action-row">
-                <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Net: ₹<span id="ibGrandTotal">0.00</span></span>
-                <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save & Send Invoice ➤</button>
+                <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Total: ₹<span id="ibGrandTotal">0.00</span></span>
+                <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save Bill ➤</button>
             </div>
         </div>
 
-        <!-- MODE $ : ORDER LIST MAKER (Smart 2-Letter Merge + Editable List + Print) -->
+        <!-- MODE $ : ORDER LIST MAKER (With Per-Row Copy + High-Contrast Add Line) -->
         <div id="modeOrderPanel" class="mode-panel">
             <div class="mode-bar-top">
-                <span>📋 $ ORDER LIST (Tap any line to edit)</span>
+                <span>📋 $ ORDER LIST (Tap 📋 to copy line)</span>
                 <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
             <input type="text" id="ordRawInput" class="m-inp" placeholder="Type items: tamatar dhanipatti parle g bread milk wala..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" oninput="parseOrderRawText()">
             <div id="ordPreviewList" class="ord-preview-list"></div>
             <div class="mode-action-row">
-                <button type="button" class="mini-add-btn" onclick="addBlankOrderLine()">+ Line</button>
+                <button type="button" class="secondary-action-btn" onclick="addBlankOrderLine()">+ Add Line</button>
                 <button type="button" class="mode-submit-btn" onclick="submitOrderMode()">Save Order List ➤</button>
             </div>
         </div>
@@ -524,7 +546,7 @@
         <!-- MODE = : LIVE EXPRESSION CALCULATOR -->
         <div id="modeCalcPanel" class="mode-panel">
             <div class="mode-bar-top">
-                <span>🧮 = LIVE CALCULATOR (Note only)</span>
+                <span>🧮 = LIVE CALCULATOR</span>
                 <span id="calcLiveResult" style="font-size:14px; color:var(--num-color);">= 0.00</span>
                 <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
@@ -632,8 +654,8 @@
 
 <script>
     const GENERAL_ID = 'C_GENERAL_WALKIN';
-    let customers = JSON.parse(localStorage.getItem('mc_v20_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('mc_v20_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('mc_v21_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('mc_v21_chats')) || {};
     let activeID = GENERAL_ID;
     let selectedCustType = 'General'; // 'General' | 'Dear Customer' | 'Agency/Party'
     let editIndex = null;
@@ -673,9 +695,9 @@
         alert("Shop details saved!");
     }
 
-    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v20_paper') || '58mm';
+    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v21_paper') || '58mm';
     function savePaperPreference() {
-        localStorage.setItem('mc_v20_paper', document.getElementById('paperSizeSelect').value);
+        localStorage.setItem('mc_v21_paper', document.getElementById('paperSizeSelect').value);
     }
 
     // --- THREE DOTS MENU ---
@@ -710,11 +732,11 @@
             ibGstPct: document.getElementById('ibGstPct').value,
             theme: document.body.getAttribute('data-theme') || 'dark'
         };
-        localStorage.setItem('mc_v20_session', JSON.stringify(session));
+        localStorage.setItem('mc_v21_session', JSON.stringify(session));
     }
 
     function restoreLastSession() {
-        const raw = localStorage.getItem('mc_v20_session');
+        const raw = localStorage.getItem('mc_v21_session');
         if (!raw) {
             updateTypeUI();
             renderMessages();
@@ -724,7 +746,7 @@
             const s = JSON.parse(raw);
             if (s.theme === 'light') document.body.setAttribute('data-theme', 'light');
             selectedCustType = s.selectedCustType || 'General';
-            activeID = s.activeID || GENERAL_ID;
+            activeID = s.activeID || (selectedCustType === 'General' ? GENERAL_ID : null);
             document.getElementById('custName').value = s.custName || '';
             document.getElementById('custMobile').value = s.custMobile || '';
             document.getElementById('chatInput').value = s.chatInput || '';
@@ -812,6 +834,13 @@
         });
     }
 
+    function toggleTaxDiscRow() {
+        const row = document.getElementById('taxDiscRow');
+        const btn = document.getElementById('pctToggleBtn');
+        const isShown = row.classList.toggle('show');
+        btn.classList.toggle('active', isShown);
+    }
+
     function activateInvoiceMode(idx = null) {
         const cust = getValidCustomer();
         if (!cust) { resetToDefaultBox(); return; }
@@ -824,19 +853,33 @@
         document.getElementById('ibDiscVal').value = '';
         document.getElementById('ibDiscType').value = 'rs';
         document.getElementById('ibGstPct').value = '';
-        document.getElementById('ibWalkinName').style.display = (selectedCustType === 'General') ? 'block' : 'none';
-        document.getElementById('ibWalkinName').value = '';
+        document.getElementById('taxDiscRow').classList.remove('show');
+        document.getElementById('pctToggleBtn').classList.remove('active');
+
+        const walkInp = document.getElementById('ibWalkinName');
+        const partyBadge = document.getElementById('invPartyBadge');
+        if (selectedCustType === 'General') {
+            walkInp.style.display = 'block';
+            walkInp.value = '';
+            partyBadge.style.display = 'none';
+        } else {
+            walkInp.style.display = 'none';
+            partyBadge.style.display = 'inline';
+            partyBadge.innerText = `🧾 ${cust.name}`;
+        }
 
         if (idx !== null && chats[cust.id][idx].kind === 'structured_invoice') {
             const inv = chats[cust.id][idx];
-            document.getElementById('invModeTitle').innerText = `✏️ EDIT INVOICE (${inv.invNo})`;
             builderItems = JSON.parse(JSON.stringify(inv.items));
             document.getElementById('ibDiscVal').value = inv.discVal || '';
             document.getElementById('ibDiscType').value = inv.discType || 'rs';
             document.getElementById('ibGstPct').value = inv.gstPct || '';
-            document.getElementById('ibWalkinName').value = inv.walkinName || '';
+            walkInp.value = inv.walkinName || '';
+            if ((inv.discVal && inv.discVal > 0) || (inv.gstPct && inv.gstPct > 0)) {
+                document.getElementById('taxDiscRow').classList.add('show');
+                document.getElementById('pctToggleBtn').classList.add('active');
+            }
         } else {
-            document.getElementById('invModeTitle').innerText = `🧾 @ INVOICE (${cust.name})`;
             builderItems = [];
         }
 
@@ -944,8 +987,8 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
 
         selectedCustType = prev.selectedCustType || 'General';
         updateTypeUI();
@@ -968,29 +1011,25 @@
         document.getElementById('undoBtn').disabled = (undoStack.length === 0);
     }
 
-    // --- 3 CUSTOMER TYPES: GENERAL -> DEAR CUSTOMER -> AGENCY/PARTY ---
+    // --- FIXED CATEGORY SWITCHER (NEVER OVERWRITES EXISTING CUSTOMER'S TYPE) ---
     function cycleCustomerType() {
+        // Reset active selection cleanly before changing mode so existing customer's type is NEVER mutated
+        activeID = null;
+        editIndex = null;
+        document.getElementById('custName').value = '';
+        document.getElementById('custMobile').value = '';
+        document.getElementById('match-dropdown').style.display = 'none';
+
         if (selectedCustType === 'General') {
             selectedCustType = 'Dear Customer';
-            if (activeID === GENERAL_ID) activeID = null;
         } else if (selectedCustType === 'Dear Customer') {
             selectedCustType = 'Agency/Party';
-            if (activeID === GENERAL_ID) activeID = null;
         } else {
             selectedCustType = 'General';
             activeID = GENERAL_ID;
-            document.getElementById('custName').value = '';
-            document.getElementById('custMobile').value = '';
         }
+
         updateTypeUI();
-        if (activeID && activeID !== GENERAL_ID) {
-            const c = customers.find(x => x.id === activeID);
-            if (c) {
-                pushUndoState();
-                c.type = selectedCustType;
-                localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
-            }
-        }
         renderMessages();
         saveDraftSession();
     }
@@ -1040,7 +1079,6 @@
         document.getElementById('match-dropdown').style.display = 'none';
 
         if (selectedCustType === 'General') {
-            // In General mode, + New keeps General chat ready
             activeID = GENERAL_ID;
             document.getElementById('custName').value = '';
             document.getElementById('custMobile').value = '';
@@ -1055,7 +1093,7 @@
         saveDraftSession();
     }
 
-    // --- VALIDATION GUARD (Allows General without Name/Mobile) ---
+    // --- VALIDATION GUARD (Scoped strictly by selectedCustType) ---
     function getValidCustomer() {
         if (selectedCustType === 'General') {
             activeID = GENERAL_ID;
@@ -1073,21 +1111,22 @@
             return null;
         }
 
-        let cust = customers.find(c => c.mobile === mobile);
+        // Key includes category so a number can exist cleanly in its own category without collision
+        const scopedId = `${selectedCustType === 'Agency/Party' ? 'A' : 'D'}_${mobile}`;
+        let cust = customers.find(c => c.id === scopedId);
         if (!cust) {
-            cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
+            cust = { id: scopedId, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
-        } else {
+            localStorage.setItem('mc_v21_cust', JSON.stringify(customers));
+        } else if (cust.name !== name) {
             cust.name = name;
-            cust.type = selectedCustType;
-            localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v21_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
     }
 
-    // --- HEADER SEARCH & MATCHING ---
+    // --- HEADER SEARCH & MATCHING (Filtered by current category) ---
     function onCustomerInput() {
         saveDraftSession();
         if (selectedCustType === 'General') return;
@@ -1097,16 +1136,15 @@
         document.getElementById('custMobile').value = mobVal;
 
         const dd = document.getElementById('match-dropdown');
+        const categoryList = customers.filter(c => (c.type || 'Dear Customer') === selectedCustType);
 
         if (mobVal.length === 10) {
-            const exact = customers.find(c => c.mobile === mobVal);
+            const exact = categoryList.find(c => c.mobile === mobVal);
             if (exact) {
                 activeID = exact.id;
                 if (!document.getElementById('custName').value.trim()) {
                     document.getElementById('custName').value = exact.name;
                 }
-                selectedCustType = (exact.type === 'Agency/Party') ? 'Agency/Party' : 'Dear Customer';
-                updateTypeUI();
                 dd.style.display = 'none';
                 renderMessages();
                 return;
@@ -1120,7 +1158,7 @@
             return;
         }
 
-        const matches = customers.filter(c =>
+        const matches = categoryList.filter(c =>
             (nameVal && c.name.toLowerCase().includes(nameVal)) ||
             (mobVal && c.mobile.includes(mobVal))
         );
@@ -1154,9 +1192,9 @@
         }
         const c = customers.find(x => x.id === id);
         if (!c) return;
-        activeID = c.id;
         selectedCustType = (c.type === 'Agency/Party') ? 'Agency/Party' : 'Dear Customer';
         updateTypeUI();
+        activeID = c.id;
         document.getElementById('custName').value = c.name;
         document.getElementById('custMobile').value = c.mobile;
         document.getElementById('match-dropdown').style.display = 'none';
@@ -1203,8 +1241,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -1287,14 +1325,14 @@
             });
         }
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         input.value = '';
         input.style.height = '36px';
         saveDraftSession();
         renderMessages();
     }
 
-    // --- @ FAST AUTO-ROW INVOICE BUILDER ---
+    // --- @ ULTRA-SIMPLE CONTINUOUS ENTER INVOICE BUILDER ---
     function handleInvNameEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -1307,7 +1345,7 @@
     function handleInvPriceEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
-            // Automatically adds row and returns focus to Item Name for next row
+            // Adds item immediately and returns focus to Item Name for continuous entry
             addInvoiceItem();
         }
     }
@@ -1435,7 +1473,7 @@
         const listEl = document.getElementById('invMiniList');
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:10px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar Enter dabayein -> Rate par Enter se auto-row banegi</div>`;
+            listEl.innerHTML = `<div style="padding:10px; text-align:center; font-size:11px; color:var(--text-muted);">No items yet</div>`;
             recalcBuilderGrandTotal();
             return;
         }
@@ -1466,7 +1504,6 @@
         const cust = getValidCustomer();
         if (!cust) return;
 
-        // If user typed a last item in ibName but forgot Enter, include it cleanly
         const pendingName = document.getElementById('ibName').value.trim();
         if (pendingName) {
             const pPrice = parseFloat(document.getElementById('ibPrice').value.replace(/[^0-9.]/g, '')) || 0;
@@ -1507,19 +1544,18 @@
             chats[cust.id].push(invData);
         }
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
 
-    // --- $ ORDER LIST MAKER (SMART 2-CHAR MERGE + EDITABLE) ---
+    // --- $ ORDER LIST MAKER (SMART 2-CHAR MERGE + PER-ROW COPY) ---
     function parseOrderRawText() {
         const raw = document.getElementById('ordRawInput').value;
         const tokens = raw.trim().split(/\s+/).filter(Boolean);
         const merged = [];
 
         tokens.forEach(tok => {
-            // If token is 1 or 2 letters/digits (e.g., "g", "kg", "2", "lt") and there's a previous line, attach it
             if (tok.length <= 2 && merged.length > 0) {
                 merged[merged.length - 1] += ' ' + tok;
             } else {
@@ -1529,6 +1565,17 @@
 
         orderLines = merged;
         renderOrderPreview();
+    }
+
+    function copyOrderLineText(i, btnEl) {
+        const val = orderLines[i] || '';
+        if (!val) return;
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(val).catch(() => {});
+        }
+        const orig = btnEl.innerText;
+        btnEl.innerText = '✔';
+        setTimeout(() => { btnEl.innerText = orig; }, 700);
     }
 
     function renderOrderPreview() {
@@ -1541,7 +1588,8 @@
             <div class="ord-edit-row">
                 <span style="font-size:11px; color:var(--text-muted);">${i + 1}.</span>
                 <input type="text" value="${escapeHTML(line)}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="orderLines[${i}] = this.value">
-                <button type="button" class="q-btn" style="color:#ff6b6b;" onclick="removeOrderLine(${i})">&times;</button>
+                <button type="button" class="ord-mini-btn" onclick="copyOrderLineText(${i}, this)" title="Copy line">📋</button>
+                <button type="button" class="ord-mini-btn" style="color:#ff6b6b;" onclick="removeOrderLine(${i})" title="Remove">&times;</button>
             </div>
         `).join('');
     }
@@ -1586,7 +1634,7 @@
             chats[cust.id].push(ordRecord);
         }
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1594,7 +1642,6 @@
     // --- = LIVE EXPRESSION CALCULATOR ---
     function evaluateLiveCalc() {
         const raw = document.getElementById('calcExprInput').value;
-        // Allow only numbers, decimal, spaces, and + - * / ( ) %
         const safeExpr = raw.replace(/[^0-9+\-*/().%\s]/g, '');
         const resEl = document.getElementById('calcLiveResult');
         if (!safeExpr.trim()) {
@@ -1602,7 +1649,6 @@
             return 0;
         }
         try {
-            // Strip trailing operators while typing
             const trimmedExpr = safeExpr.replace(/[+\-*/.%(\s]+$/, '');
             if (!trimmedExpr) { resEl.innerText = '= 0.00'; return 0; }
             const val = Function('"use strict"; return (' + trimmedExpr + ')')();
@@ -1646,7 +1692,7 @@
             chats[cust.id].push(calcRecord);
         }
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1668,7 +1714,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1689,7 +1735,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1713,10 +1759,8 @@
                     } else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') {
                         totalBill += amt;
                     }
-                    // 'note', 'calc_note', and 'order_list' do NOT affect Bill/Jama
                 }
 
-                // Hide Notes & Orders when filter is active
                 if (hideNotesAndOrders && (m.kind === 'note' || m.kind === 'calc_note' || m.kind === 'order_list')) {
                     return;
                 }
@@ -1897,7 +1941,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v21_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -2117,7 +2161,6 @@
         const shop = getShopProfile();
         const partyLabel = (m.walkinName && m.walkinName.trim()) ? m.walkinName.trim() : cust.name;
 
-        // 1. Direct Shreyans 58mm Bluetooth Print
         if (paper === '58mm' && btCharacteristic && btDevice && btDevice.gatt.connected) {
             try {
                 const safeCustName = hasNonAscii(partyLabel) ? 'Customer' : partyLabel;
@@ -2187,7 +2230,6 @@
             }
         }
 
-        // 2. Browser / Desktop / Wi-Fi / RawBT Print
         const pArea = document.getElementById('printArea');
         pArea.className = (paper === 'a4') ? 'paper-a4' : 'paper-58';
 
