@@ -2,8 +2,8 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Lene Den Pro v17</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>Lene Den Pro v18</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -39,16 +39,22 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { height: 100%; width: 100%; overflow: hidden; position: fixed; }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--app-bg); color: var(--text-main); display: flex; flex-direction: column; transition: background 0.2s; }
+        html, body { height: 100dvh; width: 100%; overflow: hidden; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--app-bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
 
         /* SYSTEMATIC 2-ROW TOP HEADER */
         #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.35); position: relative; }
         
         .hdr-top-row {
-            padding: 7px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 6px 10px 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
         }
-        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 7px; }
+        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 6px; }
 
         .hdr-btn {
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white;
@@ -58,12 +64,12 @@
 
         .new-btn {
             background: rgba(0,255,204,0.16); color: #00ffcc; border: 1px solid rgba(0,255,204,0.45);
-            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
         [data-theme="light"] .new-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
 
         .type-pill {
-            padding: 4px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
             border: 1px solid #00ffcc; background: rgba(0,255,204,0.15); color: #00ffcc;
         }
         .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.22); color: #ffb703; }
@@ -71,19 +77,19 @@
         [data-theme="light"] .type-pill.agency { background: #ffb703; color: #111; border-color: #ffb703; }
 
         .bt-btn {
-            background: rgba(255,255,255,0.1); color: #ddd; border: 1px solid rgba(255,255,255,0.2);
-            padding: 4px 7px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            background: rgba(255,255,255,0.1); color: #ddd; border: 1px solid rgba(255,255,255,0.25);
+            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
         }
         .bt-btn.connected { background: #25d366; color: #000; border-color: #25d366; }
 
         .pdf-btn {
             background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b;
-            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
 
-        .hdr-input-row { padding: 5px 12px 8px; display: flex; gap: 10px; position: relative; }
+        .hdr-input-row { padding: 4px 10px 7px; display: flex; gap: 8px; position: relative; }
         .hdr-input {
-            flex: 1; min-width: 0; padding: 7px 10px; border-radius: 8px;
+            flex: 1; min-width: 0; padding: 6px 9px; border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
             color: #ffffff; font-size: 13px; outline: none;
         }
@@ -91,37 +97,37 @@
         .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.35); }
 
         #match-dropdown {
-            display: none; position: absolute; top: 42px; left: 12px; right: 12px;
+            display: none; position: absolute; top: 38px; left: 10px; right: 10px;
             background: var(--stats-bg); color: var(--text-main); border: 1px solid var(--border-col);
-            border-radius: 8px; max-height: 190px; overflow-y: auto; z-index: 4000;
+            border-radius: 8px; max-height: 180px; overflow-y: auto; z-index: 4000;
             box-shadow: 0 8px 20px rgba(0,0,0,0.45);
         }
-        .match-item { padding: 10px 12px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .match-item { padding: 9px 11px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
         .match-item:hover { background: rgba(0,168,132,0.18); }
 
         /* COMPACT STATS BAR */
-        .stats-bar { display: flex; justify-content: space-around; padding: 5px 6px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
-        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.2; }
+        .stats-bar { display: flex; justify-content: space-around; padding: 4px 6px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
+        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.15; }
         .stat-item:last-child { border-right: none; }
-        .stat-item b { display: block; font-size: 14px; margin-top: 1px; }
+        .stat-item b { display: block; font-size: 13px; margin-top: 1px; }
 
-        /* CHAT AREA & WATERMARK */
-        #chat-wrapper { flex-grow: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        /* CHAT AREA & WATERMARK (Auto-shrinks cleanly when keyboard opens) */
+        #chat-wrapper { flex: 1 1 auto; min-height: 60px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
         #watermark {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-22deg);
-            font-size: 32px; font-weight: 900; letter-spacing: 2px; color: var(--text-main);
+            font-size: 30px; font-weight: 900; letter-spacing: 2px; color: var(--text-main);
             opacity: 0.07; pointer-events: none; user-select: none; white-space: nowrap; z-index: 1;
         }
         #chat-container {
-            flex-grow: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column;
+            flex: 1 1 auto; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column;
             background-image: radial-gradient(rgba(128,128,128,0.12) 1px, transparent 1px);
             background-size: 20px 20px; z-index: 2; -webkit-overflow-scrolling: touch;
         }
 
         /* CHAT BUBBLES & CARDS */
         .message {
-            max-width: 88%; padding: 9px 12px; border-radius: 12px; margin-bottom: 12px;
-            font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: relative; line-height: 1.45;
+            max-width: 90%; padding: 8px 11px; border-radius: 11px; margin-bottom: 10px;
+            font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: relative; line-height: 1.4;
         }
         .msg-plus { align-self: flex-end; background: var(--msg-plus); border-top-right-radius: 2px; border-left: 4px solid #25d366; }
         .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 2px; border-left: 4px solid #ff4b2b; }
@@ -144,11 +150,16 @@
 
         .parchi-meta { font-size: 11px; margin-top: 3px; color: var(--text-muted); }
         .msg-info {
-            border-top: 1px dashed var(--border-col); margin-top: 7px; padding-top: 5px;
+            border-top: 1px dashed var(--border-col); margin-top: 6px; padding-top: 5px;
             display: flex; justify-content: space-between; align-items: center; font-size: 10px; gap: 8px;
         }
-        .card-actions { display: flex; gap: 12px; align-items: center; }
-        .act-btn { cursor: pointer; font-size: 14px; background: none; border: none; color: var(--text-main); }
+        .card-actions { display: flex; gap: 8px; align-items: center; }
+        .act-btn {
+            cursor: pointer; font-size: 12px; background: rgba(128,128,128,0.14);
+            border: 1px solid var(--border-col); color: var(--text-main);
+            padding: 3px 7px; border-radius: 6px; font-weight: bold;
+        }
+        .act-btn.print-pill { color: var(--text-accent); border-color: var(--text-accent); }
 
         /* SLIM QUICK-COMMAND PILL STRIP ABOVE CHAT BOX */
         .quick-pill-strip {
@@ -160,36 +171,35 @@
         .cmd-pill {
             padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: bold;
             border: 1px solid var(--border-col); background: var(--input-bg); color: var(--text-main);
-            cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.15s;
+            cursor: pointer; white-space: nowrap; flex-shrink: 0;
         }
-        .cmd-pill:active { transform: scale(0.95); }
         .cmd-pill.p-inv { border-color: var(--text-accent); color: var(--text-accent); }
         .cmd-pill.p-bill { border-color: #ffb703; color: #ffb703; }
         .cmd-pill.p-rec { border-color: #38bdf8; color: #38bdf8; }
         .cmd-pill.p-plus { border-color: #25d366; color: #25d366; }
         .cmd-pill.p-minus { border-color: #ff6b6b; color: #ff6b6b; }
 
-        /* JADU BOX FOOTER */
+        /* JADU BOX FOOTER (Always sits directly above keyboard with zero black gap) */
         footer {
-            flex-shrink: 0; background: var(--stats-bg); padding: 5px 10px 7px;
+            flex-shrink: 0; background: var(--stats-bg); padding: 5px 8px 6px;
             z-index: 2000;
         }
 
         .jadu-capsule {
             display: flex; align-items: flex-end; width: 100%;
             background: var(--input-bg); border: 1px solid var(--border-col);
-            border-radius: 24px; padding: 4px 6px 4px 14px; gap: 6px;
+            border-radius: 24px; padding: 3px 5px 3px 14px; gap: 6px;
         }
         .jadu-capsule:focus-within { border-color: var(--text-accent); }
 
         #chatInput {
             flex: 1; border: none; outline: none; background: transparent;
-            color: var(--text-main); font-size: 15px; min-height: 36px; max-height: 110px;
+            color: var(--text-main); font-size: 15px; min-height: 36px; max-height: 100px;
             resize: none; font-family: inherit; padding: 7px 0; line-height: 1.35;
         }
         .inside-send-btn {
-            background: #00a884; color: white; border: none; width: 38px; height: 38px;
-            border-radius: 50%; font-size: 17px; cursor: pointer; display: flex;
+            background: #00a884; color: white; border: none; width: 36px; height: 36px;
+            border-radius: 50%; font-size: 16px; cursor: pointer; display: flex;
             align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 1px;
         }
 
@@ -197,70 +207,70 @@
         .mode-panel {
             display: none; flex-direction: column; width: 100%;
             background: var(--input-bg); border: 1.5px solid var(--text-accent);
-            border-radius: 14px; padding: 8px 10px; gap: 7px;
+            border-radius: 12px; padding: 6px 8px; gap: 5px;
         }
         .mode-panel.active { display: flex; }
 
         .mode-bar-top {
             display: flex; justify-content: space-between; align-items: center;
             font-size: 11px; font-weight: bold; color: var(--text-accent);
-            border-bottom: 1px dashed var(--border-col); padding-bottom: 4px;
+            border-bottom: 1px dashed var(--border-col); padding-bottom: 3px;
         }
         .mode-close {
             background: rgba(255,75,43,0.2); color: #ff6b6b; border: none;
             padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
 
-        .inline-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-        .inline-grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 6px; }
+        .inline-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .inline-grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 5px; }
         .m-inp {
-            width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-col);
+            width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border-col);
             background: var(--app-bg); color: var(--text-main); font-size: 13px; outline: none;
         }
         .m-inp:focus { border-color: var(--text-accent); }
 
-        /* Inline @ Invoice Strip with Direct Editable Name & Price */
+        /* Compact Max-3-Row Scroll List so Save & Send button ALWAYS stays visible above keyboard */
         .inv-mini-list {
-            max-height: 115px; overflow-y: auto; background: var(--app-bg);
-            border: 1px solid var(--border-col); border-radius: 8px;
+            max-height: 98px; overflow-y: auto; background: var(--app-bg);
+            border: 1px solid var(--border-col); border-radius: 7px;
         }
         .inv-mini-row {
             display: flex; align-items: center;
-            padding: 4px 6px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 5px;
+            padding: 3px 5px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 4px;
         }
         .inv-mini-row.latest { background: rgba(0,255,204,0.08); border-left: 3px solid var(--text-accent); }
         
         .row-edit-name {
             flex: 1.4; min-width: 0; background: transparent; border: 1px solid transparent;
-            color: var(--text-main); font-size: 12px; font-weight: bold; padding: 3px 5px;
-            border-radius: 5px; outline: none;
+            color: var(--text-main); font-size: 12px; font-weight: bold; padding: 2px 4px;
+            border-radius: 4px; outline: none;
         }
         .row-edit-name:focus { border-color: var(--text-accent); background: var(--input-bg); }
 
         .row-edit-price {
-            width: 58px; background: var(--input-bg); border: 1px solid var(--border-col);
-            color: var(--text-accent); font-size: 12px; font-weight: bold; padding: 3px 5px;
-            border-radius: 5px; text-align: right; outline: none;
+            width: 54px; background: var(--input-bg); border: 1px solid var(--border-col);
+            color: var(--text-accent); font-size: 12px; font-weight: bold; padding: 2px 4px;
+            border-radius: 4px; text-align: right; outline: none;
         }
         .row-edit-price:focus { border-color: var(--text-accent); }
 
         .qty-ctrl { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
         .q-btn {
-            width: 23px; height: 23px; border-radius: 6px; border: 1px solid var(--border-col);
-            background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 14px; cursor: pointer;
+            width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--border-col);
+            background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 13px; cursor: pointer;
         }
         .inv-entry-row {
-            display: grid; grid-template-columns: 2fr 1fr auto auto; gap: 5px; align-items: center;
+            display: grid; grid-template-columns: 1.8fr 1fr auto auto; gap: 5px; align-items: center;
         }
         .mini-add-btn {
             background: var(--header-bg); color: var(--text-accent); border: 1px solid var(--text-accent);
-            padding: 7px 9px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer;
+            padding: 6px 8px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer;
         }
 
-        .mode-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .mode-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
         .mode-submit-btn {
-            flex: 1; background: #00a884; color: white; border: none; padding: 8px 12px;
-            border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer;
+            flex: 1; background: #00a884; color: white; border: none; padding: 7px 10px;
+            border-radius: 18px; font-size: 13px; font-weight: bold; cursor: pointer;
         }
 
         /* SIDEBAR */
@@ -295,7 +305,7 @@
         <span onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;">&times;</span>
     </div>
     <div style="padding:10px;">
-        <input type="text" id="sbSearch" name="sb_q_x9" oninput="renderSidebarList()" placeholder="Search name or mobile..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
+        <input type="search" id="sbSearch" autocomplete="off" data-lpignore="true" oninput="renderSidebarList()" placeholder="Search name or mobile..." style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
     </div>
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
@@ -310,14 +320,14 @@
         </div>
         <div class="hdr-right-group">
             <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
-            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Connect Shreyans 58mm">🖨️BT</button>
+            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Step 1: Connect Shreyans Printer">Connect BT</button>
             <button class="hdr-btn" onclick="toggleTheme()" title="Theme">🌓</button>
             <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
         </div>
     </div>
     <div class="hdr-input-row">
-        <input type="text" id="custName" name="c_nm_x1" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <input type="tel" id="custMobile" name="c_mb_x2" inputmode="numeric" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+        <input type="text" id="custMobile" inputmode="numeric" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
         <div id="match-dropdown"></div>
     </div>
     <div class="stats-bar">
@@ -342,94 +352,92 @@
     <button type="button" class="cmd-pill p-minus" onclick="triggerPill('-')">- Bill</button>
 </div>
 
-<!-- JADU BOX FOOTER -->
+<!-- JADU BOX FOOTER (form autocomplete=off suppresses Chrome key/card/pin bar) -->
 <footer>
-    <!-- DEFAULT FULL-WIDTH CHAT CAPSULE (SEND BUTTON INSIDE) -->
-    <div id="defaultCapsule" class="jadu-capsule">
-        <textarea id="chatInput" name="msg_txt_x3" rows="1" placeholder="Type note, +Jama, -Bill, @, #1, #2..." oninput="onJaduInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-        <button class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
-    </div>
-
-    <!-- MODE @ : INLINE INVOICE BUILDER (Name | Price | Qty | Amount - Price Optional & Inline Editable) -->
-    <div id="modeInvoicePanel" class="mode-panel">
-        <div class="mode-bar-top">
-            <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate to edit)</span>
-            <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+    <form autocomplete="off" onsubmit="return false;" style="width:100%;">
+        <!-- DEFAULT FULL-WIDTH CHAT CAPSULE -->
+        <div id="defaultCapsule" class="jadu-capsule">
+            <textarea id="chatInput" rows="1" placeholder="Type note, +Jama, -Bill, @, #1, #2..." oninput="onJaduInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
+            <button type="button" class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
         </div>
-        <div id="invMiniList" class="inv-mini-list"></div>
-        <div class="inv-entry-row">
-            <input type="text" id="ibName" name="ib_nm_x4" class="m-inp" placeholder="Item Name *" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleInvNameEnter(event)">
-            <input type="number" id="ibPrice" name="ib_pr_x5" inputmode="decimal" class="m-inp" placeholder="Price (Opt)" autocomplete="new-password" onkeydown="handleInvPriceEnter(event)">
-            <div class="qty-ctrl">
-                <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
-                <span id="ibDraftQty" style="min-width:16px; text-align:center; font-weight:bold; font-size:13px;">1</span>
-                <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="stepDraftQty(1)">+</button>
+
+        <!-- MODE @ : INLINE INVOICE BUILDER (No keypad blink + Compact scroll + Visible Save button) -->
+        <div id="modeInvoicePanel" class="mode-panel">
+            <div class="mode-bar-top">
+                <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate to edit)</span>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
-            <button type="button" class="mini-add-btn" onmousedown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
+            <div id="invMiniList" class="inv-mini-list"></div>
+            <div class="inv-entry-row">
+                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" enterkeyhint="next" onkeydown="handleInvNameEnter(event)">
+                <input type="text" id="ibPrice" inputmode="decimal" class="m-inp" placeholder="Price (Opt)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" enterkeyhint="done" onkeydown="handleInvPriceEnter(event)">
+                <div class="qty-ctrl">
+                    <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
+                    <span id="ibDraftQty" style="min-width:15px; text-align:center; font-weight:bold; font-size:13px;">1</span>
+                    <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(1)">+</button>
+                </div>
+                <button type="button" class="mini-add-btn" onpointerdown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
+            </div>
+            <div class="mode-action-row">
+                <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Total: ₹<span id="ibGrandTotal">0.00</span></span>
+                <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save & Send Invoice ➤</button>
+            </div>
         </div>
-        <div class="mode-action-row">
-            <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Total: ₹<span id="ibGrandTotal">0.00</span></span>
-            <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save & Send Invoice ➤</button>
-        </div>
-    </div>
 
-    <!-- MODE #1 : INLINE BILL ENTRY -->
-    <div id="modeBillPanel" class="mode-panel">
-        <div class="mode-bar-top">
-            <span id="billModeTitle">📄 #1 BILL ENTRY MODE</span>
-            <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+        <!-- MODE #1 : INLINE BILL ENTRY -->
+        <div id="modeBillPanel" class="mode-panel">
+            <div class="mode-bar-top">
+                <span id="billModeTitle">📄 #1 BILL ENTRY MODE</span>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+            </div>
+            <div class="inline-grid-2">
+                <input type="text" id="billNo" class="m-inp" placeholder="Bill No (B-101)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
+                <input type="date" id="billDate" class="m-inp">
+            </div>
+            <div class="inline-grid-2">
+                <input type="text" id="billAmount" inputmode="decimal" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
+                <select id="billMode" class="m-inp">
+                    <option value="Credit">Credit (Udhaar)</option>
+                    <option value="Cash">Cash (Nagad)</option>
+                </select>
+            </div>
+            <div class="mode-action-row">
+                <button type="button" class="mode-submit-btn" onclick="submitBillMode()">Save Bill Entry ➤</button>
+            </div>
         </div>
-        <div class="inline-grid-2">
-            <input type="text" id="billNo" name="bl_no_x6" class="m-inp" placeholder="Bill No (B-101)" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
-            <input type="date" id="billDate" class="m-inp">
-        </div>
-        <div class="inline-grid-2">
-            <input type="number" id="billAmount" name="bl_am_x7" inputmode="decimal" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
-            <select id="billMode" class="m-inp">
-                <option value="Credit">Credit (Udhaar)</option>
-                <option value="Cash">Cash (Nagad)</option>
-            </select>
-        </div>
-        <div class="mode-action-row">
-            <button type="button" class="mode-submit-btn" onclick="submitBillMode()">Save Bill Entry ➤</button>
-        </div>
-    </div>
 
-    <!-- MODE #2 : INLINE RECEIPT (JAMA) ENTRY -->
-    <div id="modeReceiptPanel" class="mode-panel">
-        <div class="mode-bar-top">
-            <span id="recModeTitle">✔ #2 RECEIPT (JAMA) MODE</span>
-            <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+        <!-- MODE #2 : INLINE RECEIPT (JAMA) ENTRY -->
+        <div id="modeReceiptPanel" class="mode-panel">
+            <div class="mode-bar-top">
+                <span id="recModeTitle">✔ #2 RECEIPT (JAMA) MODE</span>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+            </div>
+            <div class="inline-grid-3">
+                <input type="text" id="recAmount" inputmode="decimal" class="m-inp" placeholder="Jama ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('recPerson').focus();}">
+                <input type="datetime-local" id="recDateTime" class="m-inp">
+                <input type="text" id="recPerson" class="m-inp" maxlength="30" placeholder="By/To Name *" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitReceiptMode();}">
+            </div>
+            <div class="mode-action-row">
+                <button type="button" class="mode-submit-btn" onclick="submitReceiptMode()">Save Receipt ➤</button>
+            </div>
         </div>
-        <div class="inline-grid-3">
-            <input type="number" id="recAmount" name="rc_am_x8" inputmode="decimal" class="m-inp" placeholder="Jama ₹ *" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('recPerson').focus();}">
-            <input type="datetime-local" id="recDateTime" class="m-inp">
-            <input type="text" id="recPerson" name="rc_pr_x9" class="m-inp" maxlength="30" placeholder="By/To Name *" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitReceiptMode();}">
-        </div>
-        <div class="mode-action-row">
-            <button type="button" class="mode-submit-btn" onclick="submitReceiptMode()">Save Receipt ➤</button>
-        </div>
-    </div>
+    </form>
 </footer>
 
 <!-- HIDDEN 58MM PRINT CONTAINER -->
 <div id="printArea"></div>
 
 <script>
-    let customers = JSON.parse(localStorage.getItem('ld_v17_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v17_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('ld_v18_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('ld_v18_chats')) || {};
     let activeID = null;
     let selectedCustType = 'General';
     let editIndex = null;
 
-    // Undo History Stack (Max 15 snapshots)
     let undoStack = [];
-
-    // @ Invoice Builder State
     let builderItems = [];
     let draftQty = 1;
 
-    // Shreyans 58mm Web Bluetooth Printer State
     let btDevice = null;
     let btCharacteristic = null;
 
@@ -457,7 +465,7 @@
         const val = inp.value;
 
         inp.style.height = 'auto';
-        inp.style.height = Math.min(inp.scrollHeight, 110) + 'px';
+        inp.style.height = Math.min(inp.scrollHeight, 100) + 'px';
 
         const trimmed = val.trim();
         if (trimmed === '@') {
@@ -588,8 +596,8 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
 
         if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
             selectCustomer(prev.activeID);
@@ -612,7 +620,7 @@
             if (c) {
                 pushUndoState();
                 c.type = selectedCustType;
-                localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
+                localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
             }
         }
     }
@@ -665,17 +673,17 @@
         if (!cust) {
             cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
         } else {
             cust.name = name;
             cust.type = selectedCustType;
-            localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
     }
 
-    // --- HEADER SEARCH & MATCHING ---
+    // --- HEADER SEARCH & MATCHING (Isolated from bottom inputs so no blink) ---
     function onCustomerInput() {
         const nameVal = document.getElementById('custName').value.trim().toLowerCase();
         const mobVal = document.getElementById('custMobile').value.replace(/\D/g, '');
@@ -712,7 +720,7 @@
 
         if (matches.length > 0) {
             dd.innerHTML = matches.map(c => `
-                <div class="match-item" onclick="selectCustomer('${c.id}')">
+                <div class="match-item" onpointerdown="event.preventDefault(); selectCustomer('${c.id}')">
                     <div><b>${escapeHTML(c.name)}</b> <span style="font-size:10px; opacity:0.7;">[${c.type || 'General'}]</span></div>
                     <span style="color:var(--text-accent);">${c.mobile}</span>
                 </div>
@@ -768,8 +776,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -848,17 +856,16 @@
             });
         }
 
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
         input.value = '';
         input.style.height = '36px';
         renderMessages();
     }
 
-    // --- @ INLINE INVOICE BUILDER (NO KEYPAD BLINK + PRICE OPTIONAL + INLINE EDIT) ---
+    // --- @ INLINE INVOICE BUILDER (ZERO BLINK + APPEND DOM + PRICE OPTIONAL) ---
     function handleInvNameEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
-            // Synchronous focus prevents mobile keypad blink
             document.getElementById('ibPrice').focus();
         }
     }
@@ -879,8 +886,8 @@
         const nameEl = document.getElementById('ibName');
         const priceEl = document.getElementById('ibPrice');
         const name = nameEl.value.trim();
-        const rawPrice = parseFloat(priceEl.value);
-        // Price is optional: defaults to 0 so user can add items fast and enter price later
+        const cleanedPrice = priceEl.value.replace(/[^0-9.]/g, '');
+        const rawPrice = parseFloat(cleanedPrice);
         const price = (!isNaN(rawPrice) && rawPrice >= 0) ? rawPrice : 0;
 
         if (!name) {
@@ -895,21 +902,22 @@
         document.getElementById('ibDraftQty').innerText = '1';
 
         renderBuilderList(true);
-        // Immediate synchronous focus keeps keyboard open without blinking
-        nameEl.focus();
+        // Keep focus synchronously inside ibName without blurring
+        if (document.activeElement !== nameEl) {
+            nameEl.focus();
+        }
     }
 
     function editBuilderItemName(idx, newName) {
         const cleaned = newName.trim();
-        if (cleaned) {
-            builderItems[idx].name = cleaned;
-        }
+        if (cleaned) builderItems[idx].name = cleaned;
     }
 
-    function editBuilderItemPrice(idx, val) {
-        const num = parseFloat(val);
+    function editBuilderItemPrice(idx, inputEl) {
+        const cleaned = inputEl.value.replace(/[^0-9.]/g, '');
+        inputEl.value = cleaned;
+        const num = parseFloat(cleaned);
         builderItems[idx].price = (!isNaN(num) && num >= 0) ? num : 0;
-        // Update row subtotal and grand total in-place without rebuilding DOM (prevents keypad blink)
         const subEl = document.getElementById(`ibSub_${idx}`);
         if (subEl) {
             subEl.innerText = '₹' + (builderItems[idx].price * builderItems[idx].qty).toFixed(0);
@@ -941,7 +949,7 @@
         const listEl = document.getElementById('invMiniList');
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:8px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Price baad me bhi dal sakte hain)</div>`;
+            listEl.innerHTML = `<div style="padding:7px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Price optional)</div>`;
             document.getElementById('ibGrandTotal').innerText = '0.00';
             return;
         }
@@ -952,14 +960,14 @@
             return `
                 <div class="inv-mini-row ${isLatest ? 'latest' : ''}">
                     <span style="font-size:11px; color:var(--text-muted);">${idx + 1}.</span>
-                    <input type="text" class="row-edit-name" value="${escapeHTML(it.name)}" autocomplete="new-password" autocorrect="off" spellcheck="false" oninput="editBuilderItemName(${idx}, this.value)">
-                    <input type="number" inputmode="decimal" class="row-edit-price" value="${it.price > 0 ? it.price : ''}" placeholder="₹0" autocomplete="new-password" oninput="editBuilderItemPrice(${idx}, this.value)">
+                    <input type="text" class="row-edit-name" value="${escapeHTML(it.name)}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="editBuilderItemName(${idx}, this.value)">
+                    <input type="text" inputmode="decimal" class="row-edit-price" value="${it.price > 0 ? it.price : ''}" placeholder="₹0" autocomplete="off" data-lpignore="true" oninput="editBuilderItemPrice(${idx}, this)">
                     <div class="qty-ctrl">
-                        <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, -1)">-</button>
-                        <span id="ibQty_${idx}" style="min-width:16px; text-align:center; font-weight:bold;">${it.qty}</span>
-                        <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, 1)">+</button>
+                        <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, -1)">-</button>
+                        <span id="ibQty_${idx}" style="min-width:15px; text-align:center; font-weight:bold;">${it.qty}</span>
+                        <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, 1)">+</button>
                     </div>
-                    <b id="ibSub_${idx}" style="color:var(--num-color); min-width:46px; text-align:right;">₹${sub.toFixed(0)}</b>
+                    <b id="ibSub_${idx}" style="color:var(--num-color); min-width:44px; text-align:right;">₹${sub.toFixed(0)}</b>
                 </div>
             `;
         }).join('');
@@ -998,7 +1006,7 @@
             });
         }
 
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1020,7 +1028,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1041,7 +1049,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1149,8 +1157,8 @@
             return `<div class="msg-info"><span style="color:#ff4b2b; font-weight:bold;">✖ CANCELLED RECORD</span></div>`;
         }
         const actionBtn = isNoteOnly
-            ? `<button class="act-btn" onclick="shareNote(${i})" title="Share">📤</button>`
-            : `<button class="act-btn" onclick="printRecord(${i})" title="Print 58mm/Desktop">🖨️</button>`;
+            ? `<button class="act-btn" onclick="shareNote(${i})" title="Share">📤 Share</button>`
+            : `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Receipt">🖨️ Print</button>`;
 
         return `
             <div class="msg-info">
@@ -1210,7 +1218,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -1222,7 +1230,7 @@
     // --- SHREYANS 58MM DIRECT WEB BLUETOOTH + BROWSER PRINT FALLBACK ---
     async function connectBluetoothPrinter() {
         if (!navigator.bluetooth) {
-            alert("Is browser me Web Bluetooth supported nahi hai. Print dabane par 58mm Browser/RawBT Print khulega.");
+            alert("Is browser me Web Bluetooth supported nahi hai. Card ke '🖨️ Print' button se Browser/RawBT Print khulega.");
             return;
         }
         try {
@@ -1249,10 +1257,10 @@
             if (btCharacteristic) {
                 const btn = document.getElementById('btConnectBtn');
                 btn.classList.add('connected');
-                btn.innerText = '🖨️ON';
-                alert("Shreyans 58mm Printer Connected!");
+                btn.innerText = 'BT: ON';
+                alert("Shreyans 58mm Printer Connected! Ab kisi bhi card par '🖨️ Print' dabakar print nikalein.");
             } else {
-                alert("Printer write channel nahi mila. Browser/RawBT print use karein.");
+                alert("Printer write channel nahi mila. Card ke '🖨️ Print' button se Browser/RawBT print use karein.");
             }
         } catch (err) {
             console.log(err);
@@ -1425,15 +1433,7 @@
         return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
-    // VisualViewport keyboard lock
-    if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-            document.body.style.height = window.visualViewport.height + 'px';
-            setTimeout(() => { document.getElementById('chat-container').scrollTop = 999999; }, 120);
-        });
-    }
-
-    document.addEventListener('click', e => {
+    document.addEventListener('pointerdown', e => {
         if (!e.target.closest('.hdr-input-row')) {
             document.getElementById('match-dropdown').style.display = 'none';
         }
