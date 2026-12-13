@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>Lene Den Pro v19</title>
+    <title>Market Chatapp</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -13,6 +13,7 @@
             --msg-plus: #005c4b;
             --msg-minus: #202c33;
             --msg-note: #182229;
+            --msg-order: #13222d;
             --card-paper: #161f26;
             --text-main: #e9edef;
             --text-muted: #8899af;
@@ -29,6 +30,7 @@
             --msg-plus: #dcf8c6;
             --msg-minus: #ffffff;
             --msg-note: #f7f9fa;
+            --msg-order: #eef8ff;
             --card-paper: #fffdf7;
             --text-main: #222222;
             --text-muted: #666666;
@@ -48,52 +50,57 @@
             flex-direction: column;
         }
 
-        /* SYSTEMATIC 2-ROW TOP HEADER */
+        /* CLEAN 2-ROW TOP HEADER */
         #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.35); position: relative; }
         
         .hdr-top-row {
-            padding: 6px 10px 4px; display: flex; align-items: center; justify-content: space-between; gap: 5px;
+            padding: 6px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
-        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 5px; }
+        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 7px; }
 
         .hdr-btn {
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white;
-            font-size: 13px; cursor: pointer; padding: 4px 7px; border-radius: 7px; line-height: 1.2;
+            background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); color: white;
+            font-size: 14px; cursor: pointer; padding: 4px 9px; border-radius: 7px; line-height: 1.2;
         }
         .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
         .new-btn {
             background: rgba(0,255,204,0.16); color: #00ffcc; border: 1px solid rgba(0,255,204,0.45);
-            padding: 4px 7px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
         [data-theme="light"] .new-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
 
         .type-pill {
-            padding: 4px 7px; border-radius: 12px; font-size: 10px; font-weight: bold; cursor: pointer;
-            border: 1px solid #00ffcc; background: rgba(0,255,204,0.15); color: #00ffcc;
+            padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
+            border: 1px solid #38bdf8; background: rgba(56,189,248,0.16); color: #38bdf8;
         }
+        .type-pill.dear { border-color: #00ffcc; background: rgba(0,255,204,0.16); color: #00ffcc; }
         .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.22); color: #ffb703; }
-        [data-theme="light"] .type-pill { color: #fff; border-color: #fff; }
+        [data-theme="light"] .type-pill { color: #fff; border-color: #fff; background: rgba(255,255,255,0.18); }
         [data-theme="light"] .type-pill.agency { background: #ffb703; color: #111; border-color: #ffb703; }
 
-        .bt-btn {
-            background: rgba(255,255,255,0.1); color: #ddd; border: 1px solid rgba(255,255,255,0.25);
-            padding: 4px 6px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
+        .bt-dot {
+            display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+            background: #ff4b2b; margin-right: 4px; vertical-align: middle;
         }
-        .bt-btn.connected { background: #25d366; color: #000; border-color: #25d366; }
+        .bt-dot.on { background: #25d366; }
 
-        .stmt-btn {
-            background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.5);
-            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
+        /* THREE DOTS MENU DROPDOWN */
+        #hdrMenuDropdown {
+            display: none; position: absolute; top: 42px; right: 12px;
+            background: var(--stats-bg); color: var(--text-main); border: 1.5px solid var(--text-accent);
+            border-radius: 12px; min-width: 225px; z-index: 4500;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.55); overflow: hidden;
         }
-        [data-theme="light"] .stmt-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: #fff; }
-
-        .pdf-btn {
-            background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b;
-            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
+        #hdrMenuDropdown.show { display: block; }
+        .menu-row {
+            padding: 11px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+            border-bottom: 1px solid var(--border-col); display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
+        .menu-row:last-child { border-bottom: none; }
+        .menu-row:hover { background: rgba(0,168,132,0.18); }
 
-        .hdr-input-row { padding: 4px 10px 7px; display: flex; gap: 8px; position: relative; }
+        .hdr-input-row { padding: 4px 12px 7px; display: flex; gap: 8px; position: relative; }
         .hdr-input {
             flex: 1; min-width: 0; padding: 6px 9px; border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
@@ -101,9 +108,10 @@
         }
         .hdr-input::placeholder { color: rgba(255,255,255,0.65); }
         .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.35); }
+        .hdr-input:disabled { opacity: 0.45; cursor: not-allowed; }
 
         #match-dropdown {
-            display: none; position: absolute; top: 38px; left: 10px; right: 10px;
+            display: none; position: absolute; top: 38px; left: 12px; right: 12px;
             background: var(--stats-bg); color: var(--text-main); border: 1px solid var(--border-col);
             border-radius: 8px; max-height: 180px; overflow-y: auto; z-index: 4000;
             box-shadow: 0 8px 20px rgba(0,0,0,0.45);
@@ -138,6 +146,7 @@
         .msg-plus { align-self: flex-end; background: var(--msg-plus); border-top-right-radius: 2px; border-left: 4px solid #25d366; }
         .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 2px; border-left: 4px solid #ff4b2b; }
         .msg-note { align-self: flex-end; background: var(--msg-note); border-top-right-radius: 2px; border: 1px solid var(--border-col); }
+        .msg-order { align-self: flex-start; width: 88%; background: var(--msg-order); border-top-left-radius: 2px; border-left: 4px solid #38bdf8; }
         .msg-invoice {
             align-self: flex-start; width: 93%; background: var(--card-paper);
             border: 1.5px solid var(--text-accent); border-top: 4px solid var(--text-accent); border-radius: 9px;
@@ -154,6 +163,7 @@
         .inv-table td { padding: 4px 2px; border-bottom: 1px dashed var(--border-col); }
         .inv-table .num { text-align: right; font-family: 'Courier New', monospace; font-weight: bold; }
 
+        .order-list-ol { padding-left: 18px; font-size: 13px; line-height: 1.55; }
         .tax-summary-box {
             margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--border-col);
             font-size: 11px; text-align: right; line-height: 1.45; color: var(--text-muted);
@@ -163,7 +173,7 @@
             border-top: 1px dashed var(--border-col); margin-top: 6px; padding-top: 5px;
             display: flex; justify-content: space-between; align-items: center; font-size: 10px; gap: 8px;
         }
-        .card-actions { display: flex; gap: 8px; align-items: center; }
+        .card-actions { display: flex; gap: 7px; align-items: center; }
         .act-btn {
             cursor: pointer; font-size: 12px; background: rgba(128,128,128,0.14);
             border: 1px solid var(--border-col); color: var(--text-main);
@@ -179,11 +189,13 @@
         }
         .quick-pill-strip::-webkit-scrollbar { display: none; }
         .cmd-pill {
-            padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: bold;
+            padding: 3px 9px; border-radius: 14px; font-size: 11px; font-weight: bold;
             border: 1px solid var(--border-col); background: var(--input-bg); color: var(--text-main);
             cursor: pointer; white-space: nowrap; flex-shrink: 0;
         }
         .cmd-pill.p-inv { border-color: var(--text-accent); color: var(--text-accent); }
+        .cmd-pill.p-ord { border-color: #a78bfa; color: #a78bfa; }
+        .cmd-pill.p-calc { border-color: #f472b6; color: #f472b6; }
         .cmd-pill.p-bill { border-color: #ffb703; color: #ffb703; }
         .cmd-pill.p-rec { border-color: #38bdf8; color: #38bdf8; }
         .cmd-pill.p-plus { border-color: #25d366; color: #25d366; }
@@ -213,7 +225,7 @@
             align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 1px;
         }
 
-        /* TRANSFORMED INLINE COMMAND MODES (@, #1, #2) */
+        /* TRANSFORMED INLINE COMMAND MODES (@, $, =, #1, #2) */
         .mode-panel {
             display: none; flex-direction: column; width: 100%;
             background: var(--input-bg); border: 1.5px solid var(--text-accent);
@@ -239,9 +251,9 @@
         }
         .m-inp:focus { border-color: var(--text-accent); }
 
-        /* Slightly Bigger Invoice Item List (142px) + Direct Editable Qty */
+        /* Invoice Item List */
         .inv-mini-list {
-            max-height: 142px; overflow-y: auto; background: var(--app-bg);
+            max-height: 135px; overflow-y: auto; background: var(--app-bg);
             border: 1px solid var(--border-col); border-radius: 7px;
         }
         .inv-mini-row {
@@ -284,7 +296,6 @@
             padding: 6px 8px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer;
         }
 
-        /* Discount & GST Bar inside Invoice Mode */
         .tax-disc-row {
             display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 5px; align-items: center;
         }
@@ -296,6 +307,21 @@
             width: 100%; background: transparent; border: none; color: var(--text-main);
             font-size: 12px; font-weight: bold; outline: none; min-width: 0;
         }
+
+        /* $ Order Editable Preview List */
+        .ord-preview-list {
+            max-height: 115px; overflow-y: auto; background: var(--app-bg);
+            border: 1px solid var(--border-col); border-radius: 7px; padding: 3px;
+        }
+        .ord-edit-row {
+            display: flex; align-items: center; gap: 5px; padding: 3px 4px;
+            border-bottom: 1px dashed var(--border-col);
+        }
+        .ord-edit-row input {
+            flex: 1; background: transparent; border: none; color: var(--text-main);
+            font-size: 13px; outline: none; padding: 2px 4px;
+        }
+        .ord-edit-row input:focus { background: var(--input-bg); border-radius: 4px; }
 
         .mode-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
         .mode-submit-btn {
@@ -313,13 +339,13 @@
             padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; flex-shrink: 0;
         }
 
-        /* STATEMENT & PAGE SETUP MODAL */
-        #stmtModal {
+        /* MODALS (SHOP PROFILE & STATEMENT SETUP) */
+        .center-modal {
             display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
             z-index: 6000; align-items: center; justify-content: center; padding: 14px;
         }
-        #stmtModal.show { display: flex; }
-        .stmt-card {
+        .center-modal.show { display: flex; }
+        .modal-box {
             background: var(--stats-bg); color: var(--text-main); width: 100%; max-width: 370px;
             border-radius: 14px; padding: 16px; border: 1.5px solid var(--text-accent);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -331,7 +357,7 @@
             background: var(--input-bg); color: var(--text-main); font-size: 13px; outline: none;
         }
 
-        /* DYNAMIC PRINT AREA (Supports 58mm Thermal AND A4/Desktop/Wi-Fi) */
+        /* DYNAMIC PRINT AREA */
         #printArea { display: none; }
         @media print {
             body * { visibility: hidden !important; }
@@ -363,25 +389,45 @@
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
 
-<!-- SYSTEMATIC 2-ROW TOP HEADER -->
+<!-- CLEAN 2-ROW TOP HEADER -->
 <div id="top-locked">
     <div class="hdr-top-row">
         <div class="hdr-left-group">
-            <button class="hdr-btn" onclick="toggleSidebar()" title="Saved List">☰</button>
-            <button class="new-btn" onclick="startNewCustomer()" title="New Khata">+ New</button>
-            <button id="custTypeBtn" class="type-pill" onclick="toggleCustomerType()">General</button>
+            <button class="hdr-btn" onclick="toggleSidebar()" title="Saved Khatas">☰</button>
+            <button class="new-btn" onclick="startNewCustomer()" title="New / Reset">+ New</button>
+            <button id="custTypeBtn" class="type-pill" onclick="cycleCustomerType()">General</button>
         </div>
         <div class="hdr-right-group">
             <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
-            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Connect Shreyans 58mm">Connect BT</button>
-            <button class="stmt-btn" onclick="openPrintSetupModal()" title="Statement & Page Setup">🖨️ Stmt</button>
-            <button class="hdr-btn" onclick="toggleTheme()" title="Theme">🌓</button>
-            <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
+            <button class="hdr-btn" id="threeDotsBtn" onclick="toggleHdrMenu()" title="More Options" style="font-weight:bold; font-size:16px;">⋮</button>
         </div>
     </div>
+
+    <!-- THREE DOTS MENU -->
+    <div id="hdrMenuDropdown">
+        <div class="menu-row" onclick="closeHdrMenu(); openShopModal();">
+            <span>🏪 Shop Name & Address</span><span>❯</span>
+        </div>
+        <div class="menu-row" onclick="closeHdrMenu(); connectBluetoothPrinter();">
+            <span><span id="btDot" class="bt-dot"></span>🖨️ Connect 58mm BT</span><span id="btStatusTxt" style="font-size:11px; opacity:0.75;">Off</span>
+        </div>
+        <div class="menu-row" onclick="closeHdrMenu(); openPrintSetupModal();">
+            <span>📄 Page Setup & Statement</span><span>❯</span>
+        </div>
+        <div class="menu-row" onclick="closeHdrMenu(); toggleHideNotes();">
+            <span id="hideNotesLabel">👁️ Hide Chat & Orders</span><span id="hideNotesState" style="font-size:11px; color:var(--text-accent);">Shown</span>
+        </div>
+        <div class="menu-row" onclick="closeHdrMenu(); toggleTheme();">
+            <span>🌓 Switch Light / Dark</span><span>↻</span>
+        </div>
+        <div class="menu-row" onclick="closeHdrMenu(); downloadPDF();">
+            <span style="color:#ff6b6b;">📥 Export Khata PDF</span><span>PDF</span>
+        </div>
+    </div>
+
     <div class="hdr-input-row">
-        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
-        <input type="text" id="custMobile" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
+        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Walk-in General (Optional)" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+        <input type="text" id="custMobile" class="hdr-input" maxlength="10" placeholder="No Mobile Needed" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
         <div id="match-dropdown"></div>
     </div>
     <div class="stats-bar">
@@ -393,38 +439,43 @@
 
 <!-- CHAT AREA WITH WATERMARK -->
 <div id="chat-wrapper">
-    <div id="watermark">Lene Den Pro</div>
+    <div id="watermark">Market Chatapp</div>
     <div id="chat-container"></div>
 </div>
 
-<!-- SLIM QUICK-COMMAND PILL STRIP ABOVE CHAT BOX -->
+<!-- SLIM QUICK-COMMAND PILL STRIP -->
 <div class="quick-pill-strip" id="quickPillStrip">
     <button type="button" class="cmd-pill p-inv" onclick="triggerPill('@')">@ Invoice</button>
+    <button type="button" class="cmd-pill p-ord" onclick="triggerPill('$')">$ Order</button>
+    <button type="button" class="cmd-pill p-calc" onclick="triggerPill('=')">= Calc</button>
     <button type="button" class="cmd-pill p-bill" onclick="triggerPill('#1')">#1 Bill</button>
     <button type="button" class="cmd-pill p-rec" onclick="triggerPill('#2')">#2 Receipt</button>
     <button type="button" class="cmd-pill p-plus" onclick="triggerPill('+')">+ Jama</button>
     <button type="button" class="cmd-pill p-minus" onclick="triggerPill('-')">- Bill</button>
 </div>
 
-<!-- JADU BOX FOOTER (All inputs type="text" so mobile keypad never blinks) -->
+<!-- JADU BOX FOOTER -->
 <footer>
     <form autocomplete="off" onsubmit="return false;" style="width:100%;">
         <!-- DEFAULT FULL-WIDTH CHAT CAPSULE -->
         <div id="defaultCapsule" class="jadu-capsule">
-            <textarea id="chatInput" rows="1" placeholder="Type note, +Jama, -Bill, @, #1, #2..." oninput="onJaduInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
+            <textarea id="chatInput" rows="1" placeholder="Note, +Jama, -Bill, @Invoice, $Order, =Calc..." oninput="onJaduInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
             <button type="button" class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
         </div>
 
-        <!-- MODE @ : INLINE INVOICE BUILDER (Direct Editable Qty + Discount + GST + Bigger List) -->
+        <!-- MODE @ : FAST AUTO-ROW INVOICE BUILDER -->
         <div id="modeInvoicePanel" class="mode-panel">
             <div class="mode-bar-top">
-                <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate/qty to edit)</span>
+                <span id="invModeTitle">🧾 @ INVOICE</span>
                 <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
+            <!-- Optional Customer Name for General Walk-in Bills -->
+            <input type="text" id="ibWalkinName" class="m-inp" maxlength="30" placeholder="Bill Customer Name (Optional)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()">
+            
             <div id="invMiniList" class="inv-mini-list"></div>
             <div class="inv-entry-row">
-                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" onkeydown="handleInvNameEnter(event)">
-                <input type="text" id="ibPrice" class="m-inp" placeholder="Rate (Opt)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" onkeydown="handleInvPriceEnter(event)">
+                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvNameEnter(event)">
+                <input type="text" id="ibPrice" class="m-inp" placeholder="Rate (Enter)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="saveDraftSession()" onkeydown="handleInvPriceEnter(event)">
                 <div class="qty-ctrl">
                     <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
                     <input type="text" id="ibDraftQty" class="qty-direct-inp" value="1" autocomplete="off" data-lpignore="true" oninput="onDraftQtyTyped(this)">
@@ -432,19 +483,19 @@
                 </div>
                 <button type="button" class="mini-add-btn" onpointerdown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
             </div>
-            <!-- Discount & GST Controls -->
+            <!-- Discount & GST -->
             <div class="tax-disc-row">
                 <div class="mini-tag-inp">
                     <span>Disc:</span>
-                    <input type="text" id="ibDiscVal" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal()">
-                    <select id="ibDiscType" onchange="recalcBuilderGrandTotal()" style="width:36px;">
+                    <input type="text" id="ibDiscVal" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal(); saveDraftSession();">
+                    <select id="ibDiscType" onchange="recalcBuilderGrandTotal(); saveDraftSession();" style="width:36px;">
                         <option value="rs">₹</option>
                         <option value="pct">%</option>
                     </select>
                 </div>
                 <div class="mini-tag-inp">
                     <span>GST%:</span>
-                    <input type="text" id="ibGstPct" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal()">
+                    <input type="text" id="ibGstPct" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal(); saveDraftSession();">
                 </div>
                 <div style="text-align:right; font-size:11px; color:var(--text-muted);">
                     Sub: ₹<span id="ibSubTotal">0</span>
@@ -453,6 +504,33 @@
             <div class="mode-action-row">
                 <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Net: ₹<span id="ibGrandTotal">0.00</span></span>
                 <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save & Send Invoice ➤</button>
+            </div>
+        </div>
+
+        <!-- MODE $ : ORDER LIST MAKER (Smart 2-Letter Merge + Editable List + Print) -->
+        <div id="modeOrderPanel" class="mode-panel">
+            <div class="mode-bar-top">
+                <span>📋 $ ORDER LIST (Tap any line to edit)</span>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+            </div>
+            <input type="text" id="ordRawInput" class="m-inp" placeholder="Type items: tamatar dhanipatti parle g bread milk wala..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" oninput="parseOrderRawText()">
+            <div id="ordPreviewList" class="ord-preview-list"></div>
+            <div class="mode-action-row">
+                <button type="button" class="mini-add-btn" onclick="addBlankOrderLine()">+ Line</button>
+                <button type="button" class="mode-submit-btn" onclick="submitOrderMode()">Save Order List ➤</button>
+            </div>
+        </div>
+
+        <!-- MODE = : LIVE EXPRESSION CALCULATOR -->
+        <div id="modeCalcPanel" class="mode-panel">
+            <div class="mode-bar-top">
+                <span>🧮 = LIVE CALCULATOR (Note only)</span>
+                <span id="calcLiveResult" style="font-size:14px; color:var(--num-color);">= 0.00</span>
+                <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
+            </div>
+            <input type="text" id="calcExprInput" class="m-inp" placeholder="Ex: 45+35+20+45 or 120*5..." autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="evaluateLiveCalc()" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitCalcMode();}">
+            <div class="mode-action-row">
+                <button type="button" class="mode-submit-btn" onclick="submitCalcMode()">Save Calculation Note ➤</button>
             </div>
         </div>
 
@@ -496,16 +574,35 @@
     </form>
 </footer>
 
-<!-- PAGE SETUP & STATEMENT PRINT MODAL -->
-<div id="stmtModal" onclick="if(event.target===this) closePrintSetupModal()">
-    <div class="stmt-card">
+<!-- MODAL 1: SHOP DETAILS SETUP -->
+<div id="shopModal" class="center-modal" onclick="if(event.target===this) closeShopModal()">
+    <div class="modal-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <b>🖨️ Page Setup & Khata Statement</b>
-            <span onclick="closePrintSetupModal()" style="font-size:22px; cursor:pointer;">&times;</span>
+            <b>🏪 Shop Details (For Print)</b>
+            <span onclick="closeShopModal()" style="font-size:22px; cursor:pointer;">&times;</span>
         </div>
         <div class="s-field">
-            <label>Shop / Header Name (Print ke liye)</label>
-            <input type="text" id="shopTitleInp" value="LENE DEN PRO" autocomplete="off" data-lpignore="true">
+            <label>Shop Name (Default: Market Chatapp)</label>
+            <input type="text" id="shopNameInp" placeholder="Market Chatapp" autocomplete="off" data-lpignore="true">
+        </div>
+        <div class="s-field">
+            <label>Address (Default: India)</label>
+            <input type="text" id="shopAddrInp" placeholder="India" autocomplete="off" data-lpignore="true">
+        </div>
+        <div class="s-field">
+            <label>Shop Contact Number (Optional)</label>
+            <input type="text" id="shopPhoneInp" placeholder="Ex: 9876543210" autocomplete="off" data-lpignore="true">
+        </div>
+        <button type="button" onclick="saveShopDetails()" style="width:100%; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">✔ Save Shop Info</button>
+    </div>
+</div>
+
+<!-- MODAL 2: PAGE SETUP & STATEMENT PRINT -->
+<div id="stmtModal" class="center-modal" onclick="if(event.target===this) closePrintSetupModal()">
+    <div class="modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <b>📄 Page Setup & Statement</b>
+            <span onclick="closePrintSetupModal()" style="font-size:22px; cursor:pointer;">&times;</span>
         </div>
         <div class="s-field">
             <label>Printer / Paper Size Setup</label>
@@ -534,28 +631,116 @@
 <div id="printArea"></div>
 
 <script>
-    let customers = JSON.parse(localStorage.getItem('ld_v19_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v19_chats')) || {};
-    let activeID = null;
-    let selectedCustType = 'General';
+    const GENERAL_ID = 'C_GENERAL_WALKIN';
+    let customers = JSON.parse(localStorage.getItem('mc_v20_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('mc_v20_chats')) || {};
+    let activeID = GENERAL_ID;
+    let selectedCustType = 'General'; // 'General' | 'Dear Customer' | 'Agency/Party'
     let editIndex = null;
+    let hideNotesAndOrders = false;
 
     let undoStack = [];
     let builderItems = [];
     let draftQty = 1;
+    let orderLines = [];
 
     let btDevice = null;
     let btCharacteristic = null;
 
-    // Load saved print preferences
-    const savedPaper = localStorage.getItem('ld_v19_paper') || '58mm';
-    const savedShop = localStorage.getItem('ld_v19_shop') || 'LENE DEN PRO';
-    document.getElementById('paperSizeSelect').value = savedPaper;
-    document.getElementById('shopTitleInp').value = savedShop;
+    // --- SHOP PROFILE & PRINT PREFERENCES ---
+    function getShopProfile() {
+        return {
+            name: (localStorage.getItem('mc_shop_name') || '').trim() || 'Market Chatapp',
+            addr: (localStorage.getItem('mc_shop_addr') || '').trim() || 'India',
+            phone: (localStorage.getItem('mc_shop_phone') || '').trim()
+        };
+    }
 
+    function openShopModal() {
+        document.getElementById('shopNameInp').value = localStorage.getItem('mc_shop_name') || '';
+        document.getElementById('shopAddrInp').value = localStorage.getItem('mc_shop_addr') || '';
+        document.getElementById('shopPhoneInp').value = localStorage.getItem('mc_shop_phone') || '';
+        document.getElementById('shopModal').classList.add('show');
+    }
+    function closeShopModal() {
+        document.getElementById('shopModal').classList.remove('show');
+    }
+    function saveShopDetails() {
+        localStorage.setItem('mc_shop_name', document.getElementById('shopNameInp').value.trim());
+        localStorage.setItem('mc_shop_addr', document.getElementById('shopAddrInp').value.trim());
+        localStorage.setItem('mc_shop_phone', document.getElementById('shopPhoneInp').value.trim());
+        closeShopModal();
+        alert("Shop details saved!");
+    }
+
+    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v20_paper') || '58mm';
     function savePaperPreference() {
-        localStorage.setItem('ld_v19_paper', document.getElementById('paperSizeSelect').value);
-        localStorage.setItem('ld_v19_shop', document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO');
+        localStorage.setItem('mc_v20_paper', document.getElementById('paperSizeSelect').value);
+    }
+
+    // --- THREE DOTS MENU ---
+    function toggleHdrMenu() {
+        document.getElementById('hdrMenuDropdown').classList.toggle('show');
+    }
+    function closeHdrMenu() {
+        document.getElementById('hdrMenuDropdown').classList.remove('show');
+    }
+
+    // --- HIDE / SHOW NORMAL CHAT & ORDERS ---
+    function toggleHideNotes() {
+        hideNotesAndOrders = !hideNotesAndOrders;
+        document.getElementById('hideNotesState').innerText = hideNotesAndOrders ? 'Hidden' : 'Shown';
+        renderMessages();
+    }
+
+    // --- LAST SESSION AUTO-SAVE & RESTORE ---
+    function saveDraftSession() {
+        const session = {
+            activeID,
+            selectedCustType,
+            custName: document.getElementById('custName').value,
+            custMobile: document.getElementById('custMobile').value,
+            chatInput: document.getElementById('chatInput').value,
+            builderItems,
+            ibWalkinName: document.getElementById('ibWalkinName').value,
+            ibName: document.getElementById('ibName').value,
+            ibPrice: document.getElementById('ibPrice').value,
+            ibDiscVal: document.getElementById('ibDiscVal').value,
+            ibDiscType: document.getElementById('ibDiscType').value,
+            ibGstPct: document.getElementById('ibGstPct').value,
+            theme: document.body.getAttribute('data-theme') || 'dark'
+        };
+        localStorage.setItem('mc_v20_session', JSON.stringify(session));
+    }
+
+    function restoreLastSession() {
+        const raw = localStorage.getItem('mc_v20_session');
+        if (!raw) {
+            updateTypeUI();
+            renderMessages();
+            return;
+        }
+        try {
+            const s = JSON.parse(raw);
+            if (s.theme === 'light') document.body.setAttribute('data-theme', 'light');
+            selectedCustType = s.selectedCustType || 'General';
+            activeID = s.activeID || GENERAL_ID;
+            document.getElementById('custName').value = s.custName || '';
+            document.getElementById('custMobile').value = s.custMobile || '';
+            document.getElementById('chatInput').value = s.chatInput || '';
+            if (Array.isArray(s.builderItems)) builderItems = s.builderItems;
+            document.getElementById('ibWalkinName').value = s.ibWalkinName || '';
+            document.getElementById('ibName').value = s.ibName || '';
+            document.getElementById('ibPrice').value = s.ibPrice || '';
+            document.getElementById('ibDiscVal').value = s.ibDiscVal || '';
+            document.getElementById('ibDiscType').value = s.ibDiscType || 'rs';
+            document.getElementById('ibGstPct').value = s.ibGstPct || '';
+            updateTypeUI();
+            renderMessages();
+        } catch (e) {
+            updateTypeUI();
+            renderMessages();
+        }
     }
 
     // --- HINDI / NON-ASCII HELPER FOR 58MM BLUETOOTH ESC/POS ---
@@ -564,31 +749,29 @@
     }
     function toSafeEscPosItemName(name, index) {
         const clean = String(name || '').trim();
-        if (!clean || hasNonAscii(clean)) {
-            return `Item-${index + 1}`;
-        }
+        if (!clean || hasNonAscii(clean)) return `Item-${index + 1}`;
         return clean;
     }
 
     // --- SLIM PILL STRIP HANDLER ---
     function triggerPill(cmd) {
-        if (cmd === '@') {
-            activateInvoiceMode();
-        } else if (cmd === '#1') {
-            activateBillMode();
-        } else if (cmd === '#2') {
-            activateReceiptMode();
-        } else if (cmd === '+' || cmd === '-') {
+        if (cmd === '@') activateInvoiceMode();
+        else if (cmd === '$') activateOrderMode();
+        else if (cmd === '=') activateCalcMode();
+        else if (cmd === '#1') activateBillMode();
+        else if (cmd === '#2') activateReceiptMode();
+        else if (cmd === '+' || cmd === '-') {
             resetToDefaultBox();
             const inp = document.getElementById('chatInput');
             if (!inp.value.startsWith(cmd)) {
                 inp.value = cmd + inp.value.replace(/^[+-]/, '');
             }
             inp.focus();
+            saveDraftSession();
         }
     }
 
-    // --- JADU BOX TRIGGER (@, #1, #2) ---
+    // --- JADU BOX TRIGGER (@, $, =, #1, #2) ---
     function onJaduInput() {
         const inp = document.getElementById('chatInput');
         const val = inp.value;
@@ -597,20 +780,18 @@
         inp.style.height = Math.min(inp.scrollHeight, 100) + 'px';
 
         const trimmed = val.trim();
-        if (trimmed === '@') {
-            inp.value = '';
-            activateInvoiceMode();
-        } else if (trimmed === '#1') {
-            inp.value = '';
-            activateBillMode();
-        } else if (trimmed === '#2') {
-            inp.value = '';
-            activateReceiptMode();
-        }
+        if (trimmed === '@') { inp.value = ''; activateInvoiceMode(); }
+        else if (trimmed === '$') { inp.value = ''; activateOrderMode(); }
+        else if (trimmed === '=') { inp.value = ''; activateCalcMode(); }
+        else if (trimmed === '#1') { inp.value = ''; activateBillMode(); }
+        else if (trimmed === '#2') { inp.value = ''; activateReceiptMode(); }
+        saveDraftSession();
     }
 
     function resetToDefaultBox() {
         document.getElementById('modeInvoicePanel').classList.remove('active');
+        document.getElementById('modeOrderPanel').classList.remove('active');
+        document.getElementById('modeCalcPanel').classList.remove('active');
         document.getElementById('modeBillPanel').classList.remove('active');
         document.getElementById('modeReceiptPanel').classList.remove('active');
         document.getElementById('defaultCapsule').style.display = 'flex';
@@ -619,6 +800,16 @@
         inp.style.height = '36px';
         editIndex = null;
         builderItems = [];
+        orderLines = [];
+        saveDraftSession();
+    }
+
+    function hideDefaultBarForMode(panelId) {
+        document.getElementById('defaultCapsule').style.display = 'none';
+        document.getElementById('quickPillStrip').style.display = 'none';
+        ['modeInvoicePanel', 'modeOrderPanel', 'modeCalcPanel', 'modeBillPanel', 'modeReceiptPanel'].forEach(id => {
+            document.getElementById(id).classList.toggle('active', id === panelId);
+        });
     }
 
     function activateInvoiceMode(idx = null) {
@@ -633,6 +824,8 @@
         document.getElementById('ibDiscVal').value = '';
         document.getElementById('ibDiscType').value = 'rs';
         document.getElementById('ibGstPct').value = '';
+        document.getElementById('ibWalkinName').style.display = (selectedCustType === 'General') ? 'block' : 'none';
+        document.getElementById('ibWalkinName').value = '';
 
         if (idx !== null && chats[cust.id][idx].kind === 'structured_invoice') {
             const inv = chats[cust.id][idx];
@@ -641,19 +834,47 @@
             document.getElementById('ibDiscVal').value = inv.discVal || '';
             document.getElementById('ibDiscType').value = inv.discType || 'rs';
             document.getElementById('ibGstPct').value = inv.gstPct || '';
+            document.getElementById('ibWalkinName').value = inv.walkinName || '';
         } else {
             document.getElementById('invModeTitle').innerText = `🧾 @ INVOICE (${cust.name})`;
             builderItems = [];
         }
 
-        document.getElementById('defaultCapsule').style.display = 'none';
-        document.getElementById('quickPillStrip').style.display = 'none';
-        document.getElementById('modeBillPanel').classList.remove('active');
-        document.getElementById('modeReceiptPanel').classList.remove('active');
-        document.getElementById('modeInvoicePanel').classList.add('active');
-
+        hideDefaultBarForMode('modeInvoicePanel');
         renderBuilderList();
         document.getElementById('ibName').focus();
+    }
+
+    function activateOrderMode(idx = null) {
+        const cust = getValidCustomer();
+        if (!cust) { resetToDefaultBox(); return; }
+
+        editIndex = idx;
+        document.getElementById('ordRawInput').value = '';
+        if (idx !== null && chats[cust.id][idx].kind === 'order_list') {
+            orderLines = [...chats[cust.id][idx].lines];
+        } else {
+            orderLines = [];
+        }
+        hideDefaultBarForMode('modeOrderPanel');
+        renderOrderPreview();
+        document.getElementById('ordRawInput').focus();
+    }
+
+    function activateCalcMode(idx = null) {
+        const cust = getValidCustomer();
+        if (!cust) { resetToDefaultBox(); return; }
+
+        editIndex = idx;
+        const inp = document.getElementById('calcExprInput');
+        if (idx !== null && chats[cust.id][idx].kind === 'calc_note') {
+            inp.value = chats[cust.id][idx].expr || '';
+        } else {
+            inp.value = '';
+        }
+        hideDefaultBarForMode('modeCalcPanel');
+        evaluateLiveCalc();
+        inp.focus();
     }
 
     function activateBillMode(idx = null) {
@@ -678,12 +899,7 @@
             document.getElementById('billModeTitle').innerText = `📄 #1 BILL ENTRY (${cust.name})`;
         }
 
-        document.getElementById('defaultCapsule').style.display = 'none';
-        document.getElementById('quickPillStrip').style.display = 'none';
-        document.getElementById('modeInvoicePanel').classList.remove('active');
-        document.getElementById('modeReceiptPanel').classList.remove('active');
-        document.getElementById('modeBillPanel').classList.add('active');
-
+        hideDefaultBarForMode('modeBillPanel');
         document.getElementById('billAmount').focus();
     }
 
@@ -697,7 +913,7 @@
         document.getElementById('recAmount').value = '';
         document.getElementById('recPerson').value = '';
 
-        const labelPrefix = selectedCustType === 'Agency' ? '✔ #2 PAYMENT PAID' : '✔ #2 JAMA RECEIPT';
+        const labelPrefix = selectedCustType === 'Agency/Party' ? '✔ #2 PAYMENT PAID' : '✔ #2 JAMA RECEIPT';
         if (idx !== null && chats[cust.id][idx].kind === 'receipt') {
             const item = chats[cust.id][idx];
             document.getElementById('recModeTitle').innerText = `✏️ EDIT RECEIPT`;
@@ -707,12 +923,7 @@
             document.getElementById('recModeTitle').innerText = `${labelPrefix} (${cust.name})`;
         }
 
-        document.getElementById('defaultCapsule').style.display = 'none';
-        document.getElementById('quickPillStrip').style.display = 'none';
-        document.getElementById('modeInvoicePanel').classList.remove('active');
-        document.getElementById('modeBillPanel').classList.remove('active');
-        document.getElementById('modeReceiptPanel').classList.add('active');
-
+        hideDefaultBarForMode('modeReceiptPanel');
         document.getElementById('recAmount').focus();
     }
 
@@ -721,7 +932,8 @@
         undoStack.push({
             customers: JSON.stringify(customers),
             chats: JSON.stringify(chats),
-            activeID: activeID
+            activeID: activeID,
+            selectedCustType: selectedCustType
         });
         if (undoStack.length > 15) undoStack.shift();
         document.getElementById('undoBtn').disabled = false;
@@ -732,10 +944,18 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
 
-        if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
+        selectedCustType = prev.selectedCustType || 'General';
+        updateTypeUI();
+
+        if (prev.activeID === GENERAL_ID) {
+            activeID = GENERAL_ID;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            renderMessages();
+        } else if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
             selectCustomer(prev.activeID);
         } else {
             activeID = null;
@@ -744,55 +964,104 @@
             renderMessages();
         }
         renderSidebarList();
+        saveDraftSession();
         document.getElementById('undoBtn').disabled = (undoStack.length === 0);
     }
 
-    // --- CUSTOMER TYPE & NEW BUTTON ---
-    function toggleCustomerType() {
-        selectedCustType = (selectedCustType === 'General') ? 'Agency' : 'General';
+    // --- 3 CUSTOMER TYPES: GENERAL -> DEAR CUSTOMER -> AGENCY/PARTY ---
+    function cycleCustomerType() {
+        if (selectedCustType === 'General') {
+            selectedCustType = 'Dear Customer';
+            if (activeID === GENERAL_ID) activeID = null;
+        } else if (selectedCustType === 'Dear Customer') {
+            selectedCustType = 'Agency/Party';
+            if (activeID === GENERAL_ID) activeID = null;
+        } else {
+            selectedCustType = 'General';
+            activeID = GENERAL_ID;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+        }
         updateTypeUI();
-        if (activeID) {
+        if (activeID && activeID !== GENERAL_ID) {
             const c = customers.find(x => x.id === activeID);
             if (c) {
                 pushUndoState();
                 c.type = selectedCustType;
-                localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
+                localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
             }
         }
+        renderMessages();
+        saveDraftSession();
     }
 
     function updateTypeUI() {
         const btn = document.getElementById('custTypeBtn');
-        btn.innerText = selectedCustType;
-        btn.classList.toggle('agency', selectedCustType === 'Agency');
+        const nameInp = document.getElementById('custName');
+        const mobInp = document.getElementById('custMobile');
 
-        if (selectedCustType === 'Agency') {
-            document.getElementById('lblBill').innerText = 'AGENCY BILL';
-            document.getElementById('lblJama').innerText = 'PAID TO AGENCY';
-            document.getElementById('lblNet').innerText = 'AGENCY BAL';
-        } else {
+        btn.innerText = selectedCustType;
+        btn.classList.remove('dear', 'agency');
+
+        if (selectedCustType === 'General') {
+            activeID = GENERAL_ID;
+            nameInp.disabled = true;
+            mobInp.disabled = true;
+            nameInp.placeholder = 'General Walk-in Mode';
+            mobInp.placeholder = 'No Mobile Required';
             document.getElementById('lblBill').innerText = 'TOTAL BILL';
             document.getElementById('lblJama').innerText = 'TOTAL JAMA';
             document.getElementById('lblNet').innerText = 'NET CREDIT';
+        } else if (selectedCustType === 'Dear Customer') {
+            btn.classList.add('dear');
+            nameInp.disabled = false;
+            mobInp.disabled = false;
+            nameInp.placeholder = 'Customer Name *';
+            mobInp.placeholder = '10-Digit Mobile *';
+            document.getElementById('lblBill').innerText = 'TOTAL BILL';
+            document.getElementById('lblJama').innerText = 'TOTAL JAMA';
+            document.getElementById('lblNet').innerText = 'NET CREDIT';
+        } else {
+            btn.classList.add('agency');
+            nameInp.disabled = false;
+            mobInp.disabled = false;
+            nameInp.placeholder = 'Agency / Party Name *';
+            mobInp.placeholder = '10-Digit Mobile *';
+            document.getElementById('lblBill').innerText = 'AGENCY BILL';
+            document.getElementById('lblJama').innerText = 'PAID TO AGENCY';
+            document.getElementById('lblNet').innerText = 'AGENCY BAL';
         }
     }
 
     function startNewCustomer() {
-        activeID = null;
         editIndex = null;
-        selectedCustType = 'General';
-        updateTypeUI();
         resetToDefaultBox();
-        document.getElementById('custName').value = '';
-        document.getElementById('custMobile').value = '';
         document.getElementById('chatInput').value = '';
         document.getElementById('match-dropdown').style.display = 'none';
-        renderMessages();
-        document.getElementById('custName').focus();
+
+        if (selectedCustType === 'General') {
+            // In General mode, + New keeps General chat ready
+            activeID = GENERAL_ID;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            renderMessages();
+        } else {
+            activeID = null;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            renderMessages();
+            document.getElementById('custName').focus();
+        }
+        saveDraftSession();
     }
 
-    // --- VALIDATION GUARD ---
+    // --- VALIDATION GUARD (Allows General without Name/Mobile) ---
     function getValidCustomer() {
+        if (selectedCustType === 'General') {
+            activeID = GENERAL_ID;
+            return { id: GENERAL_ID, name: 'General Walk-in', mobile: 'General', type: 'General' };
+        }
+
         const nameEl = document.getElementById('custName');
         const mobEl = document.getElementById('custMobile');
         const name = nameEl.value.trim();
@@ -800,7 +1069,7 @@
         mobEl.value = mobile;
 
         if (name.length < 2 || mobile.length !== 10) {
-            alert("Pehle valid Customer Name (min 2 letters) aur 10-digit Mobile Number dalein!");
+            alert(`Pehle ${selectedCustType} ka Name (min 2 letters) aur 10-digit Mobile Number dalein (ya upar 'General' mode chunein)!`);
             return null;
         }
 
@@ -808,11 +1077,11 @@
         if (!cust) {
             cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
         } else {
             cust.name = name;
             cust.type = selectedCustType;
-            localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
@@ -820,6 +1089,9 @@
 
     // --- HEADER SEARCH & MATCHING ---
     function onCustomerInput() {
+        saveDraftSession();
+        if (selectedCustType === 'General') return;
+
         const nameVal = document.getElementById('custName').value.trim().toLowerCase();
         const mobVal = document.getElementById('custMobile').value.replace(/\D/g, '');
         document.getElementById('custMobile').value = mobVal;
@@ -833,7 +1105,7 @@
                 if (!document.getElementById('custName').value.trim()) {
                     document.getElementById('custName').value = exact.name;
                 }
-                selectedCustType = exact.type || 'General';
+                selectedCustType = (exact.type === 'Agency/Party') ? 'Agency/Party' : 'Dear Customer';
                 updateTypeUI();
                 dd.style.display = 'none';
                 renderMessages();
@@ -856,7 +1128,7 @@
         if (matches.length > 0) {
             dd.innerHTML = matches.map(c => `
                 <div class="match-item" onpointerdown="event.preventDefault(); selectCustomer('${c.id}')">
-                    <div><b>${escapeHTML(c.name)}</b> <span style="font-size:10px; opacity:0.7;">[${c.type || 'General'}]</span></div>
+                    <div><b>${escapeHTML(c.name)}</b> <span style="font-size:10px; opacity:0.7;">[${c.type || 'Dear Customer'}]</span></div>
                     <span style="color:var(--text-accent);">${c.mobile}</span>
                 </div>
             `).join('');
@@ -869,17 +1141,29 @@
     }
 
     function selectCustomer(id) {
+        if (id === GENERAL_ID) {
+            selectedCustType = 'General';
+            activeID = GENERAL_ID;
+            document.getElementById('custName').value = '';
+            document.getElementById('custMobile').value = '';
+            updateTypeUI();
+            document.getElementById('sidebar').classList.remove('open');
+            resetToDefaultBox();
+            renderMessages();
+            return;
+        }
         const c = customers.find(x => x.id === id);
         if (!c) return;
         activeID = c.id;
+        selectedCustType = (c.type === 'Agency/Party') ? 'Agency/Party' : 'Dear Customer';
+        updateTypeUI();
         document.getElementById('custName').value = c.name;
         document.getElementById('custMobile').value = c.mobile;
-        selectedCustType = c.type || 'General';
-        updateTypeUI();
         document.getElementById('match-dropdown').style.display = 'none';
         document.getElementById('sidebar').classList.remove('open');
         resetToDefaultBox();
         renderMessages();
+        saveDraftSession();
     }
 
     // --- SIDEBAR & INDIVIDUAL DELETE ---
@@ -891,15 +1175,23 @@
     function renderSidebarList() {
         const q = (document.getElementById('sbSearch').value || '').toLowerCase();
         const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.mobile.includes(q));
-        document.getElementById('customerList').innerHTML = filtered.map(c => `
+        const genItem = `
+            <div class="sb-item" style="background:rgba(56,189,248,0.12);">
+                <div class="sb-info" onclick="selectCustomer('${GENERAL_ID}')">
+                    <b>General Walk-in Khata</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(56,189,248,0.25);">Default</span>
+                    <br><small style="opacity:0.75;">All walk-in bills & orders</small>
+                </div>
+            </div>
+        `;
+        document.getElementById('customerList').innerHTML = genItem + (filtered.map(c => `
             <div class="sb-item">
                 <div class="sb-info" onclick="selectCustomer('${c.id}')">
-                    <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'General'}</span>
+                    <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'Dear Customer'}</span>
                     <br><small style="opacity:0.75;">${c.mobile}</small>
                 </div>
                 <button class="sb-del-btn" onclick="deleteSavedCustomer('${c.id}')" title="Delete Khata">🗑️</button>
             </div>
-        `).join('') || '<div style="padding:15px; opacity:0.6;">No saved khata found</div>';
+        `).join('') || '<div style="padding:15px; opacity:0.6;">No saved customer yet</div>');
     }
 
     function deleteSavedCustomer(id) {
@@ -911,8 +1203,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -927,6 +1219,7 @@
         const body = document.body;
         if (body.getAttribute('data-theme') === 'light') body.removeAttribute('data-theme');
         else body.setAttribute('data-theme', 'light');
+        saveDraftSession();
     }
 
     // --- NORMAL CHAT VS '+' (JAMA) VS '-' (BILL/CREDIT) ---
@@ -944,6 +1237,8 @@
         if (!text) return;
 
         if (text === '@') { input.value = ''; activateInvoiceMode(); return; }
+        if (text === '$') { input.value = ''; activateOrderMode(); return; }
+        if (text === '=') { input.value = ''; activateCalcMode(); return; }
         if (text === '#1') { input.value = ''; activateBillMode(); return; }
         if (text === '#2') { input.value = ''; activateReceiptMode(); return; }
 
@@ -992,16 +1287,19 @@
             });
         }
 
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
         input.value = '';
         input.style.height = '36px';
+        saveDraftSession();
         renderMessages();
     }
 
-    // --- @ INLINE INVOICE BUILDER (ZERO-BLINK + DIRECT QTY + DISCOUNT + GST) ---
+    // --- @ FAST AUTO-ROW INVOICE BUILDER ---
     function handleInvNameEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
+            const nameVal = document.getElementById('ibName').value.trim();
+            if (!nameVal) return; // Validation: don't jump if item name is empty
             document.getElementById('ibPrice').focus();
         }
     }
@@ -1009,6 +1307,7 @@
     function handleInvPriceEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
+            // Automatically adds row and returns focus to Item Name for next row
             addInvoiceItem();
         }
     }
@@ -1029,14 +1328,16 @@
         const nameEl = document.getElementById('ibName');
         const priceEl = document.getElementById('ibPrice');
         const name = nameEl.value.trim();
-        const cleanedPrice = priceEl.value.replace(/[^0-9.]/g, '');
-        const rawPrice = parseFloat(cleanedPrice);
-        const price = (!isNaN(rawPrice) && rawPrice >= 0) ? rawPrice : 0;
 
+        // Validation: prevent blank/junk rows
         if (!name) {
             nameEl.focus();
             return;
         }
+
+        const cleanedPrice = priceEl.value.replace(/[^0-9.]/g, '');
+        const rawPrice = parseFloat(cleanedPrice);
+        const price = (!isNaN(rawPrice) && rawPrice >= 0) ? rawPrice : 0;
 
         builderItems.push({ name: name, price: price, qty: draftQty || 1 });
         nameEl.value = '';
@@ -1045,6 +1346,7 @@
         document.getElementById('ibDraftQty').value = '1';
 
         renderBuilderList(true);
+        saveDraftSession();
         if (document.activeElement !== nameEl) {
             nameEl.focus();
         }
@@ -1052,7 +1354,10 @@
 
     function editBuilderItemName(idx, newName) {
         const cleaned = newName.trim();
-        if (cleaned) builderItems[idx].name = cleaned;
+        if (cleaned) {
+            builderItems[idx].name = cleaned;
+            saveDraftSession();
+        }
     }
 
     function editBuilderItemPrice(idx, inputEl) {
@@ -1065,6 +1370,7 @@
             subEl.innerText = '₹' + (builderItems[idx].price * builderItems[idx].qty).toFixed(0);
         }
         recalcBuilderGrandTotal();
+        saveDraftSession();
     }
 
     function onRowQtyTyped(idx, inputEl) {
@@ -1077,6 +1383,7 @@
             subEl.innerText = '₹' + (builderItems[idx].price * builderItems[idx].qty).toFixed(0);
         }
         recalcBuilderGrandTotal();
+        saveDraftSession();
     }
 
     function updateBuilderItemQty(i, delta) {
@@ -1084,6 +1391,7 @@
         if (builderItems[i].qty <= 0) {
             builderItems.splice(i, 1);
             renderBuilderList(false);
+            saveDraftSession();
             return;
         }
         const qtyEl = document.getElementById(`ibQty_${i}`);
@@ -1091,6 +1399,7 @@
         if (qtyEl) qtyEl.value = builderItems[i].qty;
         if (subEl) subEl.innerText = '₹' + (builderItems[i].price * builderItems[i].qty).toFixed(0);
         recalcBuilderGrandTotal();
+        saveDraftSession();
     }
 
     function computeInvoiceTotals() {
@@ -1126,7 +1435,7 @@
         const listEl = document.getElementById('invMiniList');
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:10px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Rate optional)</div>`;
+            listEl.innerHTML = `<div style="padding:10px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar Enter dabayein -> Rate par Enter se auto-row banegi</div>`;
             recalcBuilderGrandTotal();
             return;
         }
@@ -1156,6 +1465,14 @@
     function submitInvoiceMode() {
         const cust = getValidCustomer();
         if (!cust) return;
+
+        // If user typed a last item in ibName but forgot Enter, include it cleanly
+        const pendingName = document.getElementById('ibName').value.trim();
+        if (pendingName) {
+            const pPrice = parseFloat(document.getElementById('ibPrice').value.replace(/[^0-9.]/g, '')) || 0;
+            builderItems.push({ name: pendingName, price: pPrice, qty: draftQty || 1 });
+        }
+
         const validItems = builderItems.filter(it => it.name && it.qty > 0);
         if (validItems.length === 0) return alert("Kam se kam 1 valid item add karein!");
 
@@ -1163,11 +1480,13 @@
         const t = computeInvoiceTotals();
         const now = new Date();
         const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const walkinName = document.getElementById('ibWalkinName').value.trim();
         if (!chats[cust.id]) chats[cust.id] = [];
 
         const invData = {
             kind: 'structured_invoice',
             invNo: (editIndex !== null && chats[cust.id][editIndex].invNo) ? chats[cust.id][editIndex].invNo : 'INV-' + (chats[cust.id].length + 101),
+            walkinName: walkinName,
             items: validItems,
             subTotal: t.subTotal,
             discVal: t.discVal,
@@ -1188,7 +1507,146 @@
             chats[cust.id].push(invData);
         }
 
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        resetToDefaultBox();
+        renderMessages();
+    }
+
+    // --- $ ORDER LIST MAKER (SMART 2-CHAR MERGE + EDITABLE) ---
+    function parseOrderRawText() {
+        const raw = document.getElementById('ordRawInput').value;
+        const tokens = raw.trim().split(/\s+/).filter(Boolean);
+        const merged = [];
+
+        tokens.forEach(tok => {
+            // If token is 1 or 2 letters/digits (e.g., "g", "kg", "2", "lt") and there's a previous line, attach it
+            if (tok.length <= 2 && merged.length > 0) {
+                merged[merged.length - 1] += ' ' + tok;
+            } else {
+                merged.push(tok);
+            }
+        });
+
+        orderLines = merged;
+        renderOrderPreview();
+    }
+
+    function renderOrderPreview() {
+        const box = document.getElementById('ordPreviewList');
+        if (orderLines.length === 0) {
+            box.innerHTML = `<div style="padding:8px; text-align:center; font-size:11px; color:var(--text-muted);">Upar items likhein—har item ki alag editable line ban jayegi</div>`;
+            return;
+        }
+        box.innerHTML = orderLines.map((line, i) => `
+            <div class="ord-edit-row">
+                <span style="font-size:11px; color:var(--text-muted);">${i + 1}.</span>
+                <input type="text" value="${escapeHTML(line)}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="orderLines[${i}] = this.value">
+                <button type="button" class="q-btn" style="color:#ff6b6b;" onclick="removeOrderLine(${i})">&times;</button>
+            </div>
+        `).join('');
+    }
+
+    function addBlankOrderLine() {
+        orderLines.push('');
+        renderOrderPreview();
+        const inputs = document.querySelectorAll('#ordPreviewList input');
+        if (inputs.length > 0) inputs[inputs.length - 1].focus();
+    }
+
+    function removeOrderLine(i) {
+        orderLines.splice(i, 1);
+        renderOrderPreview();
+    }
+
+    function submitOrderMode() {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        const cleanLines = orderLines.map(l => l.trim()).filter(Boolean);
+        if (cleanLines.length === 0) return alert("Kam se kam 1 order item likhein!");
+
+        pushUndoState();
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (!chats[cust.id]) chats[cust.id] = [];
+
+        const ordRecord = {
+            kind: 'order_list',
+            ordNo: (editIndex !== null && chats[cust.id][editIndex].ordNo) ? chats[cust.id][editIndex].ordNo : 'ORD-' + (chats[cust.id].length + 101),
+            lines: cleanLines,
+            amount: 0,
+            ts: Date.now(),
+            time: timeStr,
+            deleted: false,
+            edited: editIndex !== null
+        };
+
+        if (editIndex !== null && chats[cust.id][editIndex].kind === 'order_list') {
+            chats[cust.id][editIndex] = ordRecord;
+        } else {
+            chats[cust.id].push(ordRecord);
+        }
+
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
+        resetToDefaultBox();
+        renderMessages();
+    }
+
+    // --- = LIVE EXPRESSION CALCULATOR ---
+    function evaluateLiveCalc() {
+        const raw = document.getElementById('calcExprInput').value;
+        // Allow only numbers, decimal, spaces, and + - * / ( ) %
+        const safeExpr = raw.replace(/[^0-9+\-*/().%\s]/g, '');
+        const resEl = document.getElementById('calcLiveResult');
+        if (!safeExpr.trim()) {
+            resEl.innerText = '= 0.00';
+            return 0;
+        }
+        try {
+            // Strip trailing operators while typing
+            const trimmedExpr = safeExpr.replace(/[+\-*/.%(\s]+$/, '');
+            if (!trimmedExpr) { resEl.innerText = '= 0.00'; return 0; }
+            const val = Function('"use strict"; return (' + trimmedExpr + ')')();
+            if (typeof val === 'number' && isFinite(val)) {
+                resEl.innerText = '= ' + val.toFixed(2);
+                return val;
+            }
+        } catch (e) {}
+        resEl.innerText = '= ...';
+        return null;
+    }
+
+    function submitCalcMode() {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        const expr = document.getElementById('calcExprInput').value.trim();
+        if (!expr) return;
+        const result = evaluateLiveCalc();
+        if (result === null) return alert("Valid calculation likhein (Ex: 45+35+20+45)");
+
+        pushUndoState();
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (!chats[cust.id]) chats[cust.id] = [];
+
+        const calcRecord = {
+            kind: 'calc_note',
+            expr: expr,
+            result: result,
+            text: `${expr} = ${result.toFixed(2)}`,
+            amount: 0,
+            ts: Date.now(),
+            time: timeStr,
+            deleted: false,
+            edited: editIndex !== null
+        };
+
+        if (editIndex !== null && chats[cust.id][editIndex].kind === 'calc_note') {
+            chats[cust.id][editIndex] = calcRecord;
+        } else {
+            chats[cust.id].push(calcRecord);
+        }
+
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1210,7 +1668,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1231,7 +1689,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1255,26 +1713,43 @@
                     } else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') {
                         totalBill += amt;
                     }
+                    // 'note', 'calc_note', and 'order_list' do NOT affect Bill/Jama
+                }
+
+                // Hide Notes & Orders when filter is active
+                if (hideNotesAndOrders && (m.kind === 'note' || m.kind === 'calc_note' || m.kind === 'order_list')) {
+                    return;
                 }
 
                 const div = document.createElement('div');
                 const delClass = m.deleted ? 'msg-deleted' : '';
                 const editTag = m.edited ? ' <span style="font-size:10px; opacity:0.75;">(Edited)</span>' : '';
 
-                if (m.kind === 'note') {
+                if (m.kind === 'note' || m.kind === 'calc_note') {
+                    const headerTag = m.kind === 'calc_note' ? `<div class="parchi-header"><span>🧮 CALCULATION</span><span>${escapeHTML(m.time)}</span></div>` : '';
                     div.className = `message msg-note ${delClass}`;
                     div.innerHTML = `
-                        <div class="note-body" style="white-space:pre-wrap;"></div>
-                        ${renderCardFooter(i, m.deleted, true)}
+                        ${headerTag}
+                        <div class="note-body" style="white-space:pre-wrap; font-weight:${m.kind === 'calc_note' ? 'bold' : 'normal'};"></div>
+                        ${renderCardFooter(i, m.deleted, 'share_only')}
                     `;
                     div.querySelector('.note-body').textContent = m.text;
+                } else if (m.kind === 'order_list') {
+                    const itemsLi = (m.lines || []).map(l => `<li>${escapeHTML(l)}</li>`).join('');
+                    div.className = `message msg-order ${delClass}`;
+                    div.innerHTML = `
+                        <div class="parchi-header"><span>📋 ORDER LIST (${escapeHTML(m.ordNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
+                        <ol class="order-list-ol">${itemsLi}</ol>
+                        ${editTag ? `<div class="parchi-meta">${editTag}</div>` : ''}
+                        ${renderCardFooter(i, m.deleted, 'print_and_share')}
+                    `;
                 } else if (m.kind === 'quick_plus') {
                     div.className = `message msg-plus ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>✔ JAMA (+ ENTRY)</span><span>${escapeHTML(m.time)}</span></div>
                         <div style="font-size:16px; font-weight:bold; color:var(--num-color);">+ ₹ ${amt.toFixed(2)}${editTag}</div>
                         <div class="note-body parchi-meta"></div>
-                        ${renderCardFooter(i, m.deleted, false)}
+                        ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                     div.querySelector('.note-body').textContent = m.text;
                 } else if (m.kind === 'quick_minus') {
@@ -1283,17 +1758,17 @@
                         <div class="parchi-header"><span>📄 BILL / CREDIT (- ENTRY)</span><span>${escapeHTML(m.time)}</span></div>
                         <div style="font-size:16px; font-weight:bold; color:#ff6b6b;">- ₹ ${amt.toFixed(2)}${editTag}</div>
                         <div class="note-body parchi-meta"></div>
-                        ${renderCardFooter(i, m.deleted, false)}
+                        ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                     div.querySelector('.note-body').textContent = m.text;
                 } else if (m.kind === 'receipt') {
-                    const recTitle = selectedCustType === 'Agency' ? '✔ PAYMENT PAID (#2)' : '✔ JAMA RECEIPT (#2)';
+                    const recTitle = selectedCustType === 'Agency/Party' ? '✔ PAYMENT PAID (#2)' : '✔ JAMA RECEIPT (#2)';
                     div.className = `message msg-plus ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>${recTitle}</span><span>${escapeHTML(m.time)}</span></div>
                         <div style="font-size:17px; font-weight:bold; color:var(--num-color);">₹ ${amt.toFixed(2)}</div>
                         <div class="parchi-meta">By/To: <b>${escapeHTML(m.person)}</b>${editTag}</div>
-                        ${renderCardFooter(i, m.deleted, false)}
+                        ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                 } else if (m.kind === 'bill') {
                     const isCash = m.mode === 'Cash';
@@ -1302,7 +1777,7 @@
                         <div class="parchi-header"><span>📄 BILL #${escapeHTML(m.billNo)}</span><span>${escapeHTML(m.billDate)}</span></div>
                         <div style="font-size:17px; font-weight:bold;">₹ ${amt.toFixed(2)} <span style="font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(128,128,128,0.2);">${m.mode}</span></div>
                         <div class="parchi-meta">${selectedCustType} Entry${editTag}</div>
-                        ${renderCardFooter(i, m.deleted, false)}
+                        ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                 } else if (m.kind === 'structured_invoice') {
                     const rowsHTML = (m.items || []).map((it, idx) => `
@@ -1323,16 +1798,19 @@
                         taxDetails += `</div>`;
                     }
 
+                    const walkinTag = m.walkinName ? `<div style="font-size:11px; margin-bottom:4px;"><b>Customer:</b> ${escapeHTML(m.walkinName)}</div>` : '';
+
                     div.className = `message msg-invoice ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>🧾 INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
+                        ${walkinTag}
                         <table class="inv-table">
                             <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amt</th></tr></thead>
                             <tbody>${rowsHTML}</tbody>
                         </table>
                         ${taxDetails}
                         <div style="margin-top:5px; font-weight:bold; color:var(--num-color); font-size:14px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
-                        ${renderCardFooter(i, m.deleted, false)}
+                        ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                 }
                 box.appendChild(div);
@@ -1345,20 +1823,26 @@
         box.scrollTop = box.scrollHeight;
     }
 
-    function renderCardFooter(i, isDeleted, isNoteOnly) {
+    function renderCardFooter(i, isDeleted, btnMode) {
         if (isDeleted) {
             return `<div class="msg-info"><span style="color:#ff4b2b; font-weight:bold;">✖ CANCELLED RECORD</span></div>`;
         }
-        const actionBtn = isNoteOnly
-            ? `<button class="act-btn" onclick="shareNote(${i})" title="Share">📤 Share</button>`
-            : `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Receipt">🖨️ Print</button>`;
+        let midBtns = '';
+        if (btnMode === 'share_only') {
+            midBtns = `<button class="act-btn" onclick="shareNote(${i})" title="Share">📤 Share</button>`;
+        } else if (btnMode === 'print_and_share') {
+            midBtns = `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Order">🖨️ Print</button>
+                       <button class="act-btn" onclick="shareNote(${i})" title="Share">📤</button>`;
+        } else {
+            midBtns = `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Receipt">🖨️ Print</button>`;
+        }
 
         return `
             <div class="msg-info">
                 <span style="opacity:0.75;">#${i + 1}</span>
                 <div class="card-actions">
                     <button class="act-btn" onclick="editRecord(${i})" title="Edit">✏️</button>
-                    ${actionBtn}
+                    ${midBtns}
                     <button class="act-btn" onclick="delMsg(${i})" style="color:#ff4b2b;" title="Delete">🗑️</button>
                 </div>
             </div>
@@ -1369,12 +1853,16 @@
         const cust = getValidCustomer();
         if (!cust) return;
         const m = chats[cust.id][i];
-        const shareText = `${cust.name} (${cust.mobile}):\n${m.text}\n(${m.time})`;
+        let body = m.text || '';
+        if (m.kind === 'order_list') {
+            body = `Order List (${m.ordNo}):\n` + (m.lines || []).map((l, idx) => `${idx + 1}. ${l}`).join('\n');
+        }
+        const shareText = `${cust.name}:\n${body}\n(${m.time})`;
         if (navigator.share) {
             navigator.share({ text: shareText }).catch(() => {});
         } else if (navigator.clipboard) {
             navigator.clipboard.writeText(shareText);
-            alert("Note copied to clipboard!");
+            alert("Copied to clipboard!");
         }
     }
 
@@ -1384,13 +1872,12 @@
         const item = chats[cust.id][i];
         if (!item || item.deleted) return;
 
-        if (item.kind === 'structured_invoice') {
-            activateInvoiceMode(i);
-        } else if (item.kind === 'bill') {
-            activateBillMode(i);
-        } else if (item.kind === 'receipt') {
-            activateReceiptMode(i);
-        } else {
+        if (item.kind === 'structured_invoice') activateInvoiceMode(i);
+        else if (item.kind === 'order_list') activateOrderMode(i);
+        else if (item.kind === 'calc_note') activateCalcMode(i);
+        else if (item.kind === 'bill') activateBillMode(i);
+        else if (item.kind === 'receipt') activateReceiptMode(i);
+        else {
             resetToDefaultBox();
             editIndex = i;
             const inp = document.getElementById('chatInput');
@@ -1405,19 +1892,18 @@
         const item = chats[cust.id][i];
         if (!item || item.deleted) return;
 
-        const label = item.kind === 'note' ? 'is note' : `Record #${i + 1} (₹${parseFloat(item.amount).toFixed(2)})`;
-        const ok = confirm(`Kya aap ${label} ko cancel/delete karna chahte hain?`);
+        const ok = confirm(`Kya aap Record #${i + 1} ko cancel/delete karna chahte hain?`);
         if (!ok) return;
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v20_chats', JSON.stringify(chats));
         renderMessages();
     }
 
-    function hasActiveRecords(custId) {
+    function hasPrintableRecords(custId) {
         if (!custId || !chats[custId] || chats[custId].length === 0) return false;
-        return chats[custId].some(m => !m.deleted);
+        return chats[custId].some(m => !m.deleted && m.kind !== 'note' && m.kind !== 'calc_note');
     }
 
     // --- PAGE SETUP & STATEMENT MODAL ---
@@ -1436,9 +1922,9 @@
 
         const range = document.getElementById('stmtRangeSelect').value;
         const paper = document.getElementById('paperSizeSelect').value;
-        const shopName = document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO';
+        const shop = getShopProfile();
 
-        const allActive = (chats[cust.id] || []).filter(m => !m.deleted && m.kind !== 'note');
+        const allActive = (chats[cust.id] || []).filter(m => !m.deleted && !['note', 'calc_note', 'order_list'].includes(m.kind));
         if (allActive.length === 0) {
             alert("Statement print karne ke liye koi active hisab record nahi hai!");
             return;
@@ -1466,15 +1952,15 @@
         });
         const net = tJama - tBill;
 
-        // If 58mm Bluetooth connected and paper is 58mm -> Direct Compact Thermal Print
         if (paper === '58mm' && btCharacteristic && btDevice && btDevice.gatt.connected) {
             try {
                 let esc = [
-                    center42(shopName.toUpperCase()),
+                    center42(shop.name.toUpperCase()),
+                    center42(shop.addr + (shop.phone ? ' | ' + shop.phone : '')),
                     center42(rangeLabel),
                     '------------------------------------------',
-                    `Name: ${hasNonAscii(cust.name) ? 'Customer' : cust.name} (${cust.mobile})`,
-                    `Date: ${new Date().toLocaleDateString('en-IN')}`,
+                    `Party: ${hasNonAscii(cust.name) ? 'Customer' : cust.name} (${cust.mobile})`,
+                    `Date : ${new Date().toLocaleDateString('en-IN')}`,
                     '------------------------------------------'
                 ];
                 if (range !== 'summary') {
@@ -1496,7 +1982,6 @@
             } catch (e) {}
         }
 
-        // Browser / Desktop / Wi-Fi Print
         const pArea = document.getElementById('printArea');
         pArea.className = (paper === 'a4') ? 'paper-a4' : 'paper-58';
 
@@ -1526,8 +2011,9 @@
         }
 
         pArea.innerHTML = `
-            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shopName)}</div>
-            <div style="text-align:center; font-size:0.9em;">${rangeLabel}</div>
+            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shop.name)}</div>
+            <div style="text-align:center; font-size:0.88em;">${escapeHTML(shop.addr)}${shop.phone ? ' | Mob: ' + escapeHTML(shop.phone) : ''}</div>
+            <div style="text-align:center; font-size:0.9em; font-weight:bold; margin-top:2px;">${rangeLabel}</div>
             <hr style="border-top:1px dashed #000; margin:4px 0;">
             <div><b>Party:</b> ${escapeHTML(cust.name)} [${cust.type || 'General'}]</div>
             <div><b>Mobile:</b> ${cust.mobile} | <b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</div>
@@ -1573,9 +2059,8 @@
                 if (btCharacteristic) break;
             }
             if (btCharacteristic) {
-                const btn = document.getElementById('btConnectBtn');
-                btn.classList.add('connected');
-                btn.innerText = 'BT: ON';
+                document.getElementById('btDot').classList.add('on');
+                document.getElementById('btStatusTxt').innerText = 'ON';
                 alert("Shreyans 58mm Printer Connected! Ab kisi bhi card par '🖨️ Print' dabakar print nikalein.");
             } else {
                 alert("Printer write channel nahi mila. Card ke '🖨️ Print' button se Browser/RawBT print use karein.");
@@ -1587,7 +2072,6 @@
 
     async function sendEscPosToPrinter(lines) {
         const encoder = new TextEncoder();
-        // ESC @ (Init) + ESC M 1 (Compact Small Font-B) + ESC 3 18 (Tight Line Spacing)
         const initCompact = new Uint8Array([0x1B, 0x40, 0x1B, 0x4D, 0x01, 0x1B, 0x33, 0x14]);
         const feedCut = new Uint8Array([0x0A, 0x0A, 0x0A]);
         const textBytes = encoder.encode(lines.join('\n'));
@@ -1609,7 +2093,7 @@
     }
 
     function pad42(left, right) {
-        const max = 42; // Font-B on 58mm paper fits 42 compact chars
+        const max = 42;
         const space = Math.max(1, max - left.length - right.length);
         return left + ' '.repeat(space) + right;
     }
@@ -1623,28 +2107,38 @@
     async function printRecord(i) {
         const cust = getValidCustomer();
         if (!cust) return;
-        if (!hasActiveRecords(cust.id) || !chats[cust.id][i] || chats[cust.id][i].deleted || chats[cust.id][i].kind === 'note') {
-            alert("Print karne ke liye koi active hisab record nahi hai!");
+        const m = chats[cust.id] ? chats[cust.id][i] : null;
+        if (!m || m.deleted || m.kind === 'note' || m.kind === 'calc_note') {
+            alert("Print karne ke liye koi active bill/order record nahi hai!");
             return;
         }
-        const m = chats[cust.id][i];
-        const paper = document.getElementById('paperSizeSelect').value || '58mm';
-        const shopName = document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO';
 
-        // 1. Direct Shreyans 58mm Bluetooth Print (Compact Font-B + Hindi->Item-1 Auto-Fallback)
+        const paper = document.getElementById('paperSizeSelect').value || '58mm';
+        const shop = getShopProfile();
+        const partyLabel = (m.walkinName && m.walkinName.trim()) ? m.walkinName.trim() : cust.name;
+
+        // 1. Direct Shreyans 58mm Bluetooth Print
         if (paper === '58mm' && btCharacteristic && btDevice && btDevice.gatt.connected) {
             try {
-                const safeCustName = hasNonAscii(cust.name) ? 'Customer' : cust.name;
+                const safeCustName = hasNonAscii(partyLabel) ? 'Customer' : partyLabel;
                 let escLines = [
-                    center42(shopName.toUpperCase()),
+                    center42(shop.name.toUpperCase()),
+                    center42(shop.addr + (shop.phone ? ' | ' + shop.phone : '')),
                     '------------------------------------------',
                     `Name: ${safeCustName} [${cust.type || 'General'}]`,
-                    `Mob : ${cust.mobile}`,
+                    ...(cust.mobile !== 'General' ? [`Mob : ${cust.mobile}`] : []),
                     `Date: ${m.time}`,
                     '------------------------------------------'
                 ];
 
-                if (m.kind === 'receipt') {
+                if (m.kind === 'order_list') {
+                    escLines.push(`ORDER LIST: ${m.ordNo}`);
+                    escLines.push('------------------------------------------');
+                    (m.lines || []).forEach((line, idx) => {
+                        const safeL = hasNonAscii(line) ? `Order-Item-${idx + 1}` : line.slice(0, 38);
+                        escLines.push(`${idx + 1}. ${safeL}`);
+                    });
+                } else if (m.kind === 'receipt') {
                     const safePerson = hasNonAscii(m.person) ? 'Party' : m.person;
                     escLines.push('TYPE: JAMA RECEIPT');
                     escLines.push(`By/To: ${safePerson}`);
@@ -1693,12 +2187,20 @@
             }
         }
 
-        // 2. Browser / Desktop / Wi-Fi / RawBT Print (Renders full Hindi & English cleanly)
+        // 2. Browser / Desktop / Wi-Fi / RawBT Print
         const pArea = document.getElementById('printArea');
         pArea.className = (paper === 'a4') ? 'paper-a4' : 'paper-58';
 
         let bodyContent = '';
-        if (m.kind === 'receipt') {
+        if (m.kind === 'order_list') {
+            const lis = (m.lines || []).map((l, idx) => `<div>${idx + 1}. ${escapeHTML(l)}</div>`).join('');
+            bodyContent = `
+                <div><b>ORDER LIST: ${escapeHTML(m.ordNo || '')}</b></div>
+                <div>Date: ${escapeHTML(m.time)}</div>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                ${lis}
+            `;
+        } else if (m.kind === 'receipt') {
             bodyContent = `
                 <div><b>TYPE: JAMA RECEIPT</b></div>
                 <div>Date: ${escapeHTML(m.time)}</div>
@@ -1744,9 +2246,11 @@
         }
 
         pArea.innerHTML = `
-            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shopName)}</div>
-            <div style="text-align:center; font-size:0.9em;">${escapeHTML(cust.name)} [${cust.type || 'General'}]</div>
-            <div style="text-align:center; font-size:0.9em;">Mob: ${cust.mobile}</div>
+            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shop.name)}</div>
+            <div style="text-align:center; font-size:0.88em;">${escapeHTML(shop.addr)}${shop.phone ? ' | Mob: ' + escapeHTML(shop.phone) : ''}</div>
+            <hr style="border-top:1px dashed #000; margin:3px 0;">
+            <div style="text-align:center; font-size:0.92em;"><b>${escapeHTML(partyLabel)}</b> [${cust.type || 'General'}]</div>
+            ${cust.mobile !== 'General' ? `<div style="text-align:center; font-size:0.9em;">Mob: ${cust.mobile}</div>` : ''}
             <hr style="border-top:1px dashed #000; margin:3px 0;">
             ${bodyContent}
             <hr style="border-top:1px dashed #000; margin:3px 0;">
@@ -1758,7 +2262,7 @@
     function downloadPDF() {
         const cust = getValidCustomer();
         if (!cust) return;
-        if (!hasActiveRecords(cust.id)) {
+        if (!hasPrintableRecords(cust.id)) {
             alert("PDF banane ke liye koi active record nahi hai!");
             return;
         }
@@ -1766,7 +2270,7 @@
         const target = document.getElementById('chat-wrapper');
         const opt = {
             margin: 0.2,
-            filename: `${cust.name}_${cust.mobile}_Khata.pdf`,
+            filename: `${cust.name}_${cust.mobile}_MarketChatapp.pdf`,
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true },
             jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
@@ -1782,7 +2286,13 @@
         if (!e.target.closest('.hdr-input-row')) {
             document.getElementById('match-dropdown').style.display = 'none';
         }
+        if (!e.target.closest('#threeDotsBtn') && !e.target.closest('#hdrMenuDropdown')) {
+            closeHdrMenu();
+        }
     });
+
+    // Restore last session on startup
+    restoreLastSession();
 </script>
 </body>
 </html>
