@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Lene Den Pro v16</title>
+    <title>Lene Den Pro v17</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -150,13 +150,31 @@
         .card-actions { display: flex; gap: 12px; align-items: center; }
         .act-btn { cursor: pointer; font-size: 14px; background: none; border: none; color: var(--text-main); }
 
-        /* JADU BOX FOOTER (FULL WIDTH CAPSULE WITH INSIDE SEND BUTTON) */
+        /* SLIM QUICK-COMMAND PILL STRIP ABOVE CHAT BOX */
+        .quick-pill-strip {
+            display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+            background: var(--stats-bg); border-top: 1px solid var(--border-col);
+            overflow-x: auto; scrollbar-width: none; flex-shrink: 0; z-index: 2000;
+        }
+        .quick-pill-strip::-webkit-scrollbar { display: none; }
+        .cmd-pill {
+            padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: bold;
+            border: 1px solid var(--border-col); background: var(--input-bg); color: var(--text-main);
+            cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.15s;
+        }
+        .cmd-pill:active { transform: scale(0.95); }
+        .cmd-pill.p-inv { border-color: var(--text-accent); color: var(--text-accent); }
+        .cmd-pill.p-bill { border-color: #ffb703; color: #ffb703; }
+        .cmd-pill.p-rec { border-color: #38bdf8; color: #38bdf8; }
+        .cmd-pill.p-plus { border-color: #25d366; color: #25d366; }
+        .cmd-pill.p-minus { border-color: #ff6b6b; color: #ff6b6b; }
+
+        /* JADU BOX FOOTER */
         footer {
-            flex-shrink: 0; background: var(--stats-bg); padding: 7px 10px;
-            z-index: 2000; border-top: 1px solid var(--border-col);
+            flex-shrink: 0; background: var(--stats-bg); padding: 5px 10px 7px;
+            z-index: 2000;
         }
 
-        /* Default Capsule Chat Box */
         .jadu-capsule {
             display: flex; align-items: flex-end; width: 100%;
             background: var(--input-bg); border: 1px solid var(--border-col);
@@ -181,8 +199,7 @@
             background: var(--input-bg); border: 1.5px solid var(--text-accent);
             border-radius: 14px; padding: 8px 10px; gap: 7px;
         }
-        .mode-panel.active { display: flex; animation: fadeIn 0.15s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .mode-panel.active { display: flex; }
 
         .mode-bar-top {
             display: flex; justify-content: space-between; align-items: center;
@@ -202,19 +219,34 @@
         }
         .m-inp:focus { border-color: var(--text-accent); }
 
-        /* Inline @ Invoice Strip */
+        /* Inline @ Invoice Strip with Direct Editable Name & Price */
         .inv-mini-list {
-            max-height: 95px; overflow-y: auto; background: var(--app-bg);
+            max-height: 115px; overflow-y: auto; background: var(--app-bg);
             border: 1px solid var(--border-col); border-radius: 8px;
         }
         .inv-mini-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 5px 8px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 6px;
+            display: flex; align-items: center;
+            padding: 4px 6px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 5px;
         }
-        .inv-mini-row.latest { background: rgba(0,255,204,0.09); border-left: 3px solid var(--text-accent); }
-        .qty-ctrl { display: flex; align-items: center; gap: 4px; }
+        .inv-mini-row.latest { background: rgba(0,255,204,0.08); border-left: 3px solid var(--text-accent); }
+        
+        .row-edit-name {
+            flex: 1.4; min-width: 0; background: transparent; border: 1px solid transparent;
+            color: var(--text-main); font-size: 12px; font-weight: bold; padding: 3px 5px;
+            border-radius: 5px; outline: none;
+        }
+        .row-edit-name:focus { border-color: var(--text-accent); background: var(--input-bg); }
+
+        .row-edit-price {
+            width: 58px; background: var(--input-bg); border: 1px solid var(--border-col);
+            color: var(--text-accent); font-size: 12px; font-weight: bold; padding: 3px 5px;
+            border-radius: 5px; text-align: right; outline: none;
+        }
+        .row-edit-price:focus { border-color: var(--text-accent); }
+
+        .qty-ctrl { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
         .q-btn {
-            width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border-col);
+            width: 23px; height: 23px; border-radius: 6px; border: 1px solid var(--border-col);
             background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 14px; cursor: pointer;
         }
         .inv-entry-row {
@@ -263,7 +295,7 @@
         <span onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;">&times;</span>
     </div>
     <div style="padding:10px;">
-        <input type="text" id="sbSearch" oninput="renderSidebarList()" placeholder="Search name or mobile..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
+        <input type="text" id="sbSearch" name="sb_q_x9" oninput="renderSidebarList()" placeholder="Search name or mobile..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
     </div>
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
@@ -284,8 +316,8 @@
         </div>
     </div>
     <div class="hdr-input-row">
-        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <input type="tel" id="custMobile" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input type="text" id="custName" name="c_nm_x1" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input type="tel" id="custMobile" name="c_mb_x2" inputmode="numeric" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
         <div id="match-dropdown"></div>
     </div>
     <div class="stats-bar">
@@ -301,30 +333,39 @@
     <div id="chat-container"></div>
 </div>
 
+<!-- SLIM QUICK-COMMAND PILL STRIP ABOVE CHAT BOX -->
+<div class="quick-pill-strip" id="quickPillStrip">
+    <button type="button" class="cmd-pill p-inv" onclick="triggerPill('@')">@ Invoice</button>
+    <button type="button" class="cmd-pill p-bill" onclick="triggerPill('#1')">#1 Bill</button>
+    <button type="button" class="cmd-pill p-rec" onclick="triggerPill('#2')">#2 Receipt</button>
+    <button type="button" class="cmd-pill p-plus" onclick="triggerPill('+')">+ Jama</button>
+    <button type="button" class="cmd-pill p-minus" onclick="triggerPill('-')">- Bill</button>
+</div>
+
 <!-- JADU BOX FOOTER -->
 <footer>
     <!-- DEFAULT FULL-WIDTH CHAT CAPSULE (SEND BUTTON INSIDE) -->
     <div id="defaultCapsule" class="jadu-capsule">
-        <textarea id="chatInput" rows="1" placeholder="Type message, +Jama, -Bill, @Invoice, #1 Bill, #2 Receipt..." oninput="onJaduInput()" onkeydown="handleChatKeydown(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <textarea id="chatInput" name="msg_txt_x3" rows="1" placeholder="Type note, +Jama, -Bill, @, #1, #2..." oninput="onJaduInput()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
         <button class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
     </div>
 
-    <!-- MODE @ : INLINE INVOICE BUILDER (Name | Price | Qty | Amount) -->
+    <!-- MODE @ : INLINE INVOICE BUILDER (Name | Price | Qty | Amount - Price Optional & Inline Editable) -->
     <div id="modeInvoicePanel" class="mode-panel">
         <div class="mode-bar-top">
-            <span id="invModeTitle">🧾 @ INVOICE MODE (Name | Price | Qty | Amt)</span>
+            <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate to edit)</span>
             <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
         </div>
         <div id="invMiniList" class="inv-mini-list"></div>
         <div class="inv-entry-row">
-            <input type="text" id="ibName" class="m-inp" placeholder="Item Name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('ibPrice').focus();}">
-            <input type="number" id="ibPrice" class="m-inp" placeholder="Price" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); addInvoiceItem();}">
+            <input type="text" id="ibName" name="ib_nm_x4" class="m-inp" placeholder="Item Name *" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleInvNameEnter(event)">
+            <input type="number" id="ibPrice" name="ib_pr_x5" inputmode="decimal" class="m-inp" placeholder="Price (Opt)" autocomplete="new-password" onkeydown="handleInvPriceEnter(event)">
             <div class="qty-ctrl">
-                <button type="button" class="q-btn" onclick="stepDraftQty(-1)">-</button>
+                <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
                 <span id="ibDraftQty" style="min-width:16px; text-align:center; font-weight:bold; font-size:13px;">1</span>
-                <button type="button" class="q-btn" onclick="stepDraftQty(1)">+</button>
+                <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="stepDraftQty(1)">+</button>
             </div>
-            <button type="button" class="mini-add-btn" onclick="addInvoiceItem()">+Add</button>
+            <button type="button" class="mini-add-btn" onmousedown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
         </div>
         <div class="mode-action-row">
             <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Total: ₹<span id="ibGrandTotal">0.00</span></span>
@@ -339,11 +380,11 @@
             <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
         </div>
         <div class="inline-grid-2">
-            <input type="text" id="billNo" class="m-inp" placeholder="Bill No (B-101)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <input type="text" id="billNo" name="bl_no_x6" class="m-inp" placeholder="Bill No (B-101)" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
             <input type="date" id="billDate" class="m-inp">
         </div>
         <div class="inline-grid-2">
-            <input type="number" id="billAmount" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
+            <input type="number" id="billAmount" name="bl_am_x7" inputmode="decimal" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
             <select id="billMode" class="m-inp">
                 <option value="Credit">Credit (Udhaar)</option>
                 <option value="Cash">Cash (Nagad)</option>
@@ -361,9 +402,9 @@
             <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
         </div>
         <div class="inline-grid-3">
-            <input type="number" id="recAmount" class="m-inp" placeholder="Jama ₹ *" autocomplete="off">
+            <input type="number" id="recAmount" name="rc_am_x8" inputmode="decimal" class="m-inp" placeholder="Jama ₹ *" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('recPerson').focus();}">
             <input type="datetime-local" id="recDateTime" class="m-inp">
-            <input type="text" id="recPerson" class="m-inp" maxlength="30" placeholder="By/To Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitReceiptMode();}">
+            <input type="text" id="recPerson" name="rc_pr_x9" class="m-inp" maxlength="30" placeholder="By/To Name *" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitReceiptMode();}">
         </div>
         <div class="mode-action-row">
             <button type="button" class="mode-submit-btn" onclick="submitReceiptMode()">Save Receipt ➤</button>
@@ -375,8 +416,8 @@
 <div id="printArea"></div>
 
 <script>
-    let customers = JSON.parse(localStorage.getItem('ld_v16_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v16_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('ld_v17_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('ld_v17_chats')) || {};
     let activeID = null;
     let selectedCustType = 'General';
     let editIndex = null;
@@ -392,12 +433,29 @@
     let btDevice = null;
     let btCharacteristic = null;
 
+    // --- SLIM PILL STRIP HANDLER ---
+    function triggerPill(cmd) {
+        if (cmd === '@') {
+            activateInvoiceMode();
+        } else if (cmd === '#1') {
+            activateBillMode();
+        } else if (cmd === '#2') {
+            activateReceiptMode();
+        } else if (cmd === '+' || cmd === '-') {
+            resetToDefaultBox();
+            const inp = document.getElementById('chatInput');
+            if (!inp.value.startsWith(cmd)) {
+                inp.value = cmd + inp.value.replace(/^[+-]/, '');
+            }
+            inp.focus();
+        }
+    }
+
     // --- JADU BOX TRIGGER (@, #1, #2) ---
     function onJaduInput() {
         const inp = document.getElementById('chatInput');
         const val = inp.value;
 
-        // Auto-grow textarea height smoothly
         inp.style.height = 'auto';
         inp.style.height = Math.min(inp.scrollHeight, 110) + 'px';
 
@@ -414,17 +472,12 @@
         }
     }
 
-    function handleChatKeydown(e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            // Allow newline on mobile Enter; Send via inside-send-btn
-        }
-    }
-
     function resetToDefaultBox() {
         document.getElementById('modeInvoicePanel').classList.remove('active');
         document.getElementById('modeBillPanel').classList.remove('active');
         document.getElementById('modeReceiptPanel').classList.remove('active');
         document.getElementById('defaultCapsule').style.display = 'flex';
+        document.getElementById('quickPillStrip').style.display = 'flex';
         const inp = document.getElementById('chatInput');
         inp.style.height = '36px';
         editIndex = null;
@@ -450,12 +503,13 @@
         }
 
         document.getElementById('defaultCapsule').style.display = 'none';
+        document.getElementById('quickPillStrip').style.display = 'none';
         document.getElementById('modeBillPanel').classList.remove('active');
         document.getElementById('modeReceiptPanel').classList.remove('active');
         document.getElementById('modeInvoicePanel').classList.add('active');
 
         renderBuilderList();
-        setTimeout(() => document.getElementById('ibName').focus(), 60);
+        document.getElementById('ibName').focus();
     }
 
     function activateBillMode(idx = null) {
@@ -481,11 +535,12 @@
         }
 
         document.getElementById('defaultCapsule').style.display = 'none';
+        document.getElementById('quickPillStrip').style.display = 'none';
         document.getElementById('modeInvoicePanel').classList.remove('active');
         document.getElementById('modeReceiptPanel').classList.remove('active');
         document.getElementById('modeBillPanel').classList.add('active');
 
-        setTimeout(() => document.getElementById('billAmount').focus(), 60);
+        document.getElementById('billAmount').focus();
     }
 
     function activateReceiptMode(idx = null) {
@@ -509,11 +564,12 @@
         }
 
         document.getElementById('defaultCapsule').style.display = 'none';
+        document.getElementById('quickPillStrip').style.display = 'none';
         document.getElementById('modeInvoicePanel').classList.remove('active');
         document.getElementById('modeBillPanel').classList.remove('active');
         document.getElementById('modeReceiptPanel').classList.add('active');
 
-        setTimeout(() => document.getElementById('recAmount').focus(), 60);
+        document.getElementById('recAmount').focus();
     }
 
     // --- UNDO MANAGER ---
@@ -532,8 +588,8 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('ld_v16_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
 
         if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
             selectCustomer(prev.activeID);
@@ -556,7 +612,7 @@
             if (c) {
                 pushUndoState();
                 c.type = selectedCustType;
-                localStorage.setItem('ld_v16_cust', JSON.stringify(customers));
+                localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
             }
         }
     }
@@ -609,11 +665,11 @@
         if (!cust) {
             cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('ld_v16_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
         } else {
             cust.name = name;
             cust.type = selectedCustType;
-            localStorage.setItem('ld_v16_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
@@ -712,8 +768,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('ld_v16_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -732,7 +788,6 @@
 
     // --- NORMAL CHAT VS '+' (JAMA) VS '-' (BILL/CREDIT) ---
     function extractLeadingAmount(str) {
-        // Matches +500 or -250 or + 500.50 at the start
         const m = str.match(/^[+-]\s*(\d+(\.\d+)?)/);
         return m ? parseFloat(m[1]) : 0;
     }
@@ -772,7 +827,6 @@
             }
             kind = 'quick_minus';
         } else {
-            // Pure Normal Chat Note (ignores numbers inside text, no ₹0.00 total)
             kind = 'note';
             amount = 0;
         }
@@ -794,13 +848,28 @@
             });
         }
 
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
         input.value = '';
         input.style.height = '36px';
         renderMessages();
     }
 
-    // --- @ INLINE INVOICE BUILDER FUNCTIONS ---
+    // --- @ INLINE INVOICE BUILDER (NO KEYPAD BLINK + PRICE OPTIONAL + INLINE EDIT) ---
+    function handleInvNameEnter(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            // Synchronous focus prevents mobile keypad blink
+            document.getElementById('ibPrice').focus();
+        }
+    }
+
+    function handleInvPriceEnter(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addInvoiceItem();
+        }
+    }
+
     function stepDraftQty(delta) {
         draftQty = Math.max(1, draftQty + delta);
         document.getElementById('ibDraftQty').innerText = draftQty;
@@ -810,10 +879,11 @@
         const nameEl = document.getElementById('ibName');
         const priceEl = document.getElementById('ibPrice');
         const name = nameEl.value.trim();
-        const price = parseFloat(priceEl.value);
+        const rawPrice = parseFloat(priceEl.value);
+        // Price is optional: defaults to 0 so user can add items fast and enter price later
+        const price = (!isNaN(rawPrice) && rawPrice >= 0) ? rawPrice : 0;
 
-        if (!name || isNaN(price) || price <= 0) {
-            alert("Item Name aur valid Price dalein!");
+        if (!name) {
             nameEl.focus();
             return;
         }
@@ -825,45 +895,76 @@
         document.getElementById('ibDraftQty').innerText = '1';
 
         renderBuilderList(true);
+        // Immediate synchronous focus keeps keyboard open without blinking
         nameEl.focus();
+    }
+
+    function editBuilderItemName(idx, newName) {
+        const cleaned = newName.trim();
+        if (cleaned) {
+            builderItems[idx].name = cleaned;
+        }
+    }
+
+    function editBuilderItemPrice(idx, val) {
+        const num = parseFloat(val);
+        builderItems[idx].price = (!isNaN(num) && num >= 0) ? num : 0;
+        // Update row subtotal and grand total in-place without rebuilding DOM (prevents keypad blink)
+        const subEl = document.getElementById(`ibSub_${idx}`);
+        if (subEl) {
+            subEl.innerText = '₹' + (builderItems[idx].price * builderItems[idx].qty).toFixed(0);
+        }
+        recalcBuilderGrandTotal();
     }
 
     function updateBuilderItemQty(i, delta) {
         builderItems[i].qty += delta;
-        if (builderItems[i].qty <= 0) builderItems.splice(i, 1);
-        renderBuilderList(false, i);
+        if (builderItems[i].qty <= 0) {
+            builderItems.splice(i, 1);
+            renderBuilderList(false);
+            return;
+        }
+        const qtyEl = document.getElementById(`ibQty_${i}`);
+        const subEl = document.getElementById(`ibSub_${i}`);
+        if (qtyEl) qtyEl.innerText = builderItems[i].qty;
+        if (subEl) subEl.innerText = '₹' + (builderItems[i].price * builderItems[i].qty).toFixed(0);
+        recalcBuilderGrandTotal();
     }
 
-    function renderBuilderList(scrollToBottom = false, focusIdx = -1) {
-        const listEl = document.getElementById('invMiniList');
+    function recalcBuilderGrandTotal() {
         let grand = 0;
+        builderItems.forEach(it => grand += it.price * it.qty);
+        document.getElementById('ibGrandTotal').innerText = grand.toFixed(2);
+    }
+
+    function renderBuilderList(scrollToBottom = false) {
+        const listEl = document.getElementById('invMiniList');
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:8px; text-align:center; font-size:11px; color:var(--text-muted);">Name aur Price likh kar +Add dabayein</div>`;
+            listEl.innerHTML = `<div style="padding:8px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Price baad me bhi dal sakte hain)</div>`;
             document.getElementById('ibGrandTotal').innerText = '0.00';
             return;
         }
 
         listEl.innerHTML = builderItems.map((it, idx) => {
             const sub = it.price * it.qty;
-            grand += sub;
-            const isLatest = (scrollToBottom && idx === builderItems.length - 1) || idx === focusIdx;
+            const isLatest = (scrollToBottom && idx === builderItems.length - 1);
             return `
                 <div class="inv-mini-row ${isLatest ? 'latest' : ''}">
-                    <div style="flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                        <b>${idx + 1}. ${escapeHTML(it.name)}</b> <span style="color:var(--text-muted);">(₹${it.price})</span>
-                    </div>
+                    <span style="font-size:11px; color:var(--text-muted);">${idx + 1}.</span>
+                    <input type="text" class="row-edit-name" value="${escapeHTML(it.name)}" autocomplete="new-password" autocorrect="off" spellcheck="false" oninput="editBuilderItemName(${idx}, this.value)">
+                    <input type="number" inputmode="decimal" class="row-edit-price" value="${it.price > 0 ? it.price : ''}" placeholder="₹0" autocomplete="new-password" oninput="editBuilderItemPrice(${idx}, this.value)">
                     <div class="qty-ctrl">
-                        <button type="button" class="q-btn" onclick="updateBuilderItemQty(${idx}, -1)">-</button>
-                        <span style="min-width:16px; text-align:center; font-weight:bold;">${it.qty}</span>
-                        <button type="button" class="q-btn" onclick="updateBuilderItemQty(${idx}, 1)">+</button>
+                        <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, -1)">-</button>
+                        <span id="ibQty_${idx}" style="min-width:16px; text-align:center; font-weight:bold;">${it.qty}</span>
+                        <button type="button" class="q-btn" onmousedown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, 1)">+</button>
                     </div>
-                    <b style="color:var(--num-color); min-width:52px; text-align:right;">₹${sub.toFixed(0)}</b>
+                    <b id="ibSub_${idx}" style="color:var(--num-color); min-width:46px; text-align:right;">₹${sub.toFixed(0)}</b>
                 </div>
             `;
         }).join('');
 
-        document.getElementById('ibGrandTotal').innerText = grand.toFixed(2);
+        recalcBuilderGrandTotal();
         if (scrollToBottom) listEl.scrollTop = listEl.scrollHeight;
     }
 
@@ -897,7 +998,7 @@
             });
         }
 
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -919,7 +1020,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -940,7 +1041,7 @@
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -964,7 +1065,6 @@
                     } else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') {
                         totalBill += amt;
                     }
-                    // 'note' adds 0 to both Bill and Jama
                 }
 
                 const div = document.createElement('div');
@@ -972,7 +1072,6 @@
                 const editTag = m.edited ? ' <span style="font-size:10px; opacity:0.75;">(Edited)</span>' : '';
 
                 if (m.kind === 'note') {
-                    // Normal Chat Note (Edit, Delete, Share ONLY - No Print, No ₹0.00)
                     div.className = `message msg-note ${delClass}`;
                     div.innerHTML = `
                         <div class="note-body" style="white-space:pre-wrap;"></div>
@@ -1020,8 +1119,8 @@
                         <tr>
                             <td>${idx + 1}. ${escapeHTML(it.name)}</td>
                             <td class="num">${it.qty}</td>
-                            <td class="num">${it.price}</td>
-                            <td class="num">${(it.qty * it.price).toFixed(0)}</td>
+                            <td class="num">${it.price > 0 ? it.price : '-'}</td>
+                            <td class="num">${it.price > 0 ? (it.qty * it.price).toFixed(0) : '-'}</td>
                         </tr>
                     `).join('');
                     div.className = `message msg-invoice ${delClass}`;
@@ -1111,7 +1210,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('ld_v16_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v17_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -1330,7 +1429,7 @@
     if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', () => {
             document.body.style.height = window.visualViewport.height + 'px';
-            setTimeout(() => { document.getElementById('chat-container').scrollTop = 999999; }, 150);
+            setTimeout(() => { document.getElementById('chat-container').scrollTop = 999999; }, 120);
         });
     }
 
