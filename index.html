@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>Lene Den Pro v18</title>
+    <title>Lene Den Pro v19</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -52,24 +52,24 @@
         #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.35); position: relative; }
         
         .hdr-top-row {
-            padding: 6px 10px 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 6px 10px 4px; display: flex; align-items: center; justify-content: space-between; gap: 5px;
         }
-        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 6px; }
+        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 5px; }
 
         .hdr-btn {
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white;
-            font-size: 14px; cursor: pointer; padding: 4px 8px; border-radius: 7px; line-height: 1.2;
+            font-size: 13px; cursor: pointer; padding: 4px 7px; border-radius: 7px; line-height: 1.2;
         }
         .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
         .new-btn {
             background: rgba(0,255,204,0.16); color: #00ffcc; border: 1px solid rgba(0,255,204,0.45);
-            padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 7px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
         [data-theme="light"] .new-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
 
         .type-pill {
-            padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 7px; border-radius: 12px; font-size: 10px; font-weight: bold; cursor: pointer;
             border: 1px solid #00ffcc; background: rgba(0,255,204,0.15); color: #00ffcc;
         }
         .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.22); color: #ffb703; }
@@ -78,13 +78,19 @@
 
         .bt-btn {
             background: rgba(255,255,255,0.1); color: #ddd; border: 1px solid rgba(255,255,255,0.25);
-            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
+            padding: 4px 6px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
         }
         .bt-btn.connected { background: #25d366; color: #000; border-color: #25d366; }
 
+        .stmt-btn {
+            background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.5);
+            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
+        }
+        [data-theme="light"] .stmt-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: #fff; }
+
         .pdf-btn {
             background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b;
-            padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: bold; cursor: pointer;
         }
 
         .hdr-input-row { padding: 4px 10px 7px; display: flex; gap: 8px; position: relative; }
@@ -111,8 +117,8 @@
         .stat-item:last-child { border-right: none; }
         .stat-item b { display: block; font-size: 13px; margin-top: 1px; }
 
-        /* CHAT AREA & WATERMARK (Auto-shrinks cleanly when keyboard opens) */
-        #chat-wrapper { flex: 1 1 auto; min-height: 60px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        /* CHAT AREA & WATERMARK */
+        #chat-wrapper { flex: 1 1 auto; min-height: 50px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
         #watermark {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-22deg);
             font-size: 30px; font-weight: 900; letter-spacing: 2px; color: var(--text-main);
@@ -133,7 +139,7 @@
         .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 2px; border-left: 4px solid #ff4b2b; }
         .msg-note { align-self: flex-end; background: var(--msg-note); border-top-right-radius: 2px; border: 1px solid var(--border-col); }
         .msg-invoice {
-            align-self: flex-start; width: 92%; background: var(--card-paper);
+            align-self: flex-start; width: 93%; background: var(--card-paper);
             border: 1.5px solid var(--text-accent); border-top: 4px solid var(--text-accent); border-radius: 9px;
         }
         .msg-deleted { opacity: 0.5; text-decoration: line-through; filter: grayscale(1); }
@@ -148,6 +154,10 @@
         .inv-table td { padding: 4px 2px; border-bottom: 1px dashed var(--border-col); }
         .inv-table .num { text-align: right; font-family: 'Courier New', monospace; font-weight: bold; }
 
+        .tax-summary-box {
+            margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--border-col);
+            font-size: 11px; text-align: right; line-height: 1.45; color: var(--text-muted);
+        }
         .parchi-meta { font-size: 11px; margin-top: 3px; color: var(--text-muted); }
         .msg-info {
             border-top: 1px dashed var(--border-col); margin-top: 6px; padding-top: 5px;
@@ -179,7 +189,7 @@
         .cmd-pill.p-plus { border-color: #25d366; color: #25d366; }
         .cmd-pill.p-minus { border-color: #ff6b6b; color: #ff6b6b; }
 
-        /* JADU BOX FOOTER (Always sits directly above keyboard with zero black gap) */
+        /* JADU BOX FOOTER */
         footer {
             flex-shrink: 0; background: var(--stats-bg); padding: 5px 8px 6px;
             z-index: 2000;
@@ -207,7 +217,7 @@
         .mode-panel {
             display: none; flex-direction: column; width: 100%;
             background: var(--input-bg); border: 1.5px solid var(--text-accent);
-            border-radius: 12px; padding: 6px 8px; gap: 5px;
+            border-radius: 12px; padding: 7px 9px; gap: 6px;
         }
         .mode-panel.active { display: flex; }
 
@@ -229,14 +239,14 @@
         }
         .m-inp:focus { border-color: var(--text-accent); }
 
-        /* Compact Max-3-Row Scroll List so Save & Send button ALWAYS stays visible above keyboard */
+        /* Slightly Bigger Invoice Item List (142px) + Direct Editable Qty */
         .inv-mini-list {
-            max-height: 98px; overflow-y: auto; background: var(--app-bg);
+            max-height: 142px; overflow-y: auto; background: var(--app-bg);
             border: 1px solid var(--border-col); border-radius: 7px;
         }
         .inv-mini-row {
             display: flex; align-items: center;
-            padding: 3px 5px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 4px;
+            padding: 4px 5px; border-bottom: 1px solid var(--border-col); font-size: 12px; gap: 4px;
         }
         .inv-mini-row.latest { background: rgba(0,255,204,0.08); border-left: 3px solid var(--text-accent); }
         
@@ -248,23 +258,43 @@
         .row-edit-name:focus { border-color: var(--text-accent); background: var(--input-bg); }
 
         .row-edit-price {
-            width: 54px; background: var(--input-bg); border: 1px solid var(--border-col);
+            width: 50px; background: var(--input-bg); border: 1px solid var(--border-col);
             color: var(--text-accent); font-size: 12px; font-weight: bold; padding: 2px 4px;
             border-radius: 4px; text-align: right; outline: none;
         }
         .row-edit-price:focus { border-color: var(--text-accent); }
 
-        .qty-ctrl { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+        .qty-ctrl { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
         .q-btn {
             width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--border-col);
             background: var(--input-bg); color: var(--text-main); font-weight: bold; font-size: 13px; cursor: pointer;
         }
+        .qty-direct-inp {
+            width: 32px; height: 22px; text-align: center; font-weight: bold; font-size: 12px;
+            background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-col);
+            border-radius: 4px; outline: none;
+        }
+        .qty-direct-inp:focus { border-color: var(--text-accent); }
+
         .inv-entry-row {
-            display: grid; grid-template-columns: 1.8fr 1fr auto auto; gap: 5px; align-items: center;
+            display: grid; grid-template-columns: 1.7fr 0.95fr auto auto; gap: 5px; align-items: center;
         }
         .mini-add-btn {
             background: var(--header-bg); color: var(--text-accent); border: 1px solid var(--text-accent);
             padding: 6px 8px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer;
+        }
+
+        /* Discount & GST Bar inside Invoice Mode */
+        .tax-disc-row {
+            display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 5px; align-items: center;
+        }
+        .mini-tag-inp {
+            display: flex; align-items: center; background: var(--app-bg); border: 1px solid var(--border-col);
+            border-radius: 7px; padding: 3px 6px; gap: 4px; font-size: 11px; color: var(--text-muted);
+        }
+        .mini-tag-inp input, .mini-tag-inp select {
+            width: 100%; background: transparent; border: none; color: var(--text-main);
+            font-size: 12px; font-weight: bold; outline: none; min-width: 0;
         }
 
         .mode-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
@@ -283,15 +313,38 @@
             padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; flex-shrink: 0;
         }
 
-        /* 58MM BROWSER/RAWBT PRINT FALLBACK */
+        /* STATEMENT & PAGE SETUP MODAL */
+        #stmtModal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+            z-index: 6000; align-items: center; justify-content: center; padding: 14px;
+        }
+        #stmtModal.show { display: flex; }
+        .stmt-card {
+            background: var(--stats-bg); color: var(--text-main); width: 100%; max-width: 370px;
+            border-radius: 14px; padding: 16px; border: 1.5px solid var(--text-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .s-field { margin-bottom: 10px; }
+        .s-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+        .s-field select, .s-field input {
+            width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-col);
+            background: var(--input-bg); color: var(--text-main); font-size: 13px; outline: none;
+        }
+
+        /* DYNAMIC PRINT AREA (Supports 58mm Thermal AND A4/Desktop/Wi-Fi) */
         #printArea { display: none; }
         @media print {
             body * { visibility: hidden !important; }
             #printArea, #printArea * { visibility: visible !important; }
-            #printArea {
+            #printArea.paper-58 {
                 display: block !important; position: fixed; left: 0; top: 0;
                 width: 58mm; font-family: 'Courier New', monospace; color: #000 !important;
-                background: #fff !important; padding: 3px; font-size: 11px; line-height: 1.35;
+                background: #fff !important; padding: 2px; font-size: 9.5px; line-height: 1.25;
+            }
+            #printArea.paper-a4 {
+                display: block !important; position: fixed; left: 0; top: 0;
+                width: 100%; max-width: 190mm; font-family: 'Segoe UI', sans-serif; color: #000 !important;
+                background: #fff !important; padding: 14px; font-size: 13px; line-height: 1.45;
             }
         }
     </style>
@@ -305,7 +358,7 @@
         <span onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;">&times;</span>
     </div>
     <div style="padding:10px;">
-        <input type="search" id="sbSearch" autocomplete="off" data-lpignore="true" oninput="renderSidebarList()" placeholder="Search name or mobile..." style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
+        <input type="text" id="sbSearch" autocomplete="off" data-lpignore="true" oninput="renderSidebarList()" placeholder="Search name or mobile..." style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
     </div>
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
@@ -320,14 +373,15 @@
         </div>
         <div class="hdr-right-group">
             <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
-            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Step 1: Connect Shreyans Printer">Connect BT</button>
+            <button id="btConnectBtn" class="bt-btn" onclick="connectBluetoothPrinter()" title="Connect Shreyans 58mm">Connect BT</button>
+            <button class="stmt-btn" onclick="openPrintSetupModal()" title="Statement & Page Setup">🖨️ Stmt</button>
             <button class="hdr-btn" onclick="toggleTheme()" title="Theme">🌓</button>
             <button class="pdf-btn" onclick="downloadPDF()">PDF</button>
         </div>
     </div>
     <div class="hdr-input-row">
         <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Customer Name" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
-        <input type="text" id="custMobile" inputmode="numeric" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
+        <input type="text" id="custMobile" class="hdr-input" maxlength="10" placeholder="10-Digit Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
         <div id="match-dropdown"></div>
     </div>
     <div class="stats-bar">
@@ -352,7 +406,7 @@
     <button type="button" class="cmd-pill p-minus" onclick="triggerPill('-')">- Bill</button>
 </div>
 
-<!-- JADU BOX FOOTER (form autocomplete=off suppresses Chrome key/card/pin bar) -->
+<!-- JADU BOX FOOTER (All inputs type="text" so mobile keypad never blinks) -->
 <footer>
     <form autocomplete="off" onsubmit="return false;" style="width:100%;">
         <!-- DEFAULT FULL-WIDTH CHAT CAPSULE -->
@@ -361,25 +415,43 @@
             <button type="button" class="inside-send-btn" onclick="sendNormalOrQuickChat()" title="Send">➤</button>
         </div>
 
-        <!-- MODE @ : INLINE INVOICE BUILDER (No keypad blink + Compact scroll + Visible Save button) -->
+        <!-- MODE @ : INLINE INVOICE BUILDER (Direct Editable Qty + Discount + GST + Bigger List) -->
         <div id="modeInvoicePanel" class="mode-panel">
             <div class="mode-bar-top">
-                <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate to edit)</span>
+                <span id="invModeTitle">🧾 @ INVOICE (Tap item/rate/qty to edit)</span>
                 <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
             <div id="invMiniList" class="inv-mini-list"></div>
             <div class="inv-entry-row">
-                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" enterkeyhint="next" onkeydown="handleInvNameEnter(event)">
-                <input type="text" id="ibPrice" inputmode="decimal" class="m-inp" placeholder="Price (Opt)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" enterkeyhint="done" onkeydown="handleInvPriceEnter(event)">
+                <input type="text" id="ibName" class="m-inp" placeholder="Item Name *" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" onkeydown="handleInvNameEnter(event)">
+                <input type="text" id="ibPrice" class="m-inp" placeholder="Rate (Opt)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" onkeydown="handleInvPriceEnter(event)">
                 <div class="qty-ctrl">
                     <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(-1)">-</button>
-                    <span id="ibDraftQty" style="min-width:15px; text-align:center; font-weight:bold; font-size:13px;">1</span>
+                    <input type="text" id="ibDraftQty" class="qty-direct-inp" value="1" autocomplete="off" data-lpignore="true" oninput="onDraftQtyTyped(this)">
                     <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="stepDraftQty(1)">+</button>
                 </div>
                 <button type="button" class="mini-add-btn" onpointerdown="event.preventDefault()" onclick="addInvoiceItem()">+Add</button>
             </div>
+            <!-- Discount & GST Controls -->
+            <div class="tax-disc-row">
+                <div class="mini-tag-inp">
+                    <span>Disc:</span>
+                    <input type="text" id="ibDiscVal" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal()">
+                    <select id="ibDiscType" onchange="recalcBuilderGrandTotal()" style="width:36px;">
+                        <option value="rs">₹</option>
+                        <option value="pct">%</option>
+                    </select>
+                </div>
+                <div class="mini-tag-inp">
+                    <span>GST%:</span>
+                    <input type="text" id="ibGstPct" placeholder="0" autocomplete="off" data-lpignore="true" oninput="recalcBuilderGrandTotal()">
+                </div>
+                <div style="text-align:right; font-size:11px; color:var(--text-muted);">
+                    Sub: ₹<span id="ibSubTotal">0</span>
+                </div>
+            </div>
             <div class="mode-action-row">
-                <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Total: ₹<span id="ibGrandTotal">0.00</span></span>
+                <span style="font-size:13px; font-weight:bold; color:var(--num-color);">Net: ₹<span id="ibGrandTotal">0.00</span></span>
                 <button type="button" class="mode-submit-btn" onclick="submitInvoiceMode()">Save & Send Invoice ➤</button>
             </div>
         </div>
@@ -395,7 +467,7 @@
                 <input type="date" id="billDate" class="m-inp">
             </div>
             <div class="inline-grid-2">
-                <input type="text" id="billAmount" inputmode="decimal" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
+                <input type="text" id="billAmount" class="m-inp" placeholder="Bill Amount ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitBillMode();}">
                 <select id="billMode" class="m-inp">
                     <option value="Credit">Credit (Udhaar)</option>
                     <option value="Cash">Cash (Nagad)</option>
@@ -413,7 +485,7 @@
                 <button type="button" class="mode-close" onclick="resetToDefaultBox()">✕ Cancel</button>
             </div>
             <div class="inline-grid-3">
-                <input type="text" id="recAmount" inputmode="decimal" class="m-inp" placeholder="Jama ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('recPerson').focus();}">
+                <input type="text" id="recAmount" class="m-inp" placeholder="Jama ₹ *" autocomplete="off" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('recPerson').focus();}">
                 <input type="datetime-local" id="recDateTime" class="m-inp">
                 <input type="text" id="recPerson" class="m-inp" maxlength="30" placeholder="By/To Name *" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" onkeydown="if(event.key==='Enter'){event.preventDefault(); submitReceiptMode();}">
             </div>
@@ -424,12 +496,46 @@
     </form>
 </footer>
 
-<!-- HIDDEN 58MM PRINT CONTAINER -->
+<!-- PAGE SETUP & STATEMENT PRINT MODAL -->
+<div id="stmtModal" onclick="if(event.target===this) closePrintSetupModal()">
+    <div class="stmt-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <b>🖨️ Page Setup & Khata Statement</b>
+            <span onclick="closePrintSetupModal()" style="font-size:22px; cursor:pointer;">&times;</span>
+        </div>
+        <div class="s-field">
+            <label>Shop / Header Name (Print ke liye)</label>
+            <input type="text" id="shopTitleInp" value="LENE DEN PRO" autocomplete="off" data-lpignore="true">
+        </div>
+        <div class="s-field">
+            <label>Printer / Paper Size Setup</label>
+            <select id="paperSizeSelect" onchange="savePaperPreference()">
+                <option value="58mm">2-Inch Thermal Printer (58mm Compact)</option>
+                <option value="a4">A4 / Desktop / Wi-Fi Printer (Full Hindi & English)</option>
+            </select>
+        </div>
+        <div class="s-field">
+            <label>Statement Range (Summary + Transactions)</label>
+            <select id="stmtRangeSelect">
+                <option value="summary">Only Summary (Total Bill / Jama / Credit)</option>
+                <option value="7">Last 7 Days Statement</option>
+                <option value="15">Last 15 Days Statement</option>
+                <option value="all">Complete Full Khata Statement</option>
+            </select>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+            <button type="button" onclick="printKhataStatement()" style="flex:1; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">🖨️ Print Statement</button>
+            <button type="button" onclick="closePrintSetupModal()" style="padding:10px 14px; background:var(--input-bg); color:var(--text-main); border:1px solid var(--border-col); border-radius:8px; cursor:pointer;">Done</button>
+        </div>
+    </div>
+</div>
+
+<!-- HIDDEN PRINT CONTAINER -->
 <div id="printArea"></div>
 
 <script>
-    let customers = JSON.parse(localStorage.getItem('ld_v18_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('ld_v18_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('ld_v19_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('ld_v19_chats')) || {};
     let activeID = null;
     let selectedCustType = 'General';
     let editIndex = null;
@@ -440,6 +546,29 @@
 
     let btDevice = null;
     let btCharacteristic = null;
+
+    // Load saved print preferences
+    const savedPaper = localStorage.getItem('ld_v19_paper') || '58mm';
+    const savedShop = localStorage.getItem('ld_v19_shop') || 'LENE DEN PRO';
+    document.getElementById('paperSizeSelect').value = savedPaper;
+    document.getElementById('shopTitleInp').value = savedShop;
+
+    function savePaperPreference() {
+        localStorage.setItem('ld_v19_paper', document.getElementById('paperSizeSelect').value);
+        localStorage.setItem('ld_v19_shop', document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO');
+    }
+
+    // --- HINDI / NON-ASCII HELPER FOR 58MM BLUETOOTH ESC/POS ---
+    function hasNonAscii(str) {
+        return /[^\x00-\x7F]/.test(String(str || ''));
+    }
+    function toSafeEscPosItemName(name, index) {
+        const clean = String(name || '').trim();
+        if (!clean || hasNonAscii(clean)) {
+            return `Item-${index + 1}`;
+        }
+        return clean;
+    }
 
     // --- SLIM PILL STRIP HANDLER ---
     function triggerPill(cmd) {
@@ -498,13 +627,20 @@
 
         editIndex = idx;
         draftQty = 1;
-        document.getElementById('ibDraftQty').innerText = '1';
+        document.getElementById('ibDraftQty').value = '1';
         document.getElementById('ibName').value = '';
         document.getElementById('ibPrice').value = '';
+        document.getElementById('ibDiscVal').value = '';
+        document.getElementById('ibDiscType').value = 'rs';
+        document.getElementById('ibGstPct').value = '';
 
         if (idx !== null && chats[cust.id][idx].kind === 'structured_invoice') {
-            document.getElementById('invModeTitle').innerText = `✏️ EDIT INVOICE (${chats[cust.id][idx].invNo})`;
-            builderItems = JSON.parse(JSON.stringify(chats[cust.id][idx].items));
+            const inv = chats[cust.id][idx];
+            document.getElementById('invModeTitle').innerText = `✏️ EDIT INVOICE (${inv.invNo})`;
+            builderItems = JSON.parse(JSON.stringify(inv.items));
+            document.getElementById('ibDiscVal').value = inv.discVal || '';
+            document.getElementById('ibDiscType').value = inv.discType || 'rs';
+            document.getElementById('ibGstPct').value = inv.gstPct || '';
         } else {
             document.getElementById('invModeTitle').innerText = `🧾 @ INVOICE (${cust.name})`;
             builderItems = [];
@@ -596,8 +732,8 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
 
         if (prev.activeID && customers.some(c => c.id === prev.activeID)) {
             selectCustomer(prev.activeID);
@@ -620,7 +756,7 @@
             if (c) {
                 pushUndoState();
                 c.type = selectedCustType;
-                localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
+                localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
             }
         }
     }
@@ -659,8 +795,7 @@
     function getValidCustomer() {
         const nameEl = document.getElementById('custName');
         const mobEl = document.getElementById('custMobile');
-        const name = nameEl.value.trim().replace(/[^a-zA-Z\s.]/g, '');
-        nameEl.value = name;
+        const name = nameEl.value.trim();
         const mobile = mobEl.value.replace(/\D/g, '').slice(0, 10);
         mobEl.value = mobile;
 
@@ -673,17 +808,17 @@
         if (!cust) {
             cust = { id: 'C_' + mobile, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
         } else {
             cust.name = name;
             cust.type = selectedCustType;
-            localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
+            localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
     }
 
-    // --- HEADER SEARCH & MATCHING (Isolated from bottom inputs so no blink) ---
+    // --- HEADER SEARCH & MATCHING ---
     function onCustomerInput() {
         const nameVal = document.getElementById('custName').value.trim().toLowerCase();
         const mobVal = document.getElementById('custMobile').value.replace(/\D/g, '');
@@ -747,7 +882,7 @@
         renderMessages();
     }
 
-    // --- SIDEBAR & INDIVIDUAL DELETE WITH CONFIRMATION ---
+    // --- SIDEBAR & INDIVIDUAL DELETE ---
     function toggleSidebar() {
         renderSidebarList();
         document.getElementById('sidebar').classList.toggle('open');
@@ -776,8 +911,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('ld_v18_cust', JSON.stringify(customers));
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_cust', JSON.stringify(customers));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -850,19 +985,20 @@
                 kind: kind,
                 text: text,
                 amount: amount,
+                ts: Date.now(),
                 time: timeStr,
                 deleted: false,
                 edited: false
             });
         }
 
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
         input.value = '';
         input.style.height = '36px';
         renderMessages();
     }
 
-    // --- @ INLINE INVOICE BUILDER (ZERO BLINK + APPEND DOM + PRICE OPTIONAL) ---
+    // --- @ INLINE INVOICE BUILDER (ZERO-BLINK + DIRECT QTY + DISCOUNT + GST) ---
     function handleInvNameEnter(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -877,9 +1013,16 @@
         }
     }
 
+    function onDraftQtyTyped(el) {
+        const clean = el.value.replace(/[^0-9.]/g, '');
+        el.value = clean;
+        const val = parseFloat(clean);
+        draftQty = (!isNaN(val) && val > 0) ? val : 1;
+    }
+
     function stepDraftQty(delta) {
         draftQty = Math.max(1, draftQty + delta);
-        document.getElementById('ibDraftQty').innerText = draftQty;
+        document.getElementById('ibDraftQty').value = draftQty;
     }
 
     function addInvoiceItem() {
@@ -895,14 +1038,13 @@
             return;
         }
 
-        builderItems.push({ name: name, price: price, qty: draftQty });
+        builderItems.push({ name: name, price: price, qty: draftQty || 1 });
         nameEl.value = '';
         priceEl.value = '';
         draftQty = 1;
-        document.getElementById('ibDraftQty').innerText = '1';
+        document.getElementById('ibDraftQty').value = '1';
 
         renderBuilderList(true);
-        // Keep focus synchronously inside ibName without blurring
         if (document.activeElement !== nameEl) {
             nameEl.focus();
         }
@@ -925,8 +1067,20 @@
         recalcBuilderGrandTotal();
     }
 
+    function onRowQtyTyped(idx, inputEl) {
+        const cleaned = inputEl.value.replace(/[^0-9.]/g, '');
+        inputEl.value = cleaned;
+        const num = parseFloat(cleaned);
+        builderItems[idx].qty = (!isNaN(num) && num > 0) ? num : 0;
+        const subEl = document.getElementById(`ibSub_${idx}`);
+        if (subEl) {
+            subEl.innerText = '₹' + (builderItems[idx].price * builderItems[idx].qty).toFixed(0);
+        }
+        recalcBuilderGrandTotal();
+    }
+
     function updateBuilderItemQty(i, delta) {
-        builderItems[i].qty += delta;
+        builderItems[i].qty = Math.max(0, builderItems[i].qty + delta);
         if (builderItems[i].qty <= 0) {
             builderItems.splice(i, 1);
             renderBuilderList(false);
@@ -934,23 +1088,46 @@
         }
         const qtyEl = document.getElementById(`ibQty_${i}`);
         const subEl = document.getElementById(`ibSub_${i}`);
-        if (qtyEl) qtyEl.innerText = builderItems[i].qty;
+        if (qtyEl) qtyEl.value = builderItems[i].qty;
         if (subEl) subEl.innerText = '₹' + (builderItems[i].price * builderItems[i].qty).toFixed(0);
         recalcBuilderGrandTotal();
     }
 
+    function computeInvoiceTotals() {
+        let subTotal = 0;
+        builderItems.forEach(it => subTotal += (it.price || 0) * (it.qty || 0));
+
+        const discEl = document.getElementById('ibDiscVal');
+        const gstEl = document.getElementById('ibGstPct');
+        discEl.value = discEl.value.replace(/[^0-9.]/g, '');
+        gstEl.value = gstEl.value.replace(/[^0-9.]/g, '');
+
+        const discVal = parseFloat(discEl.value) || 0;
+        const discType = document.getElementById('ibDiscType').value;
+        const gstPct = parseFloat(gstEl.value) || 0;
+
+        let discAmt = (discType === 'pct') ? (subTotal * discVal / 100) : discVal;
+        discAmt = Math.min(subTotal, Math.max(0, discAmt));
+
+        const taxable = Math.max(0, subTotal - discAmt);
+        const gstAmt = taxable * gstPct / 100;
+        const grandTotal = taxable + gstAmt;
+
+        return { subTotal, discVal, discType, discAmt, gstPct, gstAmt, grandTotal };
+    }
+
     function recalcBuilderGrandTotal() {
-        let grand = 0;
-        builderItems.forEach(it => grand += it.price * it.qty);
-        document.getElementById('ibGrandTotal').innerText = grand.toFixed(2);
+        const t = computeInvoiceTotals();
+        document.getElementById('ibSubTotal').innerText = t.subTotal.toFixed(0);
+        document.getElementById('ibGrandTotal').innerText = t.grandTotal.toFixed(2);
     }
 
     function renderBuilderList(scrollToBottom = false) {
         const listEl = document.getElementById('invMiniList');
 
         if (builderItems.length === 0) {
-            listEl.innerHTML = `<div style="padding:7px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Price optional)</div>`;
-            document.getElementById('ibGrandTotal').innerText = '0.00';
+            listEl.innerHTML = `<div style="padding:10px; text-align:center; font-size:11px; color:var(--text-muted);">Item Name likh kar +Add dabayein (Rate optional)</div>`;
+            recalcBuilderGrandTotal();
             return;
         }
 
@@ -961,10 +1138,10 @@
                 <div class="inv-mini-row ${isLatest ? 'latest' : ''}">
                     <span style="font-size:11px; color:var(--text-muted);">${idx + 1}.</span>
                     <input type="text" class="row-edit-name" value="${escapeHTML(it.name)}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" oninput="editBuilderItemName(${idx}, this.value)">
-                    <input type="text" inputmode="decimal" class="row-edit-price" value="${it.price > 0 ? it.price : ''}" placeholder="₹0" autocomplete="off" data-lpignore="true" oninput="editBuilderItemPrice(${idx}, this)">
+                    <input type="text" class="row-edit-price" value="${it.price > 0 ? it.price : ''}" placeholder="₹0" autocomplete="off" data-lpignore="true" oninput="editBuilderItemPrice(${idx}, this)">
                     <div class="qty-ctrl">
                         <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, -1)">-</button>
-                        <span id="ibQty_${idx}" style="min-width:15px; text-align:center; font-weight:bold;">${it.qty}</span>
+                        <input type="text" id="ibQty_${idx}" class="qty-direct-inp" value="${it.qty}" autocomplete="off" data-lpignore="true" oninput="onRowQtyTyped(${idx}, this)">
                         <button type="button" class="q-btn" onpointerdown="event.preventDefault()" onclick="updateBuilderItemQty(${idx}, 1)">+</button>
                     </div>
                     <b id="ibSub_${idx}" style="color:var(--num-color); min-width:44px; text-align:right;">₹${sub.toFixed(0)}</b>
@@ -979,34 +1156,39 @@
     function submitInvoiceMode() {
         const cust = getValidCustomer();
         if (!cust) return;
-        if (builderItems.length === 0) return alert("Kam se kam 1 item +Add karein!");
+        const validItems = builderItems.filter(it => it.name && it.qty > 0);
+        if (validItems.length === 0) return alert("Kam se kam 1 valid item add karein!");
 
         pushUndoState();
-        let total = 0;
-        builderItems.forEach(it => total += it.price * it.qty);
-
+        const t = computeInvoiceTotals();
         const now = new Date();
         const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (!chats[cust.id]) chats[cust.id] = [];
 
+        const invData = {
+            kind: 'structured_invoice',
+            invNo: (editIndex !== null && chats[cust.id][editIndex].invNo) ? chats[cust.id][editIndex].invNo : 'INV-' + (chats[cust.id].length + 101),
+            items: validItems,
+            subTotal: t.subTotal,
+            discVal: t.discVal,
+            discType: t.discType,
+            discAmt: t.discAmt,
+            gstPct: t.gstPct,
+            gstAmt: t.gstAmt,
+            amount: t.grandTotal,
+            ts: Date.now(),
+            time: timeStr,
+            deleted: false,
+            edited: editIndex !== null
+        };
+
         if (editIndex !== null && chats[cust.id][editIndex].kind === 'structured_invoice') {
-            chats[cust.id][editIndex].items = builderItems;
-            chats[cust.id][editIndex].amount = total;
-            chats[cust.id][editIndex].edited = true;
+            chats[cust.id][editIndex] = invData;
         } else {
-            const invNo = 'INV-' + (chats[cust.id].length + 101);
-            chats[cust.id].push({
-                kind: 'structured_invoice',
-                invNo: invNo,
-                items: builderItems,
-                amount: total,
-                time: timeStr,
-                deleted: false,
-                edited: false
-            });
+            chats[cust.id].push(invData);
         }
 
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1017,18 +1199,18 @@
         if (!cust) return;
         const bNo = document.getElementById('billNo').value.trim() || 'B-101';
         const bDate = document.getElementById('billDate').value;
-        const amt = parseFloat(document.getElementById('billAmount').value);
+        const amt = parseFloat(document.getElementById('billAmount').value.replace(/[^0-9.]/g, ''));
         const mode = document.getElementById('billMode').value;
         if (!amt || amt <= 0) return alert("Valid Bill Amount dalein!");
 
         pushUndoState();
         if (!chats[cust.id]) chats[cust.id] = [];
-        const record = { kind: 'bill', billNo: bNo, billDate: bDate, amount: amt, mode: mode, time: bDate, deleted: false, edited: editIndex !== null };
+        const record = { kind: 'bill', billNo: bNo, billDate: bDate, amount: amt, mode: mode, ts: Date.now(), time: bDate, deleted: false, edited: editIndex !== null };
 
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1037,19 +1219,19 @@
     function submitReceiptMode() {
         const cust = getValidCustomer();
         if (!cust) return;
-        const amt = parseFloat(document.getElementById('recAmount').value);
+        const amt = parseFloat(document.getElementById('recAmount').value.replace(/[^0-9.]/g, ''));
         const dt = document.getElementById('recDateTime').value.replace('T', ' ');
         const person = document.getElementById('recPerson').value.trim();
         if (!amt || amt <= 0 || !person) return alert("Jama Amount aur Receiver/Donor Name zaroori hai!");
 
         pushUndoState();
         if (!chats[cust.id]) chats[cust.id] = [];
-        const record = { kind: 'receipt', amount: amt, time: dt, person: person, deleted: false, edited: editIndex !== null };
+        const record = { kind: 'receipt', amount: amt, ts: Date.now(), time: dt, person: person, deleted: false, edited: editIndex !== null };
 
         if (editIndex !== null) chats[cust.id][editIndex] = record;
         else chats[cust.id].push(record);
 
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
         resetToDefaultBox();
         renderMessages();
     }
@@ -1131,6 +1313,16 @@
                             <td class="num">${it.price > 0 ? (it.qty * it.price).toFixed(0) : '-'}</td>
                         </tr>
                     `).join('');
+
+                    let taxDetails = '';
+                    if ((m.discAmt && m.discAmt > 0) || (m.gstAmt && m.gstAmt > 0)) {
+                        taxDetails += `<div class="tax-summary-box">`;
+                        taxDetails += `<div>Sub-Total: ₹${(m.subTotal || amt).toFixed(2)}</div>`;
+                        if (m.discAmt > 0) taxDetails += `<div>Discount (${m.discType === 'pct' ? m.discVal + '%' : '₹' + m.discVal}): -₹${m.discAmt.toFixed(2)}</div>`;
+                        if (m.gstAmt > 0) taxDetails += `<div>GST (${m.gstPct}%): +₹${m.gstAmt.toFixed(2)}</div>`;
+                        taxDetails += `</div>`;
+                    }
+
                     div.className = `message msg-invoice ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>🧾 INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
@@ -1138,7 +1330,8 @@
                             <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amt</th></tr></thead>
                             <tbody>${rowsHTML}</tbody>
                         </table>
-                        <div style="margin-top:6px; font-weight:bold; color:var(--num-color); font-size:14px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
+                        ${taxDetails}
+                        <div style="margin-top:5px; font-weight:bold; color:var(--num-color); font-size:14px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
                         ${renderCardFooter(i, m.deleted, false)}
                     `;
                 }
@@ -1218,7 +1411,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('ld_v18_chats', JSON.stringify(chats));
+        localStorage.setItem('ld_v19_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -1227,10 +1420,135 @@
         return chats[custId].some(m => !m.deleted);
     }
 
-    // --- SHREYANS 58MM DIRECT WEB BLUETOOTH + BROWSER PRINT FALLBACK ---
+    // --- PAGE SETUP & STATEMENT MODAL ---
+    function openPrintSetupModal() {
+        document.getElementById('stmtModal').classList.add('show');
+    }
+    function closePrintSetupModal() {
+        savePaperPreference();
+        document.getElementById('stmtModal').classList.remove('show');
+    }
+
+    async function printKhataStatement() {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        savePaperPreference();
+
+        const range = document.getElementById('stmtRangeSelect').value;
+        const paper = document.getElementById('paperSizeSelect').value;
+        const shopName = document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO';
+
+        const allActive = (chats[cust.id] || []).filter(m => !m.deleted && m.kind !== 'note');
+        if (allActive.length === 0) {
+            alert("Statement print karne ke liye koi active hisab record nahi hai!");
+            return;
+        }
+
+        const nowMs = Date.now();
+        let filtered = allActive;
+        let rangeLabel = 'COMPLETE STATEMENT';
+        if (range === '7') {
+            filtered = allActive.filter(m => !m.ts || (nowMs - m.ts) <= 7 * 86400000);
+            rangeLabel = 'LAST 7 DAYS STATEMENT';
+        } else if (range === '15') {
+            filtered = allActive.filter(m => !m.ts || (nowMs - m.ts) <= 15 * 86400000);
+            rangeLabel = 'LAST 15 DAYS STATEMENT';
+        } else if (range === 'summary') {
+            rangeLabel = 'ACCOUNT SUMMARY';
+        }
+
+        let tBill = 0, tJama = 0;
+        filtered.forEach(m => {
+            const a = parseFloat(m.amount) || 0;
+            if (m.kind === 'receipt' || m.kind === 'quick_plus') tJama += a;
+            else if (m.kind === 'bill') { tBill += a; if (m.mode === 'Cash') tJama += a; }
+            else tBill += a;
+        });
+        const net = tJama - tBill;
+
+        // If 58mm Bluetooth connected and paper is 58mm -> Direct Compact Thermal Print
+        if (paper === '58mm' && btCharacteristic && btDevice && btDevice.gatt.connected) {
+            try {
+                let esc = [
+                    center42(shopName.toUpperCase()),
+                    center42(rangeLabel),
+                    '------------------------------------------',
+                    `Name: ${hasNonAscii(cust.name) ? 'Customer' : cust.name} (${cust.mobile})`,
+                    `Date: ${new Date().toLocaleDateString('en-IN')}`,
+                    '------------------------------------------'
+                ];
+                if (range !== 'summary') {
+                    filtered.forEach((m, idx) => {
+                        const tag = (m.kind === 'receipt' || m.kind === 'quick_plus') ? 'JAMA' : 'BILL';
+                        const dt = String(m.time || '').slice(0, 10);
+                        esc.push(pad42(`${idx + 1}. ${dt} [${tag}]`, `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    });
+                    esc.push('------------------------------------------');
+                }
+                esc.push(pad42('TOTAL BILL:', `Rs.${tBill.toFixed(2)}`));
+                esc.push(pad42('TOTAL JAMA:', `Rs.${tJama.toFixed(2)}`));
+                esc.push(pad42('NET CREDIT:', `Rs.${net.toFixed(2)}`));
+                esc.push('------------------------------------------');
+                esc.push(center42('Thank You!'));
+                closePrintSetupModal();
+                await sendEscPosToPrinter(esc);
+                return;
+            } catch (e) {}
+        }
+
+        // Browser / Desktop / Wi-Fi Print
+        const pArea = document.getElementById('printArea');
+        pArea.className = (paper === 'a4') ? 'paper-a4' : 'paper-58';
+
+        let rowsHTML = '';
+        if (range !== 'summary') {
+            rowsHTML = `
+                <table style="width:100%; border-collapse:collapse; margin:6px 0; font-size:inherit;">
+                    <thead>
+                        <tr style="border-bottom:1px solid #000;">
+                            <th style="text-align:left;">Date</th>
+                            <th style="text-align:left;">Type</th>
+                            <th style="text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(m => {
+                            const isJ = (m.kind === 'receipt' || m.kind === 'quick_plus');
+                            return `<tr style="border-bottom:1px dashed #666;">
+                                <td>${escapeHTML(m.time)}</td>
+                                <td>${isJ ? 'Jama (+)' : 'Bill (-)'}</td>
+                                <td style="text-align:right;">Rs.${parseFloat(m.amount).toFixed(2)}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        pArea.innerHTML = `
+            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shopName)}</div>
+            <div style="text-align:center; font-size:0.9em;">${rangeLabel}</div>
+            <hr style="border-top:1px dashed #000; margin:4px 0;">
+            <div><b>Party:</b> ${escapeHTML(cust.name)} [${cust.type || 'General'}]</div>
+            <div><b>Mobile:</b> ${cust.mobile} | <b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</div>
+            <hr style="border-top:1px dashed #000; margin:4px 0;">
+            ${rowsHTML}
+            <div style="margin-top:6px;">
+                <div style="display:flex; justify-content:space-between;"><span>Total Bill:</span><b>Rs. ${tBill.toFixed(2)}</b></div>
+                <div style="display:flex; justify-content:space-between;"><span>Total Jama:</span><b>Rs. ${tJama.toFixed(2)}</b></div>
+                <div style="display:flex; justify-content:space-between; border-top:1px solid #000; padding-top:3px; margin-top:3px;"><span>Net Balance:</span><b>Rs. ${net.toFixed(2)}</b></div>
+            </div>
+            <hr style="border-top:1px dashed #000; margin:6px 0;">
+            <div style="text-align:center; font-size:0.85em;">Thank You!</div>
+        `;
+        closePrintSetupModal();
+        window.print();
+    }
+
+    // --- SHREYANS 58MM COMPACT FONT-B WEB BLUETOOTH + DESKTOP/WIFI FALLBACK ---
     async function connectBluetoothPrinter() {
         if (!navigator.bluetooth) {
-            alert("Is browser me Web Bluetooth supported nahi hai. Card ke '🖨️ Print' button se Browser/RawBT Print khulega.");
+            alert("Is browser me Web Bluetooth supported nahi hai. Card ke '🖨️ Print' button se Browser/Desktop/Wi-Fi Print khulega.");
             return;
         }
         try {
@@ -1269,14 +1587,15 @@
 
     async function sendEscPosToPrinter(lines) {
         const encoder = new TextEncoder();
-        const init = new Uint8Array([0x1B, 0x40]);
+        // ESC @ (Init) + ESC M 1 (Compact Small Font-B) + ESC 3 18 (Tight Line Spacing)
+        const initCompact = new Uint8Array([0x1B, 0x40, 0x1B, 0x4D, 0x01, 0x1B, 0x33, 0x14]);
         const feedCut = new Uint8Array([0x0A, 0x0A, 0x0A]);
         const textBytes = encoder.encode(lines.join('\n'));
 
-        const fullPayload = new Uint8Array(init.length + textBytes.length + feedCut.length);
-        fullPayload.set(init, 0);
-        fullPayload.set(textBytes, init.length);
-        fullPayload.set(feedCut, init.length + textBytes.length);
+        const fullPayload = new Uint8Array(initCompact.length + textBytes.length + feedCut.length);
+        fullPayload.set(initCompact, 0);
+        fullPayload.set(textBytes, initCompact.length);
+        fullPayload.set(feedCut, initCompact.length + textBytes.length);
 
         const chunkSize = 20;
         for (let offset = 0; offset < fullPayload.length; offset += chunkSize) {
@@ -1289,10 +1608,16 @@
         }
     }
 
-    function pad58(left, right) {
-        const max = 32;
+    function pad42(left, right) {
+        const max = 42; // Font-B on 58mm paper fits 42 compact chars
         const space = Math.max(1, max - left.length - right.length);
         return left + ' '.repeat(space) + right;
+    }
+
+    function center42(str) {
+        const s = str.slice(0, 42);
+        const pad = Math.max(0, Math.floor((42 - s.length) / 2));
+        return ' '.repeat(pad) + s;
     }
 
     async function printRecord(i) {
@@ -1303,109 +1628,129 @@
             return;
         }
         const m = chats[cust.id][i];
+        const paper = document.getElementById('paperSizeSelect').value || '58mm';
+        const shopName = document.getElementById('shopTitleInp').value.trim() || 'LENE DEN PRO';
 
-        if (btCharacteristic && btDevice && btDevice.gatt.connected) {
+        // 1. Direct Shreyans 58mm Bluetooth Print (Compact Font-B + Hindi->Item-1 Auto-Fallback)
+        if (paper === '58mm' && btCharacteristic && btDevice && btDevice.gatt.connected) {
             try {
+                const safeCustName = hasNonAscii(cust.name) ? 'Customer' : cust.name;
                 let escLines = [
-                    '         LENE DEN PRO          ',
-                    '--------------------------------',
-                    `Name: ${cust.name} [${cust.type || 'General'}]`,
+                    center42(shopName.toUpperCase()),
+                    '------------------------------------------',
+                    `Name: ${safeCustName} [${cust.type || 'General'}]`,
                     `Mob : ${cust.mobile}`,
                     `Date: ${m.time}`,
-                    '--------------------------------'
+                    '------------------------------------------'
                 ];
 
                 if (m.kind === 'receipt') {
+                    const safePerson = hasNonAscii(m.person) ? 'Party' : m.person;
                     escLines.push('TYPE: JAMA RECEIPT');
-                    escLines.push(`By/To: ${m.person}`);
-                    escLines.push('--------------------------------');
-                    escLines.push(pad58('JAMA AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    escLines.push(`By/To: ${safePerson}`);
+                    escLines.push('------------------------------------------');
+                    escLines.push(pad42('JAMA AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
                 } else if (m.kind === 'quick_plus') {
                     escLines.push('TYPE: JAMA ENTRY');
-                    escLines.push(m.text.slice(0, 32));
-                    escLines.push('--------------------------------');
-                    escLines.push(pad58('JAMA AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    if (!hasNonAscii(m.text)) escLines.push(m.text.slice(0, 42));
+                    escLines.push('------------------------------------------');
+                    escLines.push(pad42('JAMA AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
                 } else if (m.kind === 'quick_minus') {
                     escLines.push('TYPE: BILL / CREDIT');
-                    escLines.push(m.text.slice(0, 32));
-                    escLines.push('--------------------------------');
-                    escLines.push(pad58('BILL AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    if (!hasNonAscii(m.text)) escLines.push(m.text.slice(0, 42));
+                    escLines.push('------------------------------------------');
+                    escLines.push(pad42('BILL AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
                 } else if (m.kind === 'bill') {
                     escLines.push(`BILL NO: ${m.billNo} (${m.mode})`);
-                    escLines.push('--------------------------------');
-                    escLines.push(pad58('BILL AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    escLines.push('------------------------------------------');
+                    escLines.push(pad42('BILL AMOUNT:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
                 } else if (m.kind === 'structured_invoice') {
                     escLines.push(`INVOICE: ${m.invNo}`);
-                    escLines.push('Item           Qty  Rate    Amt');
-                    escLines.push('--------------------------------');
-                    (m.items || []).forEach(it => {
-                        const nm = it.name.slice(0, 14).padEnd(14, ' ');
-                        const qt = String(it.qty).padStart(3, ' ');
-                        const rt = String(it.price).padStart(5, ' ');
-                        const am = String((it.qty * it.price).toFixed(0)).padStart(7, ' ');
-                        escLines.push(`${nm} ${qt} ${rt} ${am}`);
+                    escLines.push('Item                  Qty    Rate      Amt');
+                    escLines.push('------------------------------------------');
+                    (m.items || []).forEach((it, idx) => {
+                        const safeNm = toSafeEscPosItemName(it.name, idx).slice(0, 20).padEnd(20, ' ');
+                        const qt = String(it.qty).padStart(4, ' ');
+                        const rt = String(it.price).padStart(7, ' ');
+                        const am = String((it.qty * it.price).toFixed(0)).padStart(8, ' ');
+                        escLines.push(`${safeNm} ${qt} ${rt} ${am}`);
                     });
-                    escLines.push('--------------------------------');
-                    escLines.push(pad58('GRAND TOTAL:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
+                    escLines.push('------------------------------------------');
+                    if (m.discAmt > 0 || m.gstAmt > 0) {
+                        escLines.push(pad42('SUB-TOTAL:', `Rs.${(m.subTotal || m.amount).toFixed(2)}`));
+                        if (m.discAmt > 0) escLines.push(pad42('DISCOUNT:', `-Rs.${m.discAmt.toFixed(2)}`));
+                        if (m.gstAmt > 0) escLines.push(pad42(`GST (${m.gstPct}%):`, `+Rs.${m.gstAmt.toFixed(2)}`));
+                    }
+                    escLines.push(pad42('GRAND TOTAL:', `Rs.${parseFloat(m.amount).toFixed(2)}`));
                 }
 
-                escLines.push('--------------------------------');
-                escLines.push('          Thank You!            ');
+                escLines.push('------------------------------------------');
+                escLines.push(center42('Thank You!'));
                 await sendEscPosToPrinter(escLines);
                 return;
             } catch (e) {
-                alert("Bluetooth print fail hua, Browser print khul raha hai.");
+                alert("Bluetooth print fail hua, Browser/Wi-Fi print khul raha hai.");
             }
         }
 
+        // 2. Browser / Desktop / Wi-Fi / RawBT Print (Renders full Hindi & English cleanly)
         const pArea = document.getElementById('printArea');
+        pArea.className = (paper === 'a4') ? 'paper-a4' : 'paper-58';
+
         let bodyContent = '';
         if (m.kind === 'receipt') {
             bodyContent = `
                 <div><b>TYPE: JAMA RECEIPT</b></div>
                 <div>Date: ${escapeHTML(m.time)}</div>
                 <div>By/To: ${escapeHTML(m.person)}</div>
-                <hr style="border-top:1px dashed #000; margin:4px 0;">
-                <div style="font-size:14px;"><b>JAMA: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                <div style="font-size:1.15em;"><b>JAMA: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
             `;
         } else if (m.kind === 'quick_plus' || m.kind === 'quick_minus') {
             bodyContent = `
                 <div><b>${m.kind === 'quick_plus' ? 'JAMA ENTRY' : 'BILL / CREDIT'}</b></div>
                 <div>Date: ${escapeHTML(m.time)}</div>
                 <div>${escapeHTML(m.text)}</div>
-                <hr style="border-top:1px dashed #000; margin:4px 0;">
-                <div style="font-size:14px;"><b>AMOUNT: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                <div style="font-size:1.15em;"><b>AMOUNT: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
             `;
         } else if (m.kind === 'bill') {
             bodyContent = `
                 <div><b>BILL NO: ${escapeHTML(m.billNo)}</b></div>
                 <div>Date: ${escapeHTML(m.billDate)}</div>
                 <div>Mode: ${escapeHTML(m.mode)}</div>
-                <hr style="border-top:1px dashed #000; margin:4px 0;">
-                <div style="font-size:14px;"><b>AMOUNT: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                <div style="font-size:1.15em;"><b>AMOUNT: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
             `;
         } else if (m.kind === 'structured_invoice') {
-            const rows = (m.items || []).map(it =>
-                `<tr><td>${escapeHTML(it.name)}</td><td style="text-align:right">${it.qty}x${it.price}</td><td style="text-align:right">${(it.qty * it.price).toFixed(0)}</td></tr>`
+            const rows = (m.items || []).map((it, idx) =>
+                `<tr><td>${idx + 1}. ${escapeHTML(it.name)}</td><td style="text-align:right">${it.qty}x${it.price}</td><td style="text-align:right">${(it.qty * it.price).toFixed(0)}</td></tr>`
             ).join('');
+            let taxHtml = '';
+            if (m.discAmt > 0 || m.gstAmt > 0) {
+                taxHtml += `<div style="text-align:right; font-size:0.9em;">Sub: Rs.${(m.subTotal || m.amount).toFixed(2)}</div>`;
+                if (m.discAmt > 0) taxHtml += `<div style="text-align:right; font-size:0.9em;">Disc: -Rs.${m.discAmt.toFixed(2)}</div>`;
+                if (m.gstAmt > 0) taxHtml += `<div style="text-align:right; font-size:0.9em;">GST (${m.gstPct}%): +Rs.${m.gstAmt.toFixed(2)}</div>`;
+            }
             bodyContent = `
                 <div><b>INVOICE: ${escapeHTML(m.invNo)}</b></div>
                 <div>Date: ${escapeHTML(m.time)}</div>
-                <hr style="border-top:1px dashed #000; margin:4px 0;">
-                <table style="width:100%; font-size:11px;">${rows}</table>
-                <hr style="border-top:1px dashed #000; margin:4px 0;">
-                <div style="font-size:14px;"><b>TOTAL: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                <table style="width:100%; font-size:inherit;">${rows}</table>
+                <hr style="border-top:1px dashed #000; margin:3px 0;">
+                ${taxHtml}
+                <div style="font-size:1.15em; text-align:right;"><b>TOTAL: Rs. ${parseFloat(m.amount).toFixed(2)}</b></div>
             `;
         }
 
         pArea.innerHTML = `
-            <div style="text-align:center; font-weight:bold; font-size:13px;">LENE DEN PRO</div>
-            <div style="text-align:center; font-size:10px;">${escapeHTML(cust.name)} [${cust.type || 'General'}]</div>
-            <div style="text-align:center; font-size:10px;">Mob: ${cust.mobile}</div>
-            <hr style="border-top:1px dashed #000; margin:4px 0;">
+            <div style="text-align:center; font-weight:bold; font-size:1.15em;">${escapeHTML(shopName)}</div>
+            <div style="text-align:center; font-size:0.9em;">${escapeHTML(cust.name)} [${cust.type || 'General'}]</div>
+            <div style="text-align:center; font-size:0.9em;">Mob: ${cust.mobile}</div>
+            <hr style="border-top:1px dashed #000; margin:3px 0;">
             ${bodyContent}
-            <hr style="border-top:1px dashed #000; margin:4px 0;">
-            <div style="text-align:center; font-size:10px;">Thank You!</div>
+            <hr style="border-top:1px dashed #000; margin:3px 0;">
+            <div style="text-align:center; font-size:0.85em;">Thank You!</div>
         `;
         window.print();
     }
