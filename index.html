@@ -11,16 +11,17 @@
             --app-bg: #000000;
             --stats-bg: #0d1117;
             --msg-plus: #005c4b;
-            --msg-minus: #202c33;
+            --msg-minus: #1c272e;
             --msg-note: #182229;
             --msg-order: #13222d;
             --card-paper: #161f26;
-            --text-main: #e9edef;
-            --text-muted: #8899af;
+            --text-main: #ffffff;
+            --text-muted: #9fb0c7;
             --text-accent: #00ffcc;
             --num-color: #25d366;
-            --input-bg: #202c33;
-            --border-col: rgba(255,255,255,0.16);
+            --due-red: #ff4d4d;
+            --input-bg: #1e2a32;
+            --border-col: rgba(255,255,255,0.2);
         }
 
         [data-theme="light"] {
@@ -31,27 +32,34 @@
             --msg-minus: #ffffff;
             --msg-note: #f7f9fa;
             --msg-order: #eef8ff;
-            --card-paper: #fffdf7;
-            --text-main: #222222;
-            --text-muted: #666666;
+            --card-paper: #ffffff;
+            --text-main: #000000;
+            --text-muted: #333333;
             --text-accent: #075e54;
-            --num-color: #128c7e;
+            --num-color: #0b6e4f;
+            --due-red: #d90429;
             --input-bg: #ffffff;
-            --border-col: rgba(0,0,0,0.16);
+            --border-col: rgba(0,0,0,0.22);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { height: 100dvh; width: 100%; overflow: hidden; }
         body {
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Roboto', 'Arial', 'Segoe UI', sans-serif;
+            font-weight: 700;
             background-color: var(--app-bg);
             color: var(--text-main);
             display: flex;
             flex-direction: column;
         }
 
+        input, textarea, select, button {
+            font-family: inherit;
+            font-weight: 700;
+        }
+
         /* CLEAN 2-ROW TOP HEADER */
-        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.35); position: relative; }
+        #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.4); position: relative; }
         
         .hdr-top-row {
             padding: 6px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -59,25 +67,25 @@
         .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 7px; }
 
         .hdr-btn {
-            background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); color: white;
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #ffffff;
             font-size: 14px; cursor: pointer; padding: 4px 9px; border-radius: 7px; line-height: 1.2;
         }
         .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
         .new-btn {
-            background: rgba(0,255,204,0.16); color: #00ffcc; border: 1px solid rgba(0,255,204,0.45);
-            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer;
+            background: rgba(0,255,204,0.18); color: #00ffcc; border: 1px solid rgba(0,255,204,0.5);
+            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer;
         }
-        [data-theme="light"] .new-btn { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
+        [data-theme="light"] .new-btn { background: rgba(255,255,255,0.22); color: #fff; border-color: rgba(255,255,255,0.6); }
 
         .type-pill {
-            padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer;
-            border: 1px solid #38bdf8; background: rgba(56,189,248,0.16); color: #38bdf8;
+            padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+            border: 1px solid #38bdf8; background: rgba(56,189,248,0.18); color: #38bdf8;
         }
-        .type-pill.dear { border-color: #00ffcc; background: rgba(0,255,204,0.16); color: #00ffcc; }
-        .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.22); color: #ffb703; }
-        [data-theme="light"] .type-pill { color: #fff; border-color: #fff; background: rgba(255,255,255,0.18); }
-        [data-theme="light"] .type-pill.agency { background: #ffb703; color: #111; border-color: #ffb703; }
+        .type-pill.dear { border-color: #00ffcc; background: rgba(0,255,204,0.18); color: #00ffcc; }
+        .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.25); color: #ffb703; }
+        [data-theme="light"] .type-pill { color: #fff; border-color: #fff; background: rgba(255,255,255,0.2); }
+        [data-theme="light"] .type-pill.agency { background: #ffb703; color: #000; border-color: #ffb703; }
 
         .bt-dot {
             display: inline-block; width: 7px; height: 7px; border-radius: 50%;
@@ -85,16 +93,33 @@
         }
         .bt-dot.on { background: #25d366; }
 
-        /* THREE DOTS MENU DROPDOWN */
+        /* THREE DOTS MENU DROPDOWN WITH DEAR CUSTOMER & AGENCY BAKAYA SECTIONS */
         #hdrMenuDropdown {
-            display: none; position: absolute; top: 42px; right: 12px;
+            display: none; position: absolute; top: 42px; right: 10px;
             background: var(--stats-bg); color: var(--text-main); border: 1.5px solid var(--text-accent);
-            border-radius: 12px; min-width: 225px; z-index: 4500;
-            box-shadow: 0 10px 28px rgba(0,0,0,0.55); overflow: hidden;
+            border-radius: 12px; width: 265px; max-height: 78dvh; overflow-y: auto; z-index: 4500;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.6);
         }
         #hdrMenuDropdown.show { display: block; }
+        .menu-sec-hdr {
+            padding: 6px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.6px; background: rgba(128,128,128,0.15); color: var(--text-accent);
+            border-bottom: 1px solid var(--border-col);
+        }
+        .menu-party-list {
+            max-height: 125px; overflow-y: auto; border-bottom: 1px solid var(--border-col);
+        }
+        .menu-party-item {
+            padding: 7px 12px; border-bottom: 1px dashed var(--border-col); cursor: pointer;
+            display: flex; flex-direction: column; gap: 1px;
+        }
+        .menu-party-item:last-child { border-bottom: none; }
+        .menu-party-item:hover { background: rgba(0,168,132,0.15); }
+        .menu-party-name { font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+        .menu-party-due { font-size: 11px; font-weight: 800; color: var(--due-red); }
+
         .menu-row {
-            padding: 11px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+            padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
             border-bottom: 1px solid var(--border-col); display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
         .menu-row:last-child { border-bottom: none; }
@@ -103,11 +128,11 @@
         .hdr-input-row { padding: 4px 12px 7px; display: flex; gap: 8px; position: relative; }
         .hdr-input {
             flex: 1; min-width: 0; padding: 6px 9px; border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
-            color: #ffffff; font-size: 13px; outline: none;
+            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+            color: #ffffff; font-size: 13px; font-weight: 700; outline: none;
         }
-        .hdr-input::placeholder { color: rgba(255,255,255,0.65); }
-        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.35); }
+        .hdr-input::placeholder { color: rgba(255,255,255,0.7); }
+        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.38); }
         .hdr-input:disabled { opacity: 0.45; cursor: not-allowed; }
 
         #match-dropdown {
@@ -121,9 +146,9 @@
 
         /* COMPACT STATS BAR */
         .stats-bar { display: flex; justify-content: space-around; padding: 4px 6px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
-        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: bold; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.15; }
+        .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: 800; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.15; }
         .stat-item:last-child { border-right: none; }
-        .stat-item b { display: block; font-size: 13px; margin-top: 1px; }
+        .stat-item b { display: block; font-size: 13.5px; font-weight: 900; margin-top: 1px; }
 
         /* CHAT AREA & WATERMARK */
         #chat-wrapper { flex: 1 1 auto; min-height: 50px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
@@ -140,62 +165,71 @@
 
         /* CHAT BUBBLES & CARDS */
         .message {
-            max-width: 92%; padding: 8px 11px; border-radius: 11px; margin-bottom: 10px;
-            font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: relative; line-height: 1.4;
+            max-width: 94%; padding: 8px 11px; border-radius: 11px; margin-bottom: 10px;
+            font-size: 14px; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.22); position: relative; line-height: 1.4;
+            color: var(--text-main);
         }
         .msg-plus { align-self: flex-end; background: var(--msg-plus); border-top-right-radius: 2px; border-left: 4px solid #25d366; }
         .msg-minus { align-self: flex-start; background: var(--msg-minus); border-top-left-radius: 2px; border-left: 4px solid #ff4b2b; }
         .msg-note { align-self: flex-end; background: var(--msg-note); border-top-right-radius: 2px; border: 1px solid var(--border-col); }
         .msg-order { align-self: flex-start; width: 90%; background: var(--msg-order); border-top-left-radius: 2px; border-left: 4px solid #38bdf8; }
         .msg-invoice {
-            align-self: flex-start; width: 95%; background: var(--card-paper);
+            align-self: flex-start; width: 96%; background: var(--card-paper);
             border: 1.5px solid var(--text-accent); border-top: 4px solid var(--text-accent); border-radius: 9px;
         }
         .msg-deleted { opacity: 0.5; text-decoration: line-through; filter: grayscale(1); }
 
         .parchi-header {
-            display: flex; justify-content: space-between; font-size: 10px; font-weight: bold;
+            display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800;
             text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 4px; margin-bottom: 5px;
             border-bottom: 1px dashed var(--border-col); color: var(--text-accent);
         }
-        .inv-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 2px; }
-        .inv-table th { text-align: left; font-size: 10px; color: var(--text-muted); border-bottom: 1px solid var(--border-col); padding: 3px 2px; }
-        .inv-table td { padding: 4px 2px; border-bottom: 1px dashed var(--border-col); vertical-align: middle; }
-        .inv-table .num { text-align: right; font-family: 'Courier New', monospace; font-weight: bold; }
+        .inv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 2px; }
+        .inv-table th { text-align: left; font-size: 10.5px; font-weight: 800; color: var(--text-muted); border-bottom: 1.5px solid var(--border-col); padding: 3px 2px; }
+        .inv-table td { padding: 4px 2px; border-bottom: 1px dashed var(--border-col); vertical-align: middle; font-weight: 700; color: var(--text-main); }
+        .inv-table .num { text-align: right; font-weight: 800; }
+
+        /* IN-PLACE CARD EDIT INPUTS */
+        .card-inline-inp {
+            width: 100%; background: rgba(128,128,128,0.14); border: 1px solid var(--text-accent);
+            color: var(--text-main); font-size: 12px; font-weight: 800; padding: 3px 5px;
+            border-radius: 5px; outline: none;
+        }
+        .card-inline-inp.num-inp { text-align: right; }
+
         .row-del-x {
-            background: rgba(255,75,43,0.16); color: #ff6b6b; border: 1px solid rgba(255,75,43,0.35);
-            border-radius: 4px; padding: 1px 5px; font-size: 11px; font-weight: bold; cursor: pointer;
+            background: rgba(255,75,43,0.18); color: var(--due-red); border: 1px solid rgba(255,75,43,0.4);
+            border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
         }
 
-        .order-list-ol { padding-left: 18px; font-size: 13px; line-height: 1.55; }
+        .order-list-ol { padding-left: 18px; font-size: 13.5px; font-weight: 700; line-height: 1.55; }
         .tax-summary-box {
             margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--border-col);
-            font-size: 11px; text-align: right; line-height: 1.45; color: var(--text-muted);
+            font-size: 11.5px; font-weight: 700; text-align: right; line-height: 1.45; color: var(--text-muted);
         }
-        .parchi-meta { font-size: 11px; margin-top: 3px; color: var(--text-muted); }
+        .parchi-meta { font-size: 11.5px; font-weight: 700; margin-top: 3px; color: var(--text-muted); }
         .msg-info {
             border-top: 1px dashed var(--border-col); margin-top: 6px; padding-top: 5px;
-            display: flex; justify-content: space-between; align-items: center; font-size: 10px; gap: 6px; flex-wrap: wrap;
+            display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; gap: 6px; flex-wrap: wrap;
         }
-        .card-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
         .act-btn {
-            cursor: pointer; font-size: 11px; background: rgba(128,128,128,0.14);
+            cursor: pointer; font-size: 11.5px; background: rgba(128,128,128,0.14);
             border: 1px solid var(--border-col); color: var(--text-main);
-            padding: 3px 7px; border-radius: 6px; font-weight: bold;
+            padding: 3px 8px; border-radius: 6px; font-weight: 800;
         }
         .act-btn.print-pill { color: var(--text-accent); border-color: var(--text-accent); }
-        .act-btn.add-pill { color: #25d366; border-color: #25d366; }
-        .act-btn.tax-pill { color: #ffb703; border-color: #ffb703; }
+        .act-btn.done-pill { background: #00a884; color: #ffffff; border-color: #00a884; }
 
-        /* 2-ROW SLIM QUICK-COMMAND + OPERATOR PILL STRIP */
+        /* SLIM COMMAND + OPERATOR PILL STRIP */
         .quick-pill-strip {
-            display: flex; align-items: center; gap: 5px; padding: 4px 8px;
+            display: flex; align-items: center; gap: 6px; padding: 4px 8px;
             background: var(--stats-bg); border-top: 1px solid var(--border-col);
             overflow-x: auto; scrollbar-width: none; flex-shrink: 0; z-index: 2000;
         }
         .quick-pill-strip::-webkit-scrollbar { display: none; }
         .cmd-pill {
-            padding: 3px 9px; border-radius: 13px; font-size: 11px; font-weight: bold;
+            padding: 3px 10px; border-radius: 13px; font-size: 11.5px; font-weight: 800;
             border: 1px solid var(--border-col); background: var(--input-bg); color: var(--text-main);
             cursor: pointer; white-space: nowrap; flex-shrink: 0;
         }
@@ -204,17 +238,17 @@
         .cmd-pill.p-bill { border-color: #ffb703; color: #ffb703; }
         .cmd-pill.p-rec { border-color: #38bdf8; color: #38bdf8; }
         .cmd-pill.p-calc { border-color: #f472b6; color: #f472b6; }
-        .cmd-pill.p-clear { border-color: #ff6b6b; color: #ff6b6b; background: rgba(255,107,107,0.12); display: none; }
+        .cmd-pill.p-clear { border-color: #ff6b6b; color: #ff6b6b; background: rgba(255,107,107,0.14); display: none; }
         .cmd-pill.p-clear.show { display: inline-block; }
 
         .op-pill {
-            padding: 2px 9px; border-radius: 8px; font-size: 13px; font-weight: 900;
-            border: 1px solid rgba(0,255,204,0.35); background: rgba(0,255,204,0.08);
-            color: var(--text-accent); cursor: pointer; flex-shrink: 0; font-family: 'Courier New', monospace;
+            padding: 2px 10px; border-radius: 8px; font-size: 14px; font-weight: 900;
+            border: 1px solid rgba(0,255,204,0.4); background: rgba(0,255,204,0.1);
+            color: var(--text-accent); cursor: pointer; flex-shrink: 0;
         }
-        [data-theme="light"] .op-pill { border-color: #075e54; background: rgba(7,94,84,0.08); }
+        [data-theme="light"] .op-pill { border-color: #075e54; background: rgba(7,94,84,0.1); }
 
-        /* SINGLE WIDE EXPANDABLE JADU CHAT BOX */
+        /* UNIFIED CHAT BOX (SUPPORTS BOTH TEXT & TRANSPARENT TABLE INSIDE) */
         footer {
             flex-shrink: 0; background: var(--stats-bg); padding: 5px 8px 7px;
             z-index: 2000;
@@ -223,20 +257,74 @@
         .jadu-capsule {
             display: flex; align-items: flex-end; width: 100%;
             background: var(--input-bg); border: 1.5px solid var(--border-col);
-            border-radius: 18px; padding: 5px 7px 5px 12px; gap: 7px;
-            transition: border-color 0.15s;
+            border-radius: 16px; padding: 5px 7px 5px 10px; gap: 7px;
         }
         .jadu-capsule:focus-within { border-color: var(--text-accent); }
-        .jadu-capsule.template-active { border-color: var(--text-accent); box-shadow: 0 0 0 1px rgba(0,255,204,0.2); }
+        .jadu-capsule.table-active { border-color: var(--text-accent); }
+
+        .box-main-area {
+            flex: 1; min-width: 0; display: flex; flex-direction: column;
+        }
 
         #chatInput {
-            flex: 1; border: none; outline: none; background: transparent;
-            color: var(--text-main); font-size: 14.5px; min-height: 40px; max-height: 175px;
-            resize: none; font-family: 'Courier New', 'Segoe UI', monospace;
-            font-weight: 600; padding: 5px 0; line-height: 1.42; width: 100%;
+            width: 100%; border: none; outline: none; background: transparent;
+            color: var(--text-main); font-size: 14.5px; font-weight: 700;
+            min-height: 38px; max-height: 170px; resize: none; padding: 4px 0; line-height: 1.4;
         }
-        #chatInput.expanded-template {
-            min-height: 122px;
+        #chatInput.expanded-template { min-height: 112px; }
+
+        /* TRANSPARENT BORDER TABLE INSIDE CHAT BOX (@ INVOICE & $ ORDER) */
+        #boxTableWrap {
+            display: none; flex-direction: column; width: 100%; gap: 4px;
+        }
+        #boxTableWrap.show { display: flex; }
+
+        .box-tbl-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            font-size: 11px; font-weight: 800; color: var(--text-accent);
+            border-bottom: 1px solid var(--border-col); padding-bottom: 3px;
+        }
+        .box-walkin-inp {
+            flex: 1; min-width: 0; background: transparent; border: 1px dashed var(--border-col);
+            color: var(--text-main); font-size: 11.5px; font-weight: 700; padding: 2px 6px;
+            border-radius: 5px; outline: none;
+        }
+
+        .box-tbl-scroll {
+            max-height: 132px; overflow-y: auto; width: 100%;
+        }
+        .transparent-grid {
+            width: 100%; border-collapse: collapse; font-size: 12.5px;
+        }
+        .transparent-grid th {
+            text-align: left; font-size: 10px; font-weight: 800; color: var(--text-muted);
+            border: 1px solid var(--border-col); padding: 3px 5px; background: rgba(128,128,128,0.08);
+        }
+        .transparent-grid td {
+            border: 1px solid var(--border-col); padding: 0; background: transparent;
+        }
+        .tg-cell-inp {
+            width: 100%; background: transparent; border: none; outline: none;
+            color: var(--text-main); font-size: 12.5px; font-weight: 800; padding: 5px 5px;
+        }
+        .tg-cell-inp:focus { background: rgba(0, 255, 204, 0.08); }
+        .tg-cell-inp.num { text-align: right; }
+        .tg-amt-cell {
+            padding: 4px 5px !important; text-align: right; font-weight: 800;
+            color: var(--num-color); font-size: 12.5px; white-space: nowrap;
+        }
+        .tg-del-btn {
+            background: transparent; border: none; color: var(--due-red);
+            font-weight: 900; font-size: 13px; padding: 3px 6px; cursor: pointer;
+        }
+
+        .box-tbl-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 12px; font-weight: 800; padding-top: 2px;
+        }
+        .add-row-mini {
+            background: rgba(0,255,204,0.12); color: var(--text-accent); border: 1px solid var(--text-accent);
+            padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;
         }
 
         .box-side-btns {
@@ -248,16 +336,16 @@
             align-items: center; justify-content: center;
         }
         .inside-reset-btn {
-            display: none; background: rgba(255,75,43,0.2); color: #ff6b6b;
-            border: 1px solid rgba(255,75,43,0.4); width: 28px; height: 24px;
-            border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer;
+            display: none; background: rgba(255,75,43,0.22); color: #ff6b6b;
+            border: 1px solid rgba(255,75,43,0.45); width: 28px; height: 24px;
+            border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
         }
         .inside-reset-btn.show { display: inline-block; }
 
         /* SIDEBAR */
         #sidebar { position: fixed; left: -100%; top: 0; width: 85%; max-width: 340px; height: 100%; background: var(--header-bg); z-index: 5000; transition: 0.3s; color: white; display: flex; flex-direction: column; }
         #sidebar.open { left: 0; }
-        .sb-item { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .sb-item { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .sb-info { flex: 1; cursor: pointer; min-width: 0; }
         .sb-del-btn {
             background: rgba(255,75,43,0.18); color: #ff6b6b; border: 1px solid rgba(255,75,43,0.4);
@@ -294,7 +382,7 @@
             }
             #printArea.paper-a4 {
                 display: block !important; position: fixed; left: 0; top: 0;
-                width: 100%; max-width: 190mm; font-family: 'Segoe UI', sans-serif; color: #000 !important;
+                width: 100%; max-width: 190mm; font-family: 'Roboto', 'Arial', sans-serif; color: #000 !important;
                 background: #fff !important; padding: 14px; font-size: 13px; line-height: 1.45;
             }
         }
@@ -324,17 +412,24 @@
         </div>
         <div class="hdr-right-group">
             <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
-            <button class="hdr-btn" id="threeDotsBtn" onclick="toggleHdrMenu()" title="More Options" style="font-weight:bold; font-size:16px;">⋮</button>
+            <button class="hdr-btn" id="threeDotsBtn" onclick="toggleHdrMenu()" title="More Options" style="font-weight:900; font-size:16px;">⋮</button>
         </div>
     </div>
 
-    <!-- THREE DOTS MENU -->
+    <!-- THREE DOTS MENU WITH SEPARATE DEAR CUSTOMER & AGENCY BAKAYA SECTIONS -->
     <div id="hdrMenuDropdown">
+        <div class="menu-sec-hdr">Dear Customers (Bakaya)</div>
+        <div id="menuDearList" class="menu-party-list"></div>
+
+        <div class="menu-sec-hdr">Agency / Party (Bakaya)</div>
+        <div id="menuAgencyList" class="menu-party-list"></div>
+
+        <div class="menu-sec-hdr">Settings & Tools</div>
         <div class="menu-row" onclick="closeHdrMenu(); openShopModal();">
             <span>🏪 Shop Name & Address</span><span>❯</span>
         </div>
         <div class="menu-row" onclick="closeHdrMenu(); connectBluetoothPrinter();">
-            <span><span id="btDot" class="bt-dot"></span>🖨️ Connect 58mm BT</span><span id="btStatusTxt" style="font-size:11px; opacity:0.75;">Off</span>
+            <span><span id="btDot" class="bt-dot"></span>🖨️ Connect 58mm BT</span><span id="btStatusTxt" style="font-size:11px; opacity:0.8;">Off</span>
         </div>
         <div class="menu-row" onclick="closeHdrMenu(); openPrintSetupModal();">
             <span>📄 Page Setup & Statement</span><span>❯</span>
@@ -346,7 +441,7 @@
             <span>🌓 Switch Light / Dark</span><span>↻</span>
         </div>
         <div class="menu-row" onclick="closeHdrMenu(); downloadPDF();">
-            <span style="color:#ff6b6b;">📥 Export Khata PDF</span><span>PDF</span>
+            <span style="color:var(--due-red);">📥 Export Khata PDF</span><span>PDF</span>
         </div>
     </div>
 
@@ -356,8 +451,8 @@
         <div id="match-dropdown"></div>
     </div>
     <div class="stats-bar">
-        <div class="stat-item"><span id="lblBill">TOTAL BILL</span><b id="sumBill" style="color:#ff4b2b;">0.00</b></div>
-        <div class="stat-item"><span id="lblJama">TOTAL JAMA</span><b id="sumJama" style="color:#25d366;">0.00</b></div>
+        <div class="stat-item"><span id="lblBill">TOTAL BILL</span><b id="sumBill" style="color:var(--due-red);">0.00</b></div>
+        <div class="stat-item"><span id="lblJama">TOTAL JAMA</span><b id="sumJama" style="color:var(--num-color);">0.00</b></div>
         <div class="stat-item"><span id="lblNet">NET CREDIT</span><b id="sumNet" style="color:var(--text-accent);">0.00</b></div>
     </div>
 </div>
@@ -368,29 +463,47 @@
     <div id="chat-container"></div>
 </div>
 
-<!-- SLIM COMMAND + OPERATOR PILL STRIP -->
+<!-- SLIM COMMAND + OPERATOR PILL STRIP (@, *, / REMOVED; ONLY + AND - KEPT) -->
 <div class="quick-pill-strip" id="quickPillStrip">
-    <button type="button" class="cmd-pill p-inv" onpointerdown="event.preventDefault()" onclick="insertTemplate('@')">@ Invoice</button>
-    <button type="button" class="cmd-pill p-ord" onpointerdown="event.preventDefault()" onclick="insertTemplate('$')">$ Order</button>
+    <button type="button" class="cmd-pill p-inv" onpointerdown="event.preventDefault()" onclick="activateBoxTable('invoice')">@ Invoice</button>
+    <button type="button" class="cmd-pill p-ord" onpointerdown="event.preventDefault()" onclick="activateBoxTable('order')">$ Order</button>
     <button type="button" class="cmd-pill p-bill" onpointerdown="event.preventDefault()" onclick="insertTemplate('#1')">#1 Bill</button>
     <button type="button" class="cmd-pill p-rec" onpointerdown="event.preventDefault()" onclick="insertTemplate('#2')">#2 Receipt</button>
     <button type="button" class="cmd-pill p-calc" onpointerdown="event.preventDefault()" onclick="insertTemplate('=')">= Calc</button>
-    <button type="button" id="clearSampleBtn" class="cmd-pill p-clear" onpointerdown="event.preventDefault()" onclick="clearTemplateSamples()">🧹 Clear Sample</button>
-    <!-- Operator Pills (@, *, -, +, /) -->
-    <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('@')">@</button>
-    <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('*')">*</button>
-    <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('-')">-</button>
+    <button type="button" id="clearSampleBtn" class="cmd-pill p-clear" onpointerdown="event.preventDefault()" onclick="clearTableSample()">🧹 Clear Sample</button>
     <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('+')">+</button>
-    <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('/')">/</button>
+    <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('-')">-</button>
 </div>
 
-<!-- SINGLE WIDE EXPANDABLE CHAT BOX -->
+<!-- SINGLE WIDE CHAT BOX (SUPPORTS BOTH TEXT & TRANSPARENT TABLE INSIDE) -->
 <footer>
     <form autocomplete="off" onsubmit="return false;" style="width:100%;">
         <div id="jaduCapsule" class="jadu-capsule">
-            <textarea id="chatInput" rows="1" placeholder="Type note, +Jama, -Bill, or tap @, $, #1, #2..." oninput="onChatBoxInput()" onkeydown="handleChatBoxEnter(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
+            <div class="box-main-area">
+                <!-- Standard / Template Textarea -->
+                <textarea id="chatInput" rows="1" placeholder="Type note, +Jama, -Bill, or tap @, $, #1, #2..." oninput="onChatBoxInput()" onkeydown="handleChatBoxEnter(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
+
+                <!-- Transparent Border Table Inside Same Chat Box (@ Invoice & $ Order) -->
+                <div id="boxTableWrap">
+                    <div class="box-tbl-top">
+                        <span id="boxTblTitle">🧾 @ INVOICE</span>
+                        <input type="text" id="boxWalkinName" class="box-walkin-inp" maxlength="30" placeholder="Customer Name (Opt)" autocomplete="off" data-lpignore="true">
+                    </div>
+                    <div id="boxTblScroll" class="box-tbl-scroll">
+                        <table class="transparent-grid">
+                            <thead id="boxTblHead"></thead>
+                            <tbody id="boxTblBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="box-tbl-footer">
+                        <button type="button" class="add-row-mini" onpointerdown="event.preventDefault()" onclick="appendBoxTableRow(true)">+ Row</button>
+                        <span id="boxTblTotalTag" style="color:var(--num-color);">Total: ₹10.00</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="box-side-btns">
-                <button type="button" id="clearBoxBtn" class="inside-reset-btn" onclick="resetChatBox()" title="Clear Box">✕</button>
+                <button type="button" id="clearBoxBtn" class="inside-reset-btn" onclick="resetChatBox()" title="Cancel / Clear">✕</button>
                 <button type="button" class="inside-send-btn" onclick="processUnifiedBox()" title="Send">➤</button>
             </div>
         </div>
@@ -450,26 +563,41 @@
     </div>
 </div>
 
-<!-- MODAL 3: INLINE CARD ADD ITEM OR % DISC/GST -->
-<div id="cardActionModal" class="center-modal" onclick="if(event.target===this) closeCardActionModal()">
-    <div class="modal-box" id="cardActionBody"></div>
-</div>
-
 <!-- HIDDEN PRINT CONTAINER -->
 <div id="printArea"></div>
 
 <script>
     const GENERAL_ID = 'C_GENERAL_WALKIN';
-    let customers = JSON.parse(localStorage.getItem('mc_v22_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('mc_v22_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('mc_v23_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('mc_v23_chats')) || {};
     let activeID = GENERAL_ID;
     let selectedCustType = 'General'; // 'General' | 'Dear Customer' | 'Agency/Party'
     let editIndex = null;
+    let inlineEditCardIndex = null; // For direct in-place invoice card editing
     let hideNotesAndOrders = false;
+
+    // Active Transparent Box Table State ('none' | 'invoice' | 'order')
+    let activeTableMode = 'none';
+    let boxTableRows = [];
 
     let undoStack = [];
     let btDevice = null;
     let btCharacteristic = null;
+
+    // --- BAKAYA (DUE BALANCE) CALCULATOR FOR ANY CUSTOMER ---
+    function getCustomerBakaya(custId) {
+        const list = chats[custId] || [];
+        let bill = 0, jama = 0;
+        list.forEach(m => {
+            if (m.deleted) return;
+            const a = parseFloat(m.amount) || 0;
+            if (m.kind === 'receipt' || m.kind === 'quick_plus') jama += a;
+            else if (m.kind === 'bill') { bill += a; if (m.mode === 'Cash') jama += a; }
+            else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') bill += a;
+        });
+        // Positive Bakaya = Due amount remaining
+        return Math.max(0, bill - jama);
+    }
 
     // --- SHOP PROFILE & PRINT PREFERENCES ---
     function getShopProfile() {
@@ -497,14 +625,46 @@
         alert("Shop details saved!");
     }
 
-    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v22_paper') || '58mm';
+    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v23_paper') || '58mm';
     function savePaperPreference() {
-        localStorage.setItem('mc_v22_paper', document.getElementById('paperSizeSelect').value);
+        localStorage.setItem('mc_v23_paper', document.getElementById('paperSizeSelect').value);
     }
 
-    // --- THREE DOTS MENU ---
+    // --- THREE DOTS MENU WITH DEAR CUSTOMER & AGENCY BAKAYA SECTIONS ---
+    function renderThreeDotsPartySections() {
+        const dearList = customers.filter(c => (c.type || 'Dear Customer') === 'Dear Customer');
+        const agencyList = customers.filter(c => c.type === 'Agency/Party');
+
+        const dearEl = document.getElementById('menuDearList');
+        const agencyEl = document.getElementById('menuAgencyList');
+
+        dearEl.innerHTML = dearList.length > 0 ? dearList.map(c => {
+            const due = getCustomerBakaya(c.id);
+            return `
+                <div class="menu-party-item" onclick="closeHdrMenu(); selectCustomer('${c.id}')">
+                    <span class="menu-party-name">${escapeHTML(c.name)}</span>
+                    <span class="menu-party-due">Bakaya: ₹${due.toFixed(2)}</span>
+                </div>
+            `;
+        }).join('') : `<div style="padding:7px 12px; font-size:11px; color:var(--text-muted);">No Dear Customer saved</div>`;
+
+        agencyEl.innerHTML = agencyList.length > 0 ? agencyList.map(c => {
+            const due = getCustomerBakaya(c.id);
+            return `
+                <div class="menu-party-item" onclick="closeHdrMenu(); selectCustomer('${c.id}')">
+                    <span class="menu-party-name">${escapeHTML(c.name)}</span>
+                    <span class="menu-party-due">Bakaya: ₹${due.toFixed(2)}</span>
+                </div>
+            `;
+        }).join('') : `<div style="padding:7px 12px; font-size:11px; color:var(--text-muted);">No Agency / Party saved</div>`;
+    }
+
     function toggleHdrMenu() {
-        document.getElementById('hdrMenuDropdown').classList.toggle('show');
+        const dd = document.getElementById('hdrMenuDropdown');
+        if (!dd.classList.contains('show')) {
+            renderThreeDotsPartySections();
+        }
+        dd.classList.toggle('show');
     }
     function closeHdrMenu() {
         document.getElementById('hdrMenuDropdown').classList.remove('show');
@@ -525,13 +685,16 @@
             custName: document.getElementById('custName').value,
             custMobile: document.getElementById('custMobile').value,
             chatInput: document.getElementById('chatInput').value,
+            activeTableMode,
+            boxTableRows,
+            boxWalkinName: document.getElementById('boxWalkinName').value,
             theme: document.body.getAttribute('data-theme') || 'dark'
         };
-        localStorage.setItem('mc_v22_session', JSON.stringify(session));
+        localStorage.setItem('mc_v23_session', JSON.stringify(session));
     }
 
     function restoreLastSession() {
-        const raw = localStorage.getItem('mc_v22_session');
+        const raw = localStorage.getItem('mc_v23_session');
         if (!raw) {
             updateTypeUI();
             renderMessages();
@@ -546,7 +709,15 @@
             document.getElementById('custMobile').value = s.custMobile || '';
             document.getElementById('chatInput').value = s.chatInput || '';
             updateTypeUI();
-            syncBoxExpansion();
+
+            if (s.activeTableMode === 'invoice' || s.activeTableMode === 'order') {
+                activeTableMode = s.activeTableMode;
+                boxTableRows = Array.isArray(s.boxTableRows) && s.boxTableRows.length ? s.boxTableRows : [];
+                document.getElementById('boxWalkinName').value = s.boxWalkinName || '';
+                renderBoxTable(false);
+            } else {
+                syncBoxExpansion();
+            }
             renderMessages();
         } catch (e) {
             updateTypeUI();
@@ -564,14 +735,195 @@
         return clean;
     }
 
-    // --- UNIFIED CHAT BOX: TEMPLATES, OPERATORS & AUTO-MATH ---
+    // --- TRANSPARENT BORDER TABLE INSIDE CHAT BOX (@ INVOICE & $ ORDER) ---
+    function activateBoxTable(mode) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+
+        editIndex = null;
+        activeTableMode = mode;
+        document.getElementById('chatInput').value = '';
+        document.getElementById('boxWalkinName').value = '';
+
+        if (mode === 'invoice') {
+            // Single demo sample row with default Qty = 1
+            boxTableRows = [{ name: 'Biscuit', qty: 1, price: 10 }];
+        } else {
+            // Single demo sample row for Order
+            boxTableRows = [{ text: 'Milk 1lt' }];
+        }
+
+        renderBoxTable(true);
+        saveDraftSession();
+    }
+
+    function clearTableSample() {
+        if (activeTableMode === 'invoice') {
+            boxTableRows = [{ name: '', qty: 1, price: '' }];
+            renderBoxTable(true);
+        } else if (activeTableMode === 'order') {
+            boxTableRows = [{ text: '' }];
+            renderBoxTable(true);
+        }
+        saveDraftSession();
+    }
+
+    function appendBoxTableRow(focusNew = true) {
+        if (activeTableMode === 'invoice') {
+            boxTableRows.push({ name: '', qty: 1, price: '' });
+        } else if (activeTableMode === 'order') {
+            boxTableRows.push({ text: '' });
+        }
+        renderBoxTable(focusNew);
+        saveDraftSession();
+    }
+
+    function removeBoxTableRow(idx) {
+        if (boxTableRows.length <= 1) {
+            boxTableRows = activeTableMode === 'invoice' ? [{ name: '', qty: 1, price: '' }] : [{ text: '' }];
+        } else {
+            boxTableRows.splice(idx, 1);
+        }
+        renderBoxTable(false);
+        saveDraftSession();
+    }
+
+    function onBoxInvoiceCellInput(idx, field, el) {
+        if (field === 'name') {
+            boxTableRows[idx].name = el.value;
+        } else if (field === 'qty') {
+            const clean = el.value.replace(/[^0-9.]/g, '');
+            el.value = clean;
+            boxTableRows[idx].qty = clean === '' ? '' : (parseFloat(clean) || 0);
+        } else if (field === 'price') {
+            const clean = el.value.replace(/[^0-9.]/g, '');
+            el.value = clean;
+            boxTableRows[idx].price = clean === '' ? '' : (parseFloat(clean) || 0);
+        }
+
+        const q = parseFloat(boxTableRows[idx].qty) || 0;
+        const p = parseFloat(boxTableRows[idx].price) || 0;
+        const amtCell = document.getElementById(`btAmt_${idx}`);
+        if (amtCell) amtCell.innerText = (q * p).toFixed(0);
+        updateBoxTableTotal();
+        saveDraftSession();
+    }
+
+    function updateBoxTableTotal() {
+        if (activeTableMode !== 'invoice') return;
+        let tot = 0;
+        boxTableRows.forEach(r => {
+            tot += (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0);
+        });
+        document.getElementById('boxTblTotalTag').innerText = `Total: ₹${tot.toFixed(2)}`;
+    }
+
+    function handleBoxTblKey(e, idx, col) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (activeTableMode === 'invoice') {
+                if (col === 'name') {
+                    const priceInp = document.getElementById(`btPrice_${idx}`);
+                    if (priceInp) priceInp.focus();
+                } else if (col === 'price' || col === 'qty') {
+                    if (idx === boxTableRows.length - 1) {
+                        appendBoxTableRow(true);
+                    } else {
+                        const nextNm = document.getElementById(`btName_${idx + 1}`);
+                        if (nextNm) nextNm.focus();
+                    }
+                }
+            } else if (activeTableMode === 'order') {
+                if (idx === boxTableRows.length - 1) {
+                    appendBoxTableRow(true);
+                } else {
+                    const nextOrd = document.getElementById(`btOrd_${idx + 1}`);
+                    if (nextOrd) nextOrd.focus();
+                }
+            }
+        }
+    }
+
+    function renderBoxTable(focusLast = false) {
+        const chatInp = document.getElementById('chatInput');
+        const tblWrap = document.getElementById('boxTableWrap');
+        const cap = document.getElementById('jaduCapsule');
+        const clrSample = document.getElementById('clearSampleBtn');
+        const clrBox = document.getElementById('clearBoxBtn');
+
+        chatInp.style.display = 'none';
+        tblWrap.classList.add('show');
+        cap.classList.add('table-active');
+        clrSample.classList.add('show');
+        clrBox.classList.add('show');
+
+        const head = document.getElementById('boxTblHead');
+        const body = document.getElementById('boxTblBody');
+        const titleEl = document.getElementById('boxTblTitle');
+        const walkInp = document.getElementById('boxWalkinName');
+        const totTag = document.getElementById('boxTblTotalTag');
+
+        if (activeTableMode === 'invoice') {
+            titleEl.innerText = '🧾 @ INVOICE';
+            walkInp.style.display = (selectedCustType === 'General') ? 'block' : 'none';
+            totTag.style.display = 'inline';
+            head.innerHTML = `<tr>
+                <th style="width:42%;">Item Name</th>
+                <th style="width:16%; text-align:right;">Qty</th>
+                <th style="width:20%; text-align:right;">Rate</th>
+                <th style="width:16%; text-align:right;">Amt</th>
+                <th style="width:6%;"></th>
+            </tr>`;
+            body.innerHTML = boxTableRows.map((r, idx) => {
+                const amt = (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0);
+                return `<tr>
+                    <td><input type="text" id="btName_${idx}" class="tg-cell-inp" value="${escapeHTML(r.name)}" placeholder="Item" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'name', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'name')"></td>
+                    <td><input type="text" id="btQty_${idx}" class="tg-cell-inp num" value="${r.qty}" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'qty', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'qty')"></td>
+                    <td><input type="text" id="btPrice_${idx}" class="tg-cell-inp num" value="${r.price}" placeholder="0" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'price', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'price')"></td>
+                    <td id="btAmt_${idx}" class="tg-amt-cell">${amt.toFixed(0)}</td>
+                    <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
+                </tr>`;
+            }).join('');
+            updateBoxTableTotal();
+
+            const scrollBox = document.getElementById('boxTblScroll');
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+            if (focusLast && boxTableRows.length > 0) {
+                const lastInp = document.getElementById(`btName_${boxTableRows.length - 1}`);
+                if (lastInp) lastInp.focus();
+            }
+        } else {
+            titleEl.innerText = '📋 $ ORDER LIST';
+            walkInp.style.display = 'none';
+            totTag.style.display = 'none';
+            head.innerHTML = `<tr>
+                <th style="width:12%;">#</th>
+                <th style="width:80%;">Item & Quantity</th>
+                <th style="width:8%;"></th>
+            </tr>`;
+            body.innerHTML = boxTableRows.map((r, idx) => `<tr>
+                <td style="padding:4px 5px; font-size:11px; color:var(--text-muted);">${idx + 1}</td>
+                <td><input type="text" id="btOrd_${idx}" class="tg-cell-inp" value="${escapeHTML(r.text)}" placeholder="Ex: Sugar 2kg" autocomplete="off" data-lpignore="true" oninput="boxTableRows[${idx}].text = this.value; saveDraftSession();" onkeydown="handleBoxTblKey(event, ${idx}, 'ord')"></td>
+                <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
+            </tr>`).join('');
+
+            const scrollBox = document.getElementById('boxTblScroll');
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+            if (focusLast && boxTableRows.length > 0) {
+                const lastOrd = document.getElementById(`btOrd_${boxTableRows.length - 1}`);
+                if (lastOrd) lastOrd.focus();
+            }
+        }
+    }
+
+    // --- UNIFIED TEXTBOX: TEMPLATES & OPERATORS (+ / -) ---
     function insertOperator(op) {
+        if (activeTableMode !== 'none') resetChatBox();
         const inp = document.getElementById('chatInput');
         const start = inp.selectionStart ?? inp.value.length;
         const end = inp.selectionEnd ?? inp.value.length;
         const val = inp.value;
 
-        // If box is completely empty and user taps '+' or '-', start quick Jama/Bill entry
         if (val.trim() === '' && (op === '+' || op === '-')) {
             inp.value = op;
             inp.focus();
@@ -593,8 +945,13 @@
         const cust = getValidCustomer();
         if (!cust) return;
 
-        editIndex = null;
+        activeTableMode = 'none';
+        boxTableRows = [];
+        document.getElementById('boxTableWrap').classList.remove('show');
         const inp = document.getElementById('chatInput');
+        inp.style.display = 'block';
+
+        editIndex = null;
         const now = new Date();
         const dateStr = now.toLocaleDateString('en-IN');
         const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -606,20 +963,10 @@
             const pos = inp.value.indexOf('Amount: ') + 8;
             inp.setSelectionRange(pos, pos);
         } else if (type === '#2') {
-            const byLabel = selectedCustType === 'Agency/Party' ? 'Me' : 'Me';
-            inp.value = `#2 RECEIPT\nDate: ${dateStr} ${timeStr}\nAmount: \nBy/To: ${byLabel}`;
+            inp.value = `#2 RECEIPT\nDate: ${dateStr} ${timeStr}\nAmount: \nBy/To: Me`;
             inp.focus();
             const pos = inp.value.indexOf('Amount: ') + 8;
             inp.setSelectionRange(pos, pos);
-        } else if (type === '$') {
-            inp.value = `$ ORDER\nDate: ${dateStr}\nMy List:\nMilk 1lt\nShakkar 1kg`;
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-        } else if (type === '@') {
-            const custLine = selectedCustType === 'General' ? `Customer: \n` : '';
-            inp.value = `@ INVOICE\n${custLine}Item Qty Price Amount\nBiscuit 5pkt@10 = 50\nChaipatti 250g 1pkt@140 = 140`;
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
         } else if (type === '=') {
             inp.value = `= CALC\n`;
             inp.focus();
@@ -630,30 +977,14 @@
         saveDraftSession();
     }
 
-    function clearTemplateSamples() {
-        const inp = document.getElementById('chatInput');
-        const val = inp.value.trim();
-
-        if (val.startsWith('@ INVOICE')) {
-            const custLine = selectedCustType === 'General' ? `Customer: \n` : '';
-            inp.value = `@ INVOICE\n${custLine}Item Qty Price Amount\n`;
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-        } else if (val.startsWith('$ ORDER')) {
-            const dateMatch = val.match(/^Date:\s*(.+)$/m);
-            const dt = dateMatch ? dateMatch[1] : new Date().toLocaleDateString('en-IN');
-            inp.value = `$ ORDER\nDate: ${dt}\nMy List:\n`;
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-        }
-        syncBoxExpansion();
-        saveDraftSession();
-    }
-
     function resetChatBox() {
+        activeTableMode = 'none';
+        boxTableRows = [];
+        document.getElementById('boxTableWrap').classList.remove('show');
         const inp = document.getElementById('chatInput');
+        inp.style.display = 'block';
         inp.value = '';
-        inp.style.height = '40px';
+        inp.style.height = '38px';
         editIndex = null;
         syncBoxExpansion();
         saveDraftSession();
@@ -664,29 +995,29 @@
         const cap = document.getElementById('jaduCapsule');
         const clrSample = document.getElementById('clearSampleBtn');
         const clrBox = document.getElementById('clearBoxBtn');
+
+        if (activeTableMode !== 'none') return;
+
         const val = inp.value;
         const trimmed = val.trim();
-
-        const isTemplate = /^(@ INVOICE|\$ ORDER|#1 BILL|#2 RECEIPT|= CALC)/i.test(trimmed);
-        const hasSample = /^(@ INVOICE|\$ ORDER)/i.test(trimmed);
+        const isTemplate = /^(#1 BILL|#2 RECEIPT|= CALC)/i.test(trimmed);
 
         inp.classList.toggle('expanded-template', isTemplate);
-        cap.classList.toggle('template-active', isTemplate);
-        clrSample.classList.toggle('show', hasSample);
+        cap.classList.toggle('table-active', isTemplate);
+        clrSample.classList.remove('show');
         clrBox.classList.toggle('show', val.length > 0);
 
         inp.style.height = 'auto';
-        const minH = isTemplate ? 122 : 40;
-        inp.style.height = Math.min(Math.max(inp.scrollHeight, minH), 185) + 'px';
+        const minH = isTemplate ? 112 : 38;
+        inp.style.height = Math.min(Math.max(inp.scrollHeight, minH), 175) + 'px';
     }
 
     function onChatBoxInput() {
         const inp = document.getElementById('chatInput');
         const trimmed = inp.value.trim();
 
-        // Trigger template immediately if user types '@', '$', '#1', '#2', or '=' alone
-        if (trimmed === '@') { insertTemplate('@'); return; }
-        if (trimmed === '$') { insertTemplate('$'); return; }
+        if (trimmed === '@') { inp.value = ''; activateBoxTable('invoice'); return; }
+        if (trimmed === '$') { inp.value = ''; activateBoxTable('order'); return; }
         if (trimmed === '#1') { insertTemplate('#1'); return; }
         if (trimmed === '#2') { insertTemplate('#2'); return; }
         if (trimmed === '=') { insertTemplate('='); return; }
@@ -696,14 +1027,6 @@
     }
 
     function evalLineMath(line) {
-        // Supports "Biscuit 5pkt@10", "Chaipatti 250g 1pkt@140", "Aalu 5*20", "45+35+20"
-        // Ignore leading weight like "250g" before qty@price
-        const rateQtyMatch = line.match(/(\d+(?:\.\d+)?)\s*[a-zA-Z]*\s*[@*xX]\s*(\d+(?:\.\d+)?)\s*$/);
-        if (rateQtyMatch) {
-            const q = parseFloat(rateQtyMatch[1]);
-            const r = parseFloat(rateQtyMatch[2]);
-            if (!isNaN(q) && !isNaN(r)) return q * r;
-        }
         const generalMath = line.match(/(\d+(?:\.\d+)?(?:\s*[+\-*/]\s*\d+(?:\.\d+)?)+)\s*$/);
         if (generalMath) {
             try {
@@ -726,10 +1049,8 @@
             const lineEnd = nextNL === -1 ? text.length : nextNL;
             const currentLine = text.substring(lineStart, lineEnd);
 
-            // Skip header lines
-            if (/^(@ INVOICE|\$ ORDER|#1 BILL|#2 RECEIPT|= CALC|Date:|Invoice No:|Mode:|By\/To:|Customer:|My List:|Item Qty)/i.test(currentLine.trim())) {
-                const updated = text.substring(0, start) + '\n' + text.substring(start);
-                el.value = updated;
+            if (/^(#1 BILL|#2 RECEIPT|= CALC|Date:|Invoice No:|Mode:|By\/To:)/i.test(currentLine.trim())) {
+                el.value = text.substring(0, start) + '\n' + text.substring(start);
                 el.setSelectionRange(start + 1, start + 1);
                 syncBoxExpansion();
                 saveDraftSession();
@@ -752,51 +1073,82 @@
         }
     }
 
-    // --- PARSE & SUBMIT UNIFIED CHAT BOX ---
-    function parseInvoiceLine(line) {
-        // Example: "Biscuit 5pkt@10 = 50" OR "Chaipatti 250g 1pkt@140 = 140" OR "Aalu 20"
-        const noEq = line.replace(/=.*$/, '').trim();
-        if (!noEq) return null;
-
-        // Match "<item name> <qty><optional unit>@<rate>" (also supports * or x)
-        const m = noEq.match(/^(.*?)\s+(\d+(?:\.\d+)?)([a-zA-Z]*)\s*[@*xX]\s*(\d+(?:\.\d+)?)$/);
-        if (m) {
-            const baseName = m[1].trim() || 'Item';
-            const qtyNum = parseFloat(m[2]) || 1;
-            const unitStr = m[3] ? m[3] : '';
-            const rateNum = parseFloat(m[4]) || 0;
-            return {
-                name: unitStr ? `${baseName} (${qtyNum}${unitStr})` : baseName,
-                qty: qtyNum,
-                price: rateNum
-            };
-        }
-
-        // Match "<item name> <amount>"
-        const simpleAmt = noEq.match(/^(.*?)\s+(\d+(?:\.\d+)?)$/);
-        if (simpleAmt && simpleAmt[1].trim()) {
-            return {
-                name: simpleAmt[1].trim(),
-                qty: 1,
-                price: parseFloat(simpleAmt[2]) || 0
-            };
-        }
-
-        // Item without price yet
-        return { name: noEq, qty: 1, price: 0 };
-    }
-
+    // --- SUBMIT UNIFIED CHAT BOX (TABLE MODE OR TEXT MODE) ---
     function processUnifiedBox() {
         const cust = getValidCustomer();
         if (!cust) return;
 
-        const inp = document.getElementById('chatInput');
-        const rawText = inp.value.trim();
-        if (!rawText) return;
-
         const now = new Date();
         const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (!chats[cust.id]) chats[cust.id] = [];
+
+        // A) TRANSPARENT TABLE SUBMIT (@ INVOICE OR $ ORDER)
+        if (activeTableMode === 'invoice') {
+            const validItems = boxTableRows
+                .map(r => ({
+                    name: String(r.name || '').trim(),
+                    qty: parseFloat(r.qty) || 1,
+                    price: parseFloat(r.price) || 0
+                }))
+                .filter(it => it.name.length > 0);
+
+            if (validItems.length === 0) return alert("Kam se kam 1 item ka naam likhein!");
+
+            pushUndoState();
+            let subTotal = 0;
+            validItems.forEach(it => subTotal += (it.qty * it.price));
+            const walkinName = document.getElementById('boxWalkinName').value.trim();
+
+            const invRec = {
+                kind: 'structured_invoice',
+                invNo: 'INV-' + (chats[cust.id].length + 101),
+                walkinName: walkinName,
+                items: validItems,
+                subTotal: subTotal,
+                discVal: 0,
+                discType: 'rs',
+                discAmt: 0,
+                gstPct: 0,
+                gstAmt: 0,
+                amount: subTotal,
+                ts: Date.now(),
+                time: timeStr,
+                deleted: false,
+                edited: false
+            };
+            chats[cust.id].push(invRec);
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            resetChatBox();
+            renderMessages();
+            return;
+        }
+
+        if (activeTableMode === 'order') {
+            const cleanLines = boxTableRows.map(r => String(r.text || '').trim()).filter(Boolean);
+            if (cleanLines.length === 0) return alert("Kam se kam 1 order item likhein!");
+
+            pushUndoState();
+            const ordRec = {
+                kind: 'order_list',
+                ordNo: 'ORD-' + (chats[cust.id].length + 101),
+                lines: cleanLines,
+                amount: 0,
+                ts: Date.now(),
+                time: timeStr,
+                deleted: false,
+                edited: false
+            };
+            chats[cust.id].push(ordRec);
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            resetChatBox();
+            renderMessages();
+            return;
+        }
+
+        // B) TEXT / TEMPLATE SUBMIT
+        const inp = document.getElementById('chatInput');
+        const rawText = inp.value.trim();
+        if (!rawText) return;
 
         // 1) #1 BILL TEMPLATE
         if (/^#1 BILL/i.test(rawText)) {
@@ -823,7 +1175,7 @@
             if (editIndex !== null) chats[cust.id][editIndex] = rec;
             else chats[cust.id].push(rec);
 
-            localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
@@ -851,93 +1203,13 @@
             if (editIndex !== null) chats[cust.id][editIndex] = rec;
             else chats[cust.id].push(rec);
 
-            localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // 3) $ ORDER TEMPLATE
-        if (/^\$ ORDER/i.test(rawText)) {
-            const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-            const dateLine = lines.find(l => /^Date:/i.test(l));
-            const dt = dateLine ? dateLine.replace(/^Date:\s*/i, '').trim() : timeStr;
-            const itemLines = lines.filter(l => !/^(\$ ORDER|Date:|My List:)/i.test(l));
-
-            if (itemLines.length === 0) return alert("My List: ke niche kam se kam 1 item likhein!");
-
-            pushUndoState();
-            const rec = {
-                kind: 'order_list',
-                ordNo: (editIndex !== null && chats[cust.id][editIndex].ordNo) ? chats[cust.id][editIndex].ordNo : 'ORD-' + (chats[cust.id].length + 101),
-                lines: itemLines,
-                amount: 0,
-                ts: Date.now(),
-                time: dt,
-                deleted: false,
-                edited: editIndex !== null
-            };
-            if (editIndex !== null) chats[cust.id][editIndex] = rec;
-            else chats[cust.id].push(rec);
-
-            localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
-            resetChatBox();
-            renderMessages();
-            return;
-        }
-
-        // 4) @ INVOICE TEMPLATE
-        if (/^@ INVOICE/i.test(rawText)) {
-            const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-            const custLine = lines.find(l => /^Customer:/i.test(l));
-            const walkinName = custLine ? custLine.replace(/^Customer:\s*/i, '').trim() : '';
-
-            const itemLines = lines.filter(l => !/^(@ INVOICE|Customer:|Item Qty)/i.test(l));
-            const parsedItems = itemLines.map(parseInvoiceLine).filter(Boolean);
-
-            if (parsedItems.length === 0) return alert("Invoice me kam se kam 1 item likhein!");
-
-            pushUndoState();
-            let subTotal = 0;
-            parsedItems.forEach(it => subTotal += (it.qty * it.price));
-
-            // Preserve existing discount/GST if editing
-            let prev = (editIndex !== null && chats[cust.id][editIndex].kind === 'structured_invoice') ? chats[cust.id][editIndex] : {};
-            const discVal = prev.discVal || 0;
-            const discType = prev.discType || 'rs';
-            const gstPct = prev.gstPct || 0;
-            const discAmt = Math.min(subTotal, discType === 'pct' ? (subTotal * discVal / 100) : discVal);
-            const taxable = Math.max(0, subTotal - discAmt);
-            const gstAmt = taxable * gstPct / 100;
-            const grandTotal = taxable + gstAmt;
-
-            const invRec = {
-                kind: 'structured_invoice',
-                invNo: prev.invNo || ('INV-' + (chats[cust.id].length + 101)),
-                walkinName: walkinName,
-                items: parsedItems,
-                subTotal: subTotal,
-                discVal: discVal,
-                discType: discType,
-                discAmt: discAmt,
-                gstPct: gstPct,
-                gstAmt: gstAmt,
-                amount: grandTotal,
-                ts: Date.now(),
-                time: timeStr,
-                deleted: false,
-                edited: editIndex !== null
-            };
-            if (editIndex !== null) chats[cust.id][editIndex] = invRec;
-            else chats[cust.id].push(invRec);
-
-            localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
-            resetChatBox();
-            renderMessages();
-            return;
-        }
-
-        // 5) = CALC TEMPLATE
+        // 3) = CALC TEMPLATE
         if (/^= CALC/i.test(rawText)) {
             const exprLines = rawText.split('\n').slice(1).map(l => l.trim()).filter(Boolean);
             if (exprLines.length === 0) return alert("Calculation likhein (Ex: 45+35+20)");
@@ -960,13 +1232,13 @@
             if (editIndex !== null) chats[cust.id][editIndex] = calcRec;
             else chats[cust.id].push(calcRec);
 
-            localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // 6) QUICK '+' (JAMA) OR '-' (BILL) OR NORMAL NOTE
+        // 4) QUICK '+' (JAMA) OR '-' (BILL) OR NORMAL NOTE
         pushUndoState();
         let kind = 'note';
         let amount = 0;
@@ -995,12 +1267,75 @@
         if (editIndex !== null) chats[cust.id][editIndex] = noteRec;
         else chats[cust.id].push(noteRec);
 
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
         resetChatBox();
         renderMessages();
     }
 
-    // --- IN-CARD INVOICE ACTIONS: + ADD ITEM, DELETE ITEM (×), AND % DISC/GST ---
+    // --- DIRECT IN-PLACE INVOICE CARD EDITING (NO POPUP!) ---
+    function startInPlaceInvoiceEdit(msgIdx) {
+        inlineEditCardIndex = msgIdx;
+        renderMessages();
+    }
+
+    function finishInPlaceInvoiceEdit(msgIdx) {
+        const cust = getValidCustomer();
+        if (!cust) return;
+        const m = chats[cust.id][msgIdx];
+        if (m) {
+            m.items = (m.items || []).filter(it => String(it.name || '').trim().length > 0);
+            if (m.items.length === 0) m.items = [{ name: 'Item', qty: 1, price: 0 }];
+            recalcStoredInvoice(m);
+            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        }
+        inlineEditCardIndex = null;
+        renderMessages();
+    }
+
+    function onCardCellEdit(msgIdx, itemIdx, field, el) {
+        const m = chats[activeID][msgIdx];
+        if (!m) return;
+        if (field === 'name') {
+            m.items[itemIdx].name = el.value;
+        } else if (field === 'qty') {
+            el.value = el.value.replace(/[^0-9.]/g, '');
+            m.items[itemIdx].qty = parseFloat(el.value) || 0;
+        } else if (field === 'price') {
+            el.value = el.value.replace(/[^0-9.]/g, '');
+            m.items[itemIdx].price = parseFloat(el.value) || 0;
+        } else if (field === 'discVal') {
+            el.value = el.value.replace(/[^0-9.]/g, '');
+            m.discVal = parseFloat(el.value) || 0;
+        } else if (field === 'discType') {
+            m.discType = el.value;
+        } else if (field === 'gstPct') {
+            el.value = el.value.replace(/[^0-9.]/g, '');
+            m.gstPct = parseFloat(el.value) || 0;
+        } else if (field === 'walkinName') {
+            m.walkinName = el.value;
+        }
+
+        recalcStoredInvoice(m);
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+
+        const rowAmtEl = document.getElementById(`cRowAmt_${msgIdx}_${itemIdx}`);
+        if (rowAmtEl && m.items[itemIdx]) {
+            rowAmtEl.innerText = ((m.items[itemIdx].qty || 0) * (m.items[itemIdx].price || 0)).toFixed(0);
+        }
+        const grandEl = document.getElementById(`cGrand_${msgIdx}`);
+        if (grandEl) grandEl.innerText = `Grand Total: ₹ ${m.amount.toFixed(2)}`;
+        refreshHeaderStatsOnly();
+    }
+
+    function addRowInPlaceInvoice(msgIdx) {
+        pushUndoState();
+        const m = chats[activeID][msgIdx];
+        m.items.push({ name: '', qty: 1, price: 0 });
+        recalcStoredInvoice(m);
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        renderMessages();
+    }
+
     function deleteInvoiceRow(msgIdx, itemIdx) {
         const cust = getValidCustomer();
         if (!cust) return;
@@ -1015,13 +1350,13 @@
         pushUndoState();
         m.items.splice(itemIdx, 1);
         recalcStoredInvoice(m);
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
         renderMessages();
     }
 
     function recalcStoredInvoice(m) {
         let sub = 0;
-        (m.items || []).forEach(it => sub += (it.qty * it.price));
+        (m.items || []).forEach(it => sub += ((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0)));
         m.subTotal = sub;
         const discAmt = Math.min(sub, m.discType === 'pct' ? (sub * (m.discVal || 0) / 100) : (m.discVal || 0));
         m.discAmt = discAmt;
@@ -1032,101 +1367,20 @@
         m.edited = true;
     }
 
-    function openCardAddItemModal(msgIdx) {
-        const cust = getValidCustomer();
-        if (!cust) return;
-        const body = document.getElementById('cardActionBody');
-        body.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <b>+ Add Item to Invoice</b>
-                <span onclick="closeCardActionModal()" style="font-size:22px; cursor:pointer;">&times;</span>
-            </div>
-            <div class="s-field">
-                <label>Item Name *</label>
-                <input type="text" id="caItemName" placeholder="Ex: Chawal" autocomplete="off" data-lpignore="true">
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <div class="s-field">
-                    <label>Qty</label>
-                    <input type="text" id="caItemQty" value="1" autocomplete="off" data-lpignore="true">
-                </div>
-                <div class="s-field">
-                    <label>Price ₹</label>
-                    <input type="text" id="caItemPrice" placeholder="0" autocomplete="off" data-lpignore="true">
-                </div>
-            </div>
-            <button type="button" onclick="saveCardAddedItem(${msgIdx})" style="width:100%; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">✔ Add to Bill</button>
-        `;
-        document.getElementById('cardActionModal').classList.add('show');
-        setTimeout(() => document.getElementById('caItemName').focus(), 60);
-    }
-
-    function saveCardAddedItem(msgIdx) {
-        const cust = getValidCustomer();
-        if (!cust) return;
-        const m = chats[cust.id][msgIdx];
-        const nm = document.getElementById('caItemName').value.trim();
-        const qt = parseFloat(document.getElementById('caItemQty').value.replace(/[^0-9.]/g, '')) || 1;
-        const pr = parseFloat(document.getElementById('caItemPrice').value.replace(/[^0-9.]/g, '')) || 0;
-        if (!nm) return alert("Item Name likhein!");
-
-        pushUndoState();
-        m.items.push({ name: nm, qty: qt, price: pr });
-        recalcStoredInvoice(m);
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
-        closeCardActionModal();
-        renderMessages();
-    }
-
-    function openCardTaxDiscModal(msgIdx) {
-        const cust = getValidCustomer();
-        if (!cust) return;
-        const m = chats[cust.id][msgIdx];
-        const body = document.getElementById('cardActionBody');
-        body.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <b>% Discount & GST (${escapeHTML(m.invNo)})</b>
-                <span onclick="closeCardActionModal()" style="font-size:22px; cursor:pointer;">&times;</span>
-            </div>
-            <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:8px;">
-                <div class="s-field">
-                    <label>Discount Value</label>
-                    <input type="text" id="caDiscVal" value="${m.discVal || ''}" placeholder="0" autocomplete="off" data-lpignore="true">
-                </div>
-                <div class="s-field">
-                    <label>Type</label>
-                    <select id="caDiscType">
-                        <option value="rs" ${m.discType !== 'pct' ? 'selected' : ''}>₹ (Rupees)</option>
-                        <option value="pct" ${m.discType === 'pct' ? 'selected' : ''}>% (Percent)</option>
-                    </select>
-                </div>
-            </div>
-            <div class="s-field">
-                <label>GST %</label>
-                <input type="text" id="caGstPct" value="${m.gstPct || ''}" placeholder="Ex: 5, 12, 18" autocomplete="off" data-lpignore="true">
-            </div>
-            <button type="button" onclick="saveCardTaxDisc(${msgIdx})" style="width:100%; padding:10px; background:#00a884; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">✔ Apply to Bill</button>
-        `;
-        document.getElementById('cardActionModal').classList.add('show');
-    }
-
-    function saveCardTaxDisc(msgIdx) {
-        const cust = getValidCustomer();
-        if (!cust) return;
-        const m = chats[cust.id][msgIdx];
-        m.discVal = parseFloat(document.getElementById('caDiscVal').value.replace(/[^0-9.]/g, '')) || 0;
-        m.discType = document.getElementById('caDiscType').value;
-        m.gstPct = parseFloat(document.getElementById('caGstPct').value.replace(/[^0-9.]/g, '')) || 0;
-
-        pushUndoState();
-        recalcStoredInvoice(m);
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
-        closeCardActionModal();
-        renderMessages();
-    }
-
-    function closeCardActionModal() {
-        document.getElementById('cardActionModal').classList.remove('show');
+    function refreshHeaderStatsOnly() {
+        let totalBill = 0, totalJama = 0;
+        if (activeID && chats[activeID]) {
+            chats[activeID].forEach(m => {
+                if (m.deleted) return;
+                const amt = parseFloat(m.amount) || 0;
+                if (m.kind === 'receipt' || m.kind === 'quick_plus') totalJama += amt;
+                else if (m.kind === 'bill') { totalBill += amt; if (m.mode === 'Cash') totalJama += amt; }
+                else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') totalBill += amt;
+            });
+        }
+        document.getElementById('sumBill').innerText = totalBill.toFixed(2);
+        document.getElementById('sumJama').innerText = totalJama.toFixed(2);
+        document.getElementById('sumNet').innerText = (totalJama - totalBill).toFixed(2);
     }
 
     // --- UNDO MANAGER ---
@@ -1146,9 +1400,10 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('mc_v22_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
 
+        inlineEditCardIndex = null;
         selectedCustType = prev.selectedCustType || 'General';
         updateTypeUI();
 
@@ -1170,10 +1425,11 @@
         document.getElementById('undoBtn').disabled = (undoStack.length === 0);
     }
 
-    // --- FIXED CATEGORY SWITCHER ---
+    // --- CATEGORY SWITCHER ---
     function cycleCustomerType() {
         activeID = null;
         editIndex = null;
+        inlineEditCardIndex = null;
         document.getElementById('custName').value = '';
         document.getElementById('custMobile').value = '';
         document.getElementById('match-dropdown').style.display = 'none';
@@ -1231,6 +1487,7 @@
     }
 
     function startNewCustomer() {
+        inlineEditCardIndex = null;
         resetChatBox();
         document.getElementById('match-dropdown').style.display = 'none';
 
@@ -1272,10 +1529,10 @@
         if (!cust) {
             cust = { id: scopedId, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('mc_v22_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
         } else if (cust.name !== name) {
             cust.name = name;
-            localStorage.setItem('mc_v22_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
@@ -1334,6 +1591,7 @@
     }
 
     function selectCustomer(id) {
+        inlineEditCardIndex = null;
         if (id === GENERAL_ID) {
             selectedCustType = 'General';
             activeID = GENERAL_ID;
@@ -1372,19 +1630,22 @@
             <div class="sb-item" style="background:rgba(56,189,248,0.12);">
                 <div class="sb-info" onclick="selectCustomer('${GENERAL_ID}')">
                     <b>General Walk-in Khata</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(56,189,248,0.25);">Default</span>
-                    <br><small style="opacity:0.75;">All walk-in bills & orders</small>
+                    <br><small style="opacity:0.8;">All walk-in bills & orders</small>
                 </div>
             </div>
         `;
-        document.getElementById('customerList').innerHTML = genItem + (filtered.map(c => `
-            <div class="sb-item">
-                <div class="sb-info" onclick="selectCustomer('${c.id}')">
-                    <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'Dear Customer'}</span>
-                    <br><small style="opacity:0.75;">${c.mobile}</small>
+        document.getElementById('customerList').innerHTML = genItem + (filtered.map(c => {
+            const due = getCustomerBakaya(c.id);
+            return `
+                <div class="sb-item">
+                    <div class="sb-info" onclick="selectCustomer('${c.id}')">
+                        <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'Dear Customer'}</span>
+                        <br><small style="opacity:0.8;">${c.mobile}</small> · <small style="color:#ff6b6b; font-weight:800;">Bakaya: ₹${due.toFixed(0)}</small>
+                    </div>
+                    <button class="sb-del-btn" onclick="deleteSavedCustomer('${c.id}')" title="Delete Khata">🗑️</button>
                 </div>
-                <button class="sb-del-btn" onclick="deleteSavedCustomer('${c.id}')" title="Delete Khata">🗑️</button>
-            </div>
-        `).join('') || '<div style="padding:15px; opacity:0.6;">No saved customer yet</div>');
+            `;
+        }).join('') || '<div style="padding:15px; opacity:0.6;">No saved customer yet</div>');
     }
 
     function deleteSavedCustomer(id) {
@@ -1396,8 +1657,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('mc_v22_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -1449,7 +1710,7 @@
                     div.className = `message msg-note ${delClass}`;
                     div.innerHTML = `
                         ${headerTag}
-                        <div class="note-body" style="white-space:pre-wrap; font-weight:${m.kind === 'calc_note' ? 'bold' : 'normal'};"></div>
+                        <div class="note-body" style="white-space:pre-wrap;"></div>
                         ${renderCardFooter(i, m.deleted, 'share_only')}
                     `;
                     div.querySelector('.note-body').textContent = m.text;
@@ -1466,7 +1727,7 @@
                     div.className = `message msg-plus ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>✔ JAMA (+ ENTRY)</span><span>${escapeHTML(m.time)}</span></div>
-                        <div style="font-size:16px; font-weight:bold; color:var(--num-color);">+ ₹ ${amt.toFixed(2)}${editTag}</div>
+                        <div style="font-size:16px; font-weight:900; color:var(--num-color);">+ ₹ ${amt.toFixed(2)}${editTag}</div>
                         <div class="note-body parchi-meta"></div>
                         ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
@@ -1475,7 +1736,7 @@
                     div.className = `message msg-minus ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>📄 BILL / CREDIT (- ENTRY)</span><span>${escapeHTML(m.time)}</span></div>
-                        <div style="font-size:16px; font-weight:bold; color:#ff6b6b;">- ₹ ${amt.toFixed(2)}${editTag}</div>
+                        <div style="font-size:16px; font-weight:900; color:var(--due-red);">- ₹ ${amt.toFixed(2)}${editTag}</div>
                         <div class="note-body parchi-meta"></div>
                         ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
@@ -1485,7 +1746,7 @@
                     div.className = `message msg-plus ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>${recTitle}</span><span>${escapeHTML(m.time)}</span></div>
-                        <div style="font-size:17px; font-weight:bold; color:var(--num-color);">₹ ${amt.toFixed(2)}</div>
+                        <div style="font-size:17px; font-weight:900; color:var(--num-color);">₹ ${amt.toFixed(2)}</div>
                         <div class="parchi-meta">By/To: <b>${escapeHTML(m.person)}</b>${editTag}</div>
                         ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
@@ -1494,44 +1755,86 @@
                     div.className = `message ${isCash ? 'msg-plus' : 'msg-minus'} ${delClass}`;
                     div.innerHTML = `
                         <div class="parchi-header"><span>📄 BILL #${escapeHTML(m.billNo)}</span><span>${escapeHTML(m.billDate)}</span></div>
-                        <div style="font-size:17px; font-weight:bold;">₹ ${amt.toFixed(2)} <span style="font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(128,128,128,0.2);">${m.mode}</span></div>
+                        <div style="font-size:17px; font-weight:900;">₹ ${amt.toFixed(2)} <span style="font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(128,128,128,0.2);">${m.mode}</span></div>
                         <div class="parchi-meta">${selectedCustType} Entry${editTag}</div>
                         ${renderCardFooter(i, m.deleted, 'print_only')}
                     `;
                 } else if (m.kind === 'structured_invoice') {
-                    const rowsHTML = (m.items || []).map((it, idx) => `
-                        <tr>
-                            <td>${idx + 1}. ${escapeHTML(it.name)}</td>
-                            <td class="num">${it.qty}</td>
-                            <td class="num">${it.price > 0 ? it.price : '-'}</td>
-                            <td class="num">${it.price > 0 ? (it.qty * it.price).toFixed(0) : '-'}</td>
-                            ${!m.deleted ? `<td style="text-align:right;"><button type="button" class="row-del-x" onclick="deleteInvoiceRow(${i}, ${idx})" title="Remove item">&times;</button></td>` : ''}
-                        </tr>
-                    `).join('');
+                    const isInPlaceEditing = (!m.deleted && inlineEditCardIndex === i);
 
-                    let taxDetails = '';
-                    if ((m.discAmt && m.discAmt > 0) || (m.gstAmt && m.gstAmt > 0)) {
-                        taxDetails += `<div class="tax-summary-box">`;
-                        taxDetails += `<div>Sub-Total: ₹${(m.subTotal || amt).toFixed(2)}</div>`;
-                        if (m.discAmt > 0) taxDetails += `<div>Discount (${m.discType === 'pct' ? m.discVal + '%' : '₹' + m.discVal}): -₹${m.discAmt.toFixed(2)}</div>`;
-                        if (m.gstAmt > 0) taxDetails += `<div>GST (${m.gstPct}%): +₹${m.gstAmt.toFixed(2)}</div>`;
-                        taxDetails += `</div>`;
+                    if (isInPlaceEditing) {
+                        // DIRECT IN-PAGE EDITABLE INVOICE CARD (NO POPUP!)
+                        const editRowsHTML = (m.items || []).map((it, idx) => `
+                            <tr>
+                                <td><input type="text" class="card-inline-inp" value="${escapeHTML(it.name)}" oninput="onCardCellEdit(${i}, ${idx}, 'name', this)"></td>
+                                <td><input type="text" class="card-inline-inp num-inp" value="${it.qty}" oninput="onCardCellEdit(${i}, ${idx}, 'qty', this)"></td>
+                                <td><input type="text" class="card-inline-inp num-inp" value="${it.price}" oninput="onCardCellEdit(${i}, ${idx}, 'price', this)"></td>
+                                <td id="cRowAmt_${i}_${idx}" class="num">${((it.qty || 0) * (it.price || 0)).toFixed(0)}</td>
+                                <td style="text-align:right;"><button type="button" class="row-del-x" onclick="deleteInvoiceRow(${i}, ${idx})">&times;</button></td>
+                            </tr>
+                        `).join('');
+
+                        const walkinEdit = (selectedCustType === 'General')
+                            ? `<div style="margin-bottom:5px;"><input type="text" class="card-inline-inp" placeholder="Customer Name (Optional)" value="${escapeHTML(m.walkinName || '')}" oninput="onCardCellEdit(${i}, 0, 'walkinName', this)"></div>`
+                            : '';
+
+                        div.className = `message msg-invoice`;
+                        div.innerHTML = `
+                            <div class="parchi-header"><span>✏️ EDITING INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
+                            ${walkinEdit}
+                            <table class="inv-table">
+                                <thead><tr><th style="width:42%;">Item</th><th class="num" style="width:16%;">Qty</th><th class="num" style="width:20%;">Rate</th><th class="num" style="width:16%;">Amt</th><th style="width:6%;"></th></tr></thead>
+                                <tbody>${editRowsHTML}</tbody>
+                            </table>
+                            <div style="display:grid; grid-template-columns:1fr 0.7fr 1fr; gap:5px; margin-top:6px;">
+                                <input type="text" class="card-inline-inp" placeholder="Disc" value="${m.discVal || ''}" oninput="onCardCellEdit(${i}, 0, 'discVal', this)">
+                                <select class="card-inline-inp" onchange="onCardCellEdit(${i}, 0, 'discType', this)">
+                                    <option value="rs" ${m.discType !== 'pct' ? 'selected' : ''}>₹</option>
+                                    <option value="pct" ${m.discType === 'pct' ? 'selected' : ''}>%</option>
+                                </select>
+                                <input type="text" class="card-inline-inp" placeholder="GST %" value="${m.gstPct || ''}" oninput="onCardCellEdit(${i}, 0, 'gstPct', this)">
+                            </div>
+                            <div id="cGrand_${i}" style="margin-top:6px; font-weight:900; color:var(--num-color); font-size:14px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}</div>
+                            <div class="msg-info">
+                                <button type="button" class="act-btn" onclick="addRowInPlaceInvoice(${i})">+ Add Item</button>
+                                <button type="button" class="act-btn done-pill" onclick="finishInPlaceInvoiceEdit(${i})">✔ Done</button>
+                            </div>
+                        `;
+                    } else {
+                        const rowsHTML = (m.items || []).map((it, idx) => `
+                            <tr>
+                                <td>${idx + 1}. ${escapeHTML(it.name)}</td>
+                                <td class="num">${it.qty}</td>
+                                <td class="num">${it.price > 0 ? it.price : '-'}</td>
+                                <td class="num">${it.price > 0 ? (it.qty * it.price).toFixed(0) : '-'}</td>
+                                ${!m.deleted ? `<td style="text-align:right;"><button type="button" class="row-del-x" onclick="deleteInvoiceRow(${i}, ${idx})" title="Remove item">&times;</button></td>` : ''}
+                            </tr>
+                        `).join('');
+
+                        let taxDetails = '';
+                        if ((m.discAmt && m.discAmt > 0) || (m.gstAmt && m.gstAmt > 0)) {
+                            taxDetails += `<div class="tax-summary-box">`;
+                            taxDetails += `<div>Sub-Total: ₹${(m.subTotal || amt).toFixed(2)}</div>`;
+                            if (m.discAmt > 0) taxDetails += `<div>Discount (${m.discType === 'pct' ? m.discVal + '%' : '₹' + m.discVal}): -₹${m.discAmt.toFixed(2)}</div>`;
+                            if (m.gstAmt > 0) taxDetails += `<div>GST (${m.gstPct}%): +₹${m.gstAmt.toFixed(2)}</div>`;
+                            taxDetails += `</div>`;
+                        }
+
+                        const walkinTag = m.walkinName ? `<div style="font-size:11.5px; margin-bottom:4px;"><b>Customer:</b> ${escapeHTML(m.walkinName)}</div>` : '';
+
+                        div.className = `message msg-invoice ${delClass}`;
+                        div.innerHTML = `
+                            <div class="parchi-header"><span>🧾 INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
+                            ${walkinTag}
+                            <table class="inv-table">
+                                <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amt</th>${!m.deleted ? '<th></th>' : ''}</tr></thead>
+                                <tbody>${rowsHTML}</tbody>
+                            </table>
+                            ${taxDetails}
+                            <div style="margin-top:5px; font-weight:900; color:var(--num-color); font-size:14.5px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
+                            ${renderCardFooter(i, m.deleted, 'print_only')}
+                        `;
                     }
-
-                    const walkinTag = m.walkinName ? `<div style="font-size:11px; margin-bottom:4px;"><b>Customer:</b> ${escapeHTML(m.walkinName)}</div>` : '';
-
-                    div.className = `message msg-invoice ${delClass}`;
-                    div.innerHTML = `
-                        <div class="parchi-header"><span>🧾 INVOICE (${escapeHTML(m.invNo || '')})</span><span>${escapeHTML(m.time)}</span></div>
-                        ${walkinTag}
-                        <table class="inv-table">
-                            <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amt</th>${!m.deleted ? '<th></th>' : ''}</tr></thead>
-                            <tbody>${rowsHTML}</tbody>
-                        </table>
-                        ${taxDetails}
-                        <div style="margin-top:5px; font-weight:bold; color:var(--num-color); font-size:14px; text-align:right;">Grand Total: ₹ ${amt.toFixed(2)}${editTag}</div>
-                        ${renderCardFooter(i, m.deleted, 'invoice_full')}
-                    `;
                 }
                 box.appendChild(div);
             });
@@ -1540,12 +1843,14 @@
         document.getElementById('sumBill').innerText = totalBill.toFixed(2);
         document.getElementById('sumJama').innerText = totalJama.toFixed(2);
         document.getElementById('sumNet').innerText = (totalJama - totalBill).toFixed(2);
-        box.scrollTop = box.scrollHeight;
+        if (inlineEditCardIndex === null) {
+            box.scrollTop = box.scrollHeight;
+        }
     }
 
     function renderCardFooter(i, isDeleted, btnMode) {
         if (isDeleted) {
-            return `<div class="msg-info"><span style="color:#ff4b2b; font-weight:bold;">✖ CANCELLED RECORD</span></div>`;
+            return `<div class="msg-info"><span style="color:var(--due-red); font-weight:800;">✖ CANCELLED RECORD</span></div>`;
         }
         let midBtns = '';
         if (btnMode === 'share_only') {
@@ -1553,10 +1858,6 @@
         } else if (btnMode === 'print_and_share') {
             midBtns = `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Order">🖨️ Print</button>
                        <button class="act-btn" onclick="shareNote(${i})" title="Share">📤</button>`;
-        } else if (btnMode === 'invoice_full') {
-            midBtns = `<button class="act-btn add-pill" onclick="openCardAddItemModal(${i})" title="Add Item">+ Add</button>
-                       <button class="act-btn tax-pill" onclick="openCardTaxDiscModal(${i})" title="Discount / GST">%</button>
-                       <button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Receipt">🖨️ Print</button>`;
         } else {
             midBtns = `<button class="act-btn print-pill" onclick="printRecord(${i})" title="Print Receipt">🖨️ Print</button>`;
         }
@@ -1567,7 +1868,7 @@
                 <div class="card-actions">
                     <button class="act-btn" onclick="editRecord(${i})" title="Edit">✏️</button>
                     ${midBtns}
-                    <button class="act-btn" onclick="delMsg(${i})" style="color:#ff4b2b;" title="Delete">🗑️</button>
+                    <button class="act-btn" onclick="delMsg(${i})" style="color:var(--due-red);" title="Delete">🗑️</button>
                 </div>
             </div>
         `;
@@ -1590,26 +1891,33 @@
         }
     }
 
-    // --- EDIT RECORD BACK INTO UNIFIED CHAT BOX ---
+    // --- EDIT RECORD (INVOICE EDITS IN-PLACE ON PAGE; OTHERS LOAD IN CHAT BOX) ---
     function editRecord(i) {
         const cust = getValidCustomer();
         if (!cust) return;
         const item = chats[cust.id][i];
         if (!item || item.deleted) return;
 
+        if (item.kind === 'structured_invoice') {
+            startInPlaceInvoiceEdit(i);
+            return;
+        }
+
         editIndex = i;
+        activeTableMode = 'none';
+        document.getElementById('boxTableWrap').classList.remove('show');
         const inp = document.getElementById('chatInput');
+        inp.style.display = 'block';
 
         if (item.kind === 'bill') {
             inp.value = `#1 BILL\nDate: ${item.billDate}\nInvoice No: ${item.billNo}\nAmount: ${item.amount}\nMode: ${item.mode}`;
         } else if (item.kind === 'receipt') {
             inp.value = `#2 RECEIPT\nDate: ${item.time}\nAmount: ${item.amount}\nBy/To: ${item.person}`;
         } else if (item.kind === 'order_list') {
-            inp.value = `$ ORDER\nDate: ${item.time}\nMy List:\n${(item.lines || []).join('\n')}`;
-        } else if (item.kind === 'structured_invoice') {
-            const custLine = selectedCustType === 'General' ? `Customer: ${item.walkinName || ''}\n` : '';
-            const rowsTxt = (item.items || []).map(it => `${it.name} ${it.qty}@${it.price} = ${(it.qty * it.price).toFixed(0)}`).join('\n');
-            inp.value = `@ INVOICE\n${custLine}Item Qty Price Amount\n${rowsTxt}`;
+            activeTableMode = 'order';
+            boxTableRows = (item.lines || []).map(l => ({ text: l }));
+            renderBoxTable(true);
+            return;
         } else if (item.kind === 'calc_note') {
             inp.value = `= CALC\n${item.text}`;
         } else {
@@ -1632,7 +1940,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('mc_v22_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
         renderMessages();
     }
 
