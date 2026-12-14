@@ -58,34 +58,51 @@
             font-weight: 700;
         }
 
-        /* CLEAN 2-ROW TOP HEADER */
+        /* COMPACT TOP HEADER (MORE CHAT SPACE) */
         #top-locked { flex-shrink: 0; z-index: 2000; background: var(--header-bg); box-shadow: 0 3px 10px rgba(0,0,0,0.4); position: relative; }
         
         .hdr-top-row {
-            padding: 6px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 5px 10px 3px; display: flex; align-items: center; justify-content: space-between;
         }
-        .hdr-left-group, .hdr-right-group { display: flex; align-items: center; gap: 7px; }
+        .hdr-brand-lbl { font-size: 13px; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; }
+        .hdr-right-group { display: flex; align-items: center; gap: 6px; }
 
         .hdr-btn {
             background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #ffffff;
-            font-size: 14px; cursor: pointer; padding: 4px 9px; border-radius: 7px; line-height: 1.2;
+            font-size: 13px; cursor: pointer; padding: 3px 8px; border-radius: 6px; line-height: 1.2;
         }
         .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
+        /* UNIFIED SINGLE-LINE CONTROL + CUSTOMER ROW (NO WASTED GAP) */
+        .hdr-unified-row {
+            padding: 3px 8px 6px; display: flex; align-items: center; gap: 4px; position: relative;
+        }
         .new-btn {
             background: rgba(0,255,204,0.18); color: #00ffcc; border: 1px solid rgba(0,255,204,0.5);
-            padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer;
+            padding: 5px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+            white-space: nowrap; flex-shrink: 0;
         }
         [data-theme="light"] .new-btn { background: rgba(255,255,255,0.22); color: #fff; border-color: rgba(255,255,255,0.6); }
 
         .type-pill {
-            padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+            padding: 5px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
             border: 1px solid #38bdf8; background: rgba(56,189,248,0.18); color: #38bdf8;
+            white-space: nowrap; flex-shrink: 0;
         }
         .type-pill.dear { border-color: #00ffcc; background: rgba(0,255,204,0.18); color: #00ffcc; }
         .type-pill.agency { border-color: #ffb703; background: rgba(255,183,3,0.25); color: #ffb703; }
         [data-theme="light"] .type-pill { color: #fff; border-color: #fff; background: rgba(255,255,255,0.2); }
         [data-theme="light"] .type-pill.agency { background: #ffb703; color: #000; border-color: #ffb703; }
+
+        .hdr-input {
+            flex: 1; min-width: 0; padding: 5px 7px; border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+            color: #ffffff; font-size: 12px; font-weight: 700; outline: none;
+        }
+        .hdr-input.mob-inp { flex: 0.92; }
+        .hdr-input::placeholder { color: rgba(255,255,255,0.68); font-size: 11px; }
+        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.38); }
+        .hdr-input:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .bt-dot {
             display: inline-block; width: 7px; height: 7px; border-radius: 50%;
@@ -93,50 +110,23 @@
         }
         .bt-dot.on { background: #25d366; }
 
-        /* THREE DOTS MENU DROPDOWN WITH DEAR CUSTOMER & AGENCY BAKAYA SECTIONS */
+        /* CLEAN THREE DOTS MENU (ONLY TOOLS & SETTINGS) */
         #hdrMenuDropdown {
-            display: none; position: absolute; top: 42px; right: 10px;
+            display: none; position: absolute; top: 38px; right: 10px;
             background: var(--stats-bg); color: var(--text-main); border: 1.5px solid var(--text-accent);
-            border-radius: 12px; width: 265px; max-height: 78dvh; overflow-y: auto; z-index: 4500;
-            box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+            border-radius: 12px; min-width: 225px; z-index: 4500;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.6); overflow: hidden;
         }
         #hdrMenuDropdown.show { display: block; }
-        .menu-sec-hdr {
-            padding: 6px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.6px; background: rgba(128,128,128,0.15); color: var(--text-accent);
-            border-bottom: 1px solid var(--border-col);
-        }
-        .menu-party-list {
-            max-height: 125px; overflow-y: auto; border-bottom: 1px solid var(--border-col);
-        }
-        .menu-party-item {
-            padding: 7px 12px; border-bottom: 1px dashed var(--border-col); cursor: pointer;
-            display: flex; flex-direction: column; gap: 1px;
-        }
-        .menu-party-item:last-child { border-bottom: none; }
-        .menu-party-item:hover { background: rgba(0,168,132,0.15); }
-        .menu-party-name { font-size: 12.5px; font-weight: 800; color: var(--text-main); }
-        .menu-party-due { font-size: 11px; font-weight: 800; color: var(--due-red); }
-
         .menu-row {
-            padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+            padding: 11px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
             border-bottom: 1px solid var(--border-col); display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
         .menu-row:last-child { border-bottom: none; }
         .menu-row:hover { background: rgba(0,168,132,0.18); }
 
-        .hdr-input-row { padding: 4px 12px 7px; display: flex; gap: 8px; position: relative; }
-        .hdr-input {
-            flex: 1; min-width: 0; padding: 6px 9px; border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
-            color: #ffffff; font-size: 13px; font-weight: 700; outline: none;
-        }
-        .hdr-input::placeholder { color: rgba(255,255,255,0.7); }
-        .hdr-input:focus { border-color: #00ffcc; background: rgba(0,0,0,0.38); }
-        .hdr-input:disabled { opacity: 0.45; cursor: not-allowed; }
-
         #match-dropdown {
-            display: none; position: absolute; top: 38px; left: 12px; right: 12px;
+            display: none; position: absolute; top: 34px; left: 8px; right: 8px;
             background: var(--stats-bg); color: var(--text-main); border: 1px solid var(--border-col);
             border-radius: 8px; max-height: 180px; overflow-y: auto; z-index: 4000;
             box-shadow: 0 8px 20px rgba(0,0,0,0.45);
@@ -144,7 +134,7 @@
         .match-item { padding: 9px 11px; border-bottom: 1px solid var(--border-col); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
         .match-item:hover { background: rgba(0,168,132,0.18); }
 
-        /* COMPACT STATS BAR */
+        /* COMPACT LEDGER STATS BAR */
         .stats-bar { display: flex; justify-content: space-around; padding: 4px 6px; background: var(--stats-bg); border-bottom: 1px solid var(--border-col); }
         .stat-item { flex: 1; text-align: center; font-size: 10px; font-weight: 800; color: var(--text-muted); border-right: 1px solid var(--border-col); line-height: 1.15; }
         .stat-item:last-child { border-right: none; }
@@ -248,7 +238,7 @@
         }
         [data-theme="light"] .op-pill { border-color: #075e54; background: rgba(7,94,84,0.1); }
 
-        /* UNIFIED CHAT BOX (SUPPORTS BOTH TEXT & TRANSPARENT TABLE INSIDE) */
+        /* UNIFIED CHAT BOX */
         footer {
             flex-shrink: 0; background: var(--stats-bg); padding: 5px 8px 7px;
             z-index: 2000;
@@ -273,7 +263,7 @@
         }
         #chatInput.expanded-template { min-height: 112px; }
 
-        /* TRANSPARENT BORDER TABLE INSIDE CHAT BOX (@ INVOICE & $ ORDER) */
+        /* TRANSPARENT BORDER TABLE INSIDE CHAT BOX */
         #boxTableWrap {
             display: none; flex-direction: column; width: 100%; gap: 4px;
         }
@@ -294,7 +284,7 @@
             max-height: 132px; overflow-y: auto; width: 100%;
         }
         .transparent-grid {
-            width: 100%; border-collapse: collapse; font-size: 12.5px;
+            width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed;
         }
         .transparent-grid th {
             text-align: left; font-size: 10px; font-weight: 800; color: var(--text-muted);
@@ -311,11 +301,11 @@
         .tg-cell-inp.num { text-align: right; }
         .tg-amt-cell {
             padding: 4px 5px !important; text-align: right; font-weight: 800;
-            color: var(--num-color); font-size: 12.5px; white-space: nowrap;
+            color: var(--num-color); font-size: 12.5px; white-space: nowrap; overflow: hidden;
         }
         .tg-del-btn {
             background: transparent; border: none; color: var(--due-red);
-            font-weight: 900; font-size: 13px; padding: 3px 6px; cursor: pointer;
+            font-weight: 900; font-size: 13px; padding: 3px 4px; cursor: pointer; width: 100%;
         }
 
         .box-tbl-footer {
@@ -342,11 +332,17 @@
         }
         .inside-reset-btn.show { display: inline-block; }
 
-        /* SIDEBAR */
+        /* SIDEBAR WITH SEPARATE DEAR CUSTOMER & AGENCY BAKAYA SECTIONS */
         #sidebar { position: fixed; left: -100%; top: 0; width: 85%; max-width: 340px; height: 100%; background: var(--header-bg); z-index: 5000; transition: 0.3s; color: white; display: flex; flex-direction: column; }
         #sidebar.open { left: 0; }
-        .sb-item { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .sb-sec-title {
+            padding: 6px 14px; font-size: 10.5px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.5px; background: rgba(0,0,0,0.28); color: #00ffcc;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .sb-item { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .sb-info { flex: 1; cursor: pointer; min-width: 0; }
+        .sb-due-red { color: #ff5c5c; font-size: 11.5px; font-weight: 900; display: block; margin-top: 2px; }
         .sb-del-btn {
             background: rgba(255,75,43,0.18); color: #ff6b6b; border: 1px solid rgba(255,75,43,0.4);
             padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; flex-shrink: 0;
@@ -390,25 +386,24 @@
 </head>
 <body>
 
-<!-- SIDEBAR SAVED CUSTOMERS -->
+<!-- SIDEBAR SAVED CUSTOMERS (DEAR CUSTOMER & AGENCY SECTIONS WITH RED BAKAYA) -->
 <div id="sidebar">
-    <div style="padding:15px; border-bottom:1px solid rgba(255,255,255,0.15); display:flex; justify-content:space-between; align-items:center;">
+    <div style="padding:14px; border-bottom:1px solid rgba(255,255,255,0.15); display:flex; justify-content:space-between; align-items:center;">
         <b>Saved Khatas</b>
         <span onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;">&times;</span>
     </div>
-    <div style="padding:10px;">
+    <div style="padding:9px;">
         <input type="text" id="sbSearch" autocomplete="off" data-lpignore="true" oninput="renderSidebarList()" placeholder="Search name or mobile..." style="width:100%; padding:8px 10px; border-radius:8px; border:none; outline:none;">
     </div>
     <div id="customerList" style="flex:1; overflow-y:auto;"></div>
 </div>
 
-<!-- CLEAN 2-ROW TOP HEADER -->
+<!-- COMPACT TOP HEADER -->
 <div id="top-locked">
     <div class="hdr-top-row">
-        <div class="hdr-left-group">
+        <div style="display:flex; align-items:center; gap:7px;">
             <button class="hdr-btn" onclick="toggleSidebar()" title="Saved Khatas">☰</button>
-            <button class="new-btn" onclick="startNewCustomer()" title="New / Reset">+ New</button>
-            <button id="custTypeBtn" class="type-pill" onclick="cycleCustomerType()">General</button>
+            <span class="hdr-brand-lbl">Market Chatapp</span>
         </div>
         <div class="hdr-right-group">
             <button id="undoBtn" class="hdr-btn" onclick="performUndo()" title="Undo" disabled>↩️</button>
@@ -416,15 +411,8 @@
         </div>
     </div>
 
-    <!-- THREE DOTS MENU WITH SEPARATE DEAR CUSTOMER & AGENCY BAKAYA SECTIONS -->
+    <!-- CLEAN THREE DOTS MENU -->
     <div id="hdrMenuDropdown">
-        <div class="menu-sec-hdr">Dear Customers (Bakaya)</div>
-        <div id="menuDearList" class="menu-party-list"></div>
-
-        <div class="menu-sec-hdr">Agency / Party (Bakaya)</div>
-        <div id="menuAgencyList" class="menu-party-list"></div>
-
-        <div class="menu-sec-hdr">Settings & Tools</div>
         <div class="menu-row" onclick="closeHdrMenu(); openShopModal();">
             <span>🏪 Shop Name & Address</span><span>❯</span>
         </div>
@@ -445,11 +433,15 @@
         </div>
     </div>
 
-    <div class="hdr-input-row">
-        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Walk-in General (Optional)" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
-        <input type="text" id="custMobile" class="hdr-input" maxlength="10" placeholder="No Mobile Needed" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
+    <!-- SINGLE-LINE +NEW | TYPE | NAME | MOBILE ROW (NO WASTED GAP) -->
+    <div class="hdr-unified-row">
+        <button class="new-btn" onclick="startNewCustomer()" title="New / Reset">+New</button>
+        <button id="custTypeBtn" class="type-pill" onclick="cycleCustomerType()">General</button>
+        <input type="text" id="custName" class="hdr-input" maxlength="25" placeholder="Walk-in" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+        <input type="text" id="custMobile" class="hdr-input mob-inp" maxlength="10" placeholder="Mobile" oninput="onCustomerInput()" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true">
         <div id="match-dropdown"></div>
     </div>
+
     <div class="stats-bar">
         <div class="stat-item"><span id="lblBill">TOTAL BILL</span><b id="sumBill" style="color:var(--due-red);">0.00</b></div>
         <div class="stat-item"><span id="lblJama">TOTAL JAMA</span><b id="sumJama" style="color:var(--num-color);">0.00</b></div>
@@ -463,7 +455,7 @@
     <div id="chat-container"></div>
 </div>
 
-<!-- SLIM COMMAND + OPERATOR PILL STRIP (@, *, / REMOVED; ONLY + AND - KEPT) -->
+<!-- SLIM COMMAND + OPERATOR PILL STRIP (HIDDEN DURING IN-PLACE CARD EDIT) -->
 <div class="quick-pill-strip" id="quickPillStrip">
     <button type="button" class="cmd-pill p-inv" onpointerdown="event.preventDefault()" onclick="activateBoxTable('invoice')">@ Invoice</button>
     <button type="button" class="cmd-pill p-ord" onpointerdown="event.preventDefault()" onclick="activateBoxTable('order')">$ Order</button>
@@ -475,12 +467,11 @@
     <button type="button" class="op-pill" onpointerdown="event.preventDefault()" onclick="insertOperator('-')">-</button>
 </div>
 
-<!-- SINGLE WIDE CHAT BOX (SUPPORTS BOTH TEXT & TRANSPARENT TABLE INSIDE) -->
-<footer>
+<!-- SINGLE WIDE CHAT BOX (HIDDEN DURING IN-PLACE CARD EDIT) -->
+<footer id="mainFooter">
     <form autocomplete="off" onsubmit="return false;" style="width:100%;">
         <div id="jaduCapsule" class="jadu-capsule">
             <div class="box-main-area">
-                <!-- Standard / Template Textarea -->
                 <textarea id="chatInput" rows="1" placeholder="Type note, +Jama, -Bill, or tap @, $, #1, #2..." oninput="onChatBoxInput()" onkeydown="handleChatBoxEnter(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"></textarea>
 
                 <!-- Transparent Border Table Inside Same Chat Box (@ Invoice & $ Order) -->
@@ -568,15 +559,14 @@
 
 <script>
     const GENERAL_ID = 'C_GENERAL_WALKIN';
-    let customers = JSON.parse(localStorage.getItem('mc_v23_cust')) || [];
-    let chats = JSON.parse(localStorage.getItem('mc_v23_chats')) || {};
+    let customers = JSON.parse(localStorage.getItem('mc_v24_cust')) || [];
+    let chats = JSON.parse(localStorage.getItem('mc_v24_chats')) || {};
     let activeID = GENERAL_ID;
     let selectedCustType = 'General'; // 'General' | 'Dear Customer' | 'Agency/Party'
     let editIndex = null;
-    let inlineEditCardIndex = null; // For direct in-place invoice card editing
+    let inlineEditCardIndex = null;
     let hideNotesAndOrders = false;
 
-    // Active Transparent Box Table State ('none' | 'invoice' | 'order')
     let activeTableMode = 'none';
     let boxTableRows = [];
 
@@ -584,7 +574,17 @@
     let btDevice = null;
     let btCharacteristic = null;
 
-    // --- BAKAYA (DUE BALANCE) CALCULATOR FOR ANY CUSTOMER ---
+    // --- FOCUS AT END OF TEXT HELPER (text|) ---
+    function focusAtEnd(el) {
+        if (!el) return;
+        el.focus();
+        const len = (el.value || '').length;
+        try {
+            el.setSelectionRange(len, len);
+        } catch (e) {}
+    }
+
+    // --- BAKAYA (DUE BALANCE) CALCULATOR ---
     function getCustomerBakaya(custId) {
         const list = chats[custId] || [];
         let bill = 0, jama = 0;
@@ -595,7 +595,6 @@
             else if (m.kind === 'bill') { bill += a; if (m.mode === 'Cash') jama += a; }
             else if (m.kind === 'quick_minus' || m.kind === 'structured_invoice') bill += a;
         });
-        // Positive Bakaya = Due amount remaining
         return Math.max(0, bill - jama);
     }
 
@@ -625,46 +624,14 @@
         alert("Shop details saved!");
     }
 
-    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v23_paper') || '58mm';
+    document.getElementById('paperSizeSelect').value = localStorage.getItem('mc_v24_paper') || '58mm';
     function savePaperPreference() {
-        localStorage.setItem('mc_v23_paper', document.getElementById('paperSizeSelect').value);
+        localStorage.setItem('mc_v24_paper', document.getElementById('paperSizeSelect').value);
     }
 
-    // --- THREE DOTS MENU WITH DEAR CUSTOMER & AGENCY BAKAYA SECTIONS ---
-    function renderThreeDotsPartySections() {
-        const dearList = customers.filter(c => (c.type || 'Dear Customer') === 'Dear Customer');
-        const agencyList = customers.filter(c => c.type === 'Agency/Party');
-
-        const dearEl = document.getElementById('menuDearList');
-        const agencyEl = document.getElementById('menuAgencyList');
-
-        dearEl.innerHTML = dearList.length > 0 ? dearList.map(c => {
-            const due = getCustomerBakaya(c.id);
-            return `
-                <div class="menu-party-item" onclick="closeHdrMenu(); selectCustomer('${c.id}')">
-                    <span class="menu-party-name">${escapeHTML(c.name)}</span>
-                    <span class="menu-party-due">Bakaya: ₹${due.toFixed(2)}</span>
-                </div>
-            `;
-        }).join('') : `<div style="padding:7px 12px; font-size:11px; color:var(--text-muted);">No Dear Customer saved</div>`;
-
-        agencyEl.innerHTML = agencyList.length > 0 ? agencyList.map(c => {
-            const due = getCustomerBakaya(c.id);
-            return `
-                <div class="menu-party-item" onclick="closeHdrMenu(); selectCustomer('${c.id}')">
-                    <span class="menu-party-name">${escapeHTML(c.name)}</span>
-                    <span class="menu-party-due">Bakaya: ₹${due.toFixed(2)}</span>
-                </div>
-            `;
-        }).join('') : `<div style="padding:7px 12px; font-size:11px; color:var(--text-muted);">No Agency / Party saved</div>`;
-    }
-
+    // --- THREE DOTS MENU ---
     function toggleHdrMenu() {
-        const dd = document.getElementById('hdrMenuDropdown');
-        if (!dd.classList.contains('show')) {
-            renderThreeDotsPartySections();
-        }
-        dd.classList.toggle('show');
+        document.getElementById('hdrMenuDropdown').classList.toggle('show');
     }
     function closeHdrMenu() {
         document.getElementById('hdrMenuDropdown').classList.remove('show');
@@ -675,6 +642,13 @@
         hideNotesAndOrders = !hideNotesAndOrders;
         document.getElementById('hideNotesState').innerText = hideNotesAndOrders ? 'Hidden' : 'Shown';
         renderMessages();
+    }
+
+    // --- BOTTOM BAR VISIBILITY DURING IN-PLACE CARD EDIT ---
+    function syncBottomBarVisibility() {
+        const isEditingCard = (inlineEditCardIndex !== null);
+        document.getElementById('quickPillStrip').style.display = isEditingCard ? 'none' : 'flex';
+        document.getElementById('mainFooter').style.display = isEditingCard ? 'none' : 'block';
     }
 
     // --- LAST SESSION AUTO-SAVE & RESTORE ---
@@ -690,11 +664,11 @@
             boxWalkinName: document.getElementById('boxWalkinName').value,
             theme: document.body.getAttribute('data-theme') || 'dark'
         };
-        localStorage.setItem('mc_v23_session', JSON.stringify(session));
+        localStorage.setItem('mc_v24_session', JSON.stringify(session));
     }
 
     function restoreLastSession() {
-        const raw = localStorage.getItem('mc_v23_session');
+        const raw = localStorage.getItem('mc_v24_session');
         if (!raw) {
             updateTypeUI();
             renderMessages();
@@ -735,7 +709,26 @@
         return clean;
     }
 
-    // --- TRANSPARENT BORDER TABLE INSIDE CHAT BOX (@ INVOICE & $ ORDER) ---
+    // --- ZERO-BLINK INCREMENTAL TRANSPARENT TABLE INSIDE CHAT BOX ---
+    function buildInvoiceRowHTML(idx, r) {
+        const amt = (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0);
+        return `<tr id="btTr_${idx}">
+            <td><input type="text" id="btName_${idx}" class="tg-cell-inp" value="${escapeHTML(r.name)}" placeholder="Item" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'name', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'name')"></td>
+            <td><input type="text" id="btQty_${idx}" class="tg-cell-inp num" value="${r.qty}" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'qty', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'qty')"></td>
+            <td><input type="text" id="btPrice_${idx}" class="tg-cell-inp num" value="${r.price}" placeholder="0" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'price', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'price')"></td>
+            <td id="btAmt_${idx}" class="tg-amt-cell">${amt.toFixed(0)}</td>
+            <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
+        </tr>`;
+    }
+
+    function buildOrderRowHTML(idx, r) {
+        return `<tr id="btTr_${idx}">
+            <td style="padding:4px 5px; font-size:11px; color:var(--text-muted);">${idx + 1}</td>
+            <td><input type="text" id="btOrd_${idx}" class="tg-cell-inp" value="${escapeHTML(r.text)}" placeholder="Ex: Sugar 2kg" autocomplete="off" data-lpignore="true" oninput="boxTableRows[${idx}].text = this.value; saveDraftSession();" onkeydown="handleBoxTblKey(event, ${idx}, 'ord')"></td>
+            <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
+        </tr>`;
+    }
+
     function activateBoxTable(mode) {
         const cust = getValidCustomer();
         if (!cust) return;
@@ -746,10 +739,8 @@
         document.getElementById('boxWalkinName').value = '';
 
         if (mode === 'invoice') {
-            // Single demo sample row with default Qty = 1
             boxTableRows = [{ name: 'Biscuit', qty: 1, price: 10 }];
         } else {
-            // Single demo sample row for Order
             boxTableRows = [{ text: 'Milk 1lt' }];
         }
 
@@ -768,13 +759,30 @@
         saveDraftSession();
     }
 
+    // Incremental row append: NEVER rebuilds existing rows -> Zero keypad blink or table shake!
     function appendBoxTableRow(focusNew = true) {
+        const body = document.getElementById('boxTblBody');
+        const newIdx = boxTableRows.length;
+
         if (activeTableMode === 'invoice') {
-            boxTableRows.push({ name: '', qty: 1, price: '' });
+            const rowObj = { name: '', qty: 1, price: '' };
+            boxTableRows.push(rowObj);
+            body.insertAdjacentHTML('beforeend', buildInvoiceRowHTML(newIdx, rowObj));
+            const scrollBox = document.getElementById('boxTblScroll');
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+            if (focusNew) {
+                focusAtEnd(document.getElementById(`btName_${newIdx}`));
+            }
         } else if (activeTableMode === 'order') {
-            boxTableRows.push({ text: '' });
+            const rowObj = { text: '' };
+            boxTableRows.push(rowObj);
+            body.insertAdjacentHTML('beforeend', buildOrderRowHTML(newIdx, rowObj));
+            const scrollBox = document.getElementById('boxTblScroll');
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+            if (focusNew) {
+                focusAtEnd(document.getElementById(`btOrd_${newIdx}`));
+            }
         }
-        renderBoxTable(focusNew);
         saveDraftSession();
     }
 
@@ -823,22 +831,19 @@
             e.preventDefault();
             if (activeTableMode === 'invoice') {
                 if (col === 'name') {
-                    const priceInp = document.getElementById(`btPrice_${idx}`);
-                    if (priceInp) priceInp.focus();
+                    focusAtEnd(document.getElementById(`btPrice_${idx}`));
                 } else if (col === 'price' || col === 'qty') {
                     if (idx === boxTableRows.length - 1) {
                         appendBoxTableRow(true);
                     } else {
-                        const nextNm = document.getElementById(`btName_${idx + 1}`);
-                        if (nextNm) nextNm.focus();
+                        focusAtEnd(document.getElementById(`btName_${idx + 1}`));
                     }
                 }
             } else if (activeTableMode === 'order') {
                 if (idx === boxTableRows.length - 1) {
                     appendBoxTableRow(true);
                 } else {
-                    const nextOrd = document.getElementById(`btOrd_${idx + 1}`);
-                    if (nextOrd) nextOrd.focus();
+                    focusAtEnd(document.getElementById(`btOrd_${idx + 1}`));
                 }
             }
         }
@@ -874,23 +879,13 @@
                 <th style="width:16%; text-align:right;">Amt</th>
                 <th style="width:6%;"></th>
             </tr>`;
-            body.innerHTML = boxTableRows.map((r, idx) => {
-                const amt = (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0);
-                return `<tr>
-                    <td><input type="text" id="btName_${idx}" class="tg-cell-inp" value="${escapeHTML(r.name)}" placeholder="Item" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'name', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'name')"></td>
-                    <td><input type="text" id="btQty_${idx}" class="tg-cell-inp num" value="${r.qty}" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'qty', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'qty')"></td>
-                    <td><input type="text" id="btPrice_${idx}" class="tg-cell-inp num" value="${r.price}" placeholder="0" autocomplete="off" data-lpignore="true" oninput="onBoxInvoiceCellInput(${idx}, 'price', this)" onkeydown="handleBoxTblKey(event, ${idx}, 'price')"></td>
-                    <td id="btAmt_${idx}" class="tg-amt-cell">${amt.toFixed(0)}</td>
-                    <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
-                </tr>`;
-            }).join('');
+            body.innerHTML = boxTableRows.map((r, idx) => buildInvoiceRowHTML(idx, r)).join('');
             updateBoxTableTotal();
 
             const scrollBox = document.getElementById('boxTblScroll');
             scrollBox.scrollTop = scrollBox.scrollHeight;
             if (focusLast && boxTableRows.length > 0) {
-                const lastInp = document.getElementById(`btName_${boxTableRows.length - 1}`);
-                if (lastInp) lastInp.focus();
+                focusAtEnd(document.getElementById(`btName_${boxTableRows.length - 1}`));
             }
         } else {
             titleEl.innerText = '📋 $ ORDER LIST';
@@ -901,17 +896,12 @@
                 <th style="width:80%;">Item & Quantity</th>
                 <th style="width:8%;"></th>
             </tr>`;
-            body.innerHTML = boxTableRows.map((r, idx) => `<tr>
-                <td style="padding:4px 5px; font-size:11px; color:var(--text-muted);">${idx + 1}</td>
-                <td><input type="text" id="btOrd_${idx}" class="tg-cell-inp" value="${escapeHTML(r.text)}" placeholder="Ex: Sugar 2kg" autocomplete="off" data-lpignore="true" oninput="boxTableRows[${idx}].text = this.value; saveDraftSession();" onkeydown="handleBoxTblKey(event, ${idx}, 'ord')"></td>
-                <td style="text-align:center;"><button type="button" class="tg-del-btn" onpointerdown="event.preventDefault()" onclick="removeBoxTableRow(${idx})">&times;</button></td>
-            </tr>`).join('');
+            body.innerHTML = boxTableRows.map((r, idx) => buildOrderRowHTML(idx, r)).join('');
 
             const scrollBox = document.getElementById('boxTblScroll');
             scrollBox.scrollTop = scrollBox.scrollHeight;
             if (focusLast && boxTableRows.length > 0) {
-                const lastOrd = document.getElementById(`btOrd_${boxTableRows.length - 1}`);
-                if (lastOrd) lastOrd.focus();
+                focusAtEnd(document.getElementById(`btOrd_${boxTableRows.length - 1}`));
             }
         }
     }
@@ -969,8 +959,7 @@
             inp.setSelectionRange(pos, pos);
         } else if (type === '=') {
             inp.value = `= CALC\n`;
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
+            focusAtEnd(inp);
         }
 
         syncBoxExpansion();
@@ -1073,7 +1062,7 @@
         }
     }
 
-    // --- SUBMIT UNIFIED CHAT BOX (TABLE MODE OR TEXT MODE) ---
+    // --- SUBMIT UNIFIED CHAT BOX ---
     function processUnifiedBox() {
         const cust = getValidCustomer();
         if (!cust) return;
@@ -1082,7 +1071,6 @@
         const timeStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (!chats[cust.id]) chats[cust.id] = [];
 
-        // A) TRANSPARENT TABLE SUBMIT (@ INVOICE OR $ ORDER)
         if (activeTableMode === 'invoice') {
             const validItems = boxTableRows
                 .map(r => ({
@@ -1117,7 +1105,7 @@
                 edited: false
             };
             chats[cust.id].push(invRec);
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
@@ -1139,18 +1127,16 @@
                 edited: false
             };
             chats[cust.id].push(ordRec);
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // B) TEXT / TEMPLATE SUBMIT
         const inp = document.getElementById('chatInput');
         const rawText = inp.value.trim();
         if (!rawText) return;
 
-        // 1) #1 BILL TEMPLATE
         if (/^#1 BILL/i.test(rawText)) {
             const dateM = rawText.match(/Date:\s*(.+)/i);
             const invM = rawText.match(/Invoice No:\s*(.+)/i);
@@ -1175,13 +1161,12 @@
             if (editIndex !== null) chats[cust.id][editIndex] = rec;
             else chats[cust.id].push(rec);
 
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // 2) #2 RECEIPT TEMPLATE
         if (/^#2 RECEIPT/i.test(rawText)) {
             const dateM = rawText.match(/Date:\s*(.+)/i);
             const amtM = rawText.match(/Amount:\s*([0-9.]+)/i);
@@ -1203,13 +1188,12 @@
             if (editIndex !== null) chats[cust.id][editIndex] = rec;
             else chats[cust.id].push(rec);
 
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // 3) = CALC TEMPLATE
         if (/^= CALC/i.test(rawText)) {
             const exprLines = rawText.split('\n').slice(1).map(l => l.trim()).filter(Boolean);
             if (exprLines.length === 0) return alert("Calculation likhein (Ex: 45+35+20)");
@@ -1232,13 +1216,12 @@
             if (editIndex !== null) chats[cust.id][editIndex] = calcRec;
             else chats[cust.id].push(calcRec);
 
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
             resetChatBox();
             renderMessages();
             return;
         }
 
-        // 4) QUICK '+' (JAMA) OR '-' (BILL) OR NORMAL NOTE
         pushUndoState();
         let kind = 'note';
         let amount = 0;
@@ -1267,14 +1250,15 @@
         if (editIndex !== null) chats[cust.id][editIndex] = noteRec;
         else chats[cust.id].push(noteRec);
 
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
         resetChatBox();
         renderMessages();
     }
 
-    // --- DIRECT IN-PLACE INVOICE CARD EDITING (NO POPUP!) ---
+    // --- DIRECT IN-PLACE INVOICE CARD EDITING (HIDES BOTTOM BAR WHILE EDITING) ---
     function startInPlaceInvoiceEdit(msgIdx) {
         inlineEditCardIndex = msgIdx;
+        syncBottomBarVisibility();
         renderMessages();
     }
 
@@ -1286,9 +1270,10 @@
             m.items = (m.items || []).filter(it => String(it.name || '').trim().length > 0);
             if (m.items.length === 0) m.items = [{ name: 'Item', qty: 1, price: 0 }];
             recalcStoredInvoice(m);
-            localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+            localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
         }
         inlineEditCardIndex = null;
+        syncBottomBarVisibility();
         renderMessages();
     }
 
@@ -1316,7 +1301,7 @@
         }
 
         recalcStoredInvoice(m);
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
 
         const rowAmtEl = document.getElementById(`cRowAmt_${msgIdx}_${itemIdx}`);
         if (rowAmtEl && m.items[itemIdx]) {
@@ -1332,7 +1317,7 @@
         const m = chats[activeID][msgIdx];
         m.items.push({ name: '', qty: 1, price: 0 });
         recalcStoredInvoice(m);
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -1350,7 +1335,7 @@
         pushUndoState();
         m.items.splice(itemIdx, 1);
         recalcStoredInvoice(m);
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -1400,10 +1385,11 @@
         const prev = undoStack.pop();
         customers = JSON.parse(prev.customers);
         chats = JSON.parse(prev.chats);
-        localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
 
         inlineEditCardIndex = null;
+        syncBottomBarVisibility();
         selectedCustType = prev.selectedCustType || 'General';
         updateTypeUI();
 
@@ -1430,6 +1416,7 @@
         activeID = null;
         editIndex = null;
         inlineEditCardIndex = null;
+        syncBottomBarVisibility();
         document.getElementById('custName').value = '';
         document.getElementById('custMobile').value = '';
         document.getElementById('match-dropdown').style.display = 'none';
@@ -1460,8 +1447,8 @@
             activeID = GENERAL_ID;
             nameInp.disabled = true;
             mobInp.disabled = true;
-            nameInp.placeholder = 'General Walk-in Mode';
-            mobInp.placeholder = 'No Mobile Required';
+            nameInp.placeholder = 'Walk-in';
+            mobInp.placeholder = 'No Mob';
             document.getElementById('lblBill').innerText = 'TOTAL BILL';
             document.getElementById('lblJama').innerText = 'TOTAL JAMA';
             document.getElementById('lblNet').innerText = 'NET CREDIT';
@@ -1469,8 +1456,8 @@
             btn.classList.add('dear');
             nameInp.disabled = false;
             mobInp.disabled = false;
-            nameInp.placeholder = 'Customer Name *';
-            mobInp.placeholder = '10-Digit Mobile *';
+            nameInp.placeholder = 'Name *';
+            mobInp.placeholder = 'Mobile *';
             document.getElementById('lblBill').innerText = 'TOTAL BILL';
             document.getElementById('lblJama').innerText = 'TOTAL JAMA';
             document.getElementById('lblNet').innerText = 'NET CREDIT';
@@ -1478,8 +1465,8 @@
             btn.classList.add('agency');
             nameInp.disabled = false;
             mobInp.disabled = false;
-            nameInp.placeholder = 'Agency / Party Name *';
-            mobInp.placeholder = '10-Digit Mobile *';
+            nameInp.placeholder = 'Agency *';
+            mobInp.placeholder = 'Mobile *';
             document.getElementById('lblBill').innerText = 'AGENCY BILL';
             document.getElementById('lblJama').innerText = 'PAID TO AGENCY';
             document.getElementById('lblNet').innerText = 'AGENCY BAL';
@@ -1488,6 +1475,7 @@
 
     function startNewCustomer() {
         inlineEditCardIndex = null;
+        syncBottomBarVisibility();
         resetChatBox();
         document.getElementById('match-dropdown').style.display = 'none';
 
@@ -1520,7 +1508,7 @@
         mobEl.value = mobile;
 
         if (name.length < 2 || mobile.length !== 10) {
-            alert(`Pehle ${selectedCustType} ka Name (min 2 letters) aur 10-digit Mobile Number dalein (ya upar 'General' mode chunein)!`);
+            alert(`Pehle ${selectedCustType} ka Name (min 2 letters) aur 10-digit Mobile Number dalein (ya 'General' mode chunein)!`);
             return null;
         }
 
@@ -1529,10 +1517,10 @@
         if (!cust) {
             cust = { id: scopedId, name: name, mobile: mobile, type: selectedCustType };
             customers.push(cust);
-            localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v24_cust', JSON.stringify(customers));
         } else if (cust.name !== name) {
             cust.name = name;
-            localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
+            localStorage.setItem('mc_v24_cust', JSON.stringify(customers));
         }
         activeID = cust.id;
         return cust;
@@ -1592,6 +1580,7 @@
 
     function selectCustomer(id) {
         inlineEditCardIndex = null;
+        syncBottomBarVisibility();
         if (id === GENERAL_ID) {
             selectedCustType = 'General';
             activeID = GENERAL_ID;
@@ -1617,7 +1606,7 @@
         saveDraftSession();
     }
 
-    // --- SIDEBAR & INDIVIDUAL DELETE ---
+    // --- SIDEBAR WITH SEPARATE DEAR CUSTOMER & AGENCY SECTIONS + RED BAKAYA ---
     function toggleSidebar() {
         renderSidebarList();
         document.getElementById('sidebar').classList.toggle('open');
@@ -1626,6 +1615,10 @@
     function renderSidebarList() {
         const q = (document.getElementById('sbSearch').value || '').toLowerCase();
         const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.mobile.includes(q));
+
+        const dearList = filtered.filter(c => (c.type || 'Dear Customer') === 'Dear Customer');
+        const agencyList = filtered.filter(c => c.type === 'Agency/Party');
+
         const genItem = `
             <div class="sb-item" style="background:rgba(56,189,248,0.12);">
                 <div class="sb-info" onclick="selectCustomer('${GENERAL_ID}')">
@@ -1634,18 +1627,27 @@
                 </div>
             </div>
         `;
-        document.getElementById('customerList').innerHTML = genItem + (filtered.map(c => {
+
+        const buildItemHTML = (c) => {
             const due = getCustomerBakaya(c.id);
             return `
                 <div class="sb-item">
                     <div class="sb-info" onclick="selectCustomer('${c.id}')">
-                        <b>${escapeHTML(c.name)}</b> <span style="font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,0.15);">${c.type || 'Dear Customer'}</span>
-                        <br><small style="opacity:0.8;">${c.mobile}</small> · <small style="color:#ff6b6b; font-weight:800;">Bakaya: ₹${due.toFixed(0)}</small>
+                        <b>${escapeHTML(c.name)}</b> <small style="opacity:0.8;">(${c.mobile})</small>
+                        <span class="sb-due-red">Bakaya: ₹${due.toFixed(2)}</span>
                     </div>
                     <button class="sb-del-btn" onclick="deleteSavedCustomer('${c.id}')" title="Delete Khata">🗑️</button>
                 </div>
             `;
-        }).join('') || '<div style="padding:15px; opacity:0.6;">No saved customer yet</div>');
+        };
+
+        const dearHTML = `<div class="sb-sec-title">Dear Customers (${dearList.length})</div>` +
+            (dearList.length ? dearList.map(buildItemHTML).join('') : `<div style="padding:10px 14px; font-size:12px; opacity:0.6;">No Dear Customer saved</div>`);
+
+        const agencyHTML = `<div class="sb-sec-title">Agency / Party (${agencyList.length})</div>` +
+            (agencyList.length ? agencyList.map(buildItemHTML).join('') : `<div style="padding:10px 14px; font-size:12px; opacity:0.6;">No Agency / Party saved</div>`);
+
+        document.getElementById('customerList').innerHTML = genItem + dearHTML + agencyHTML;
     }
 
     function deleteSavedCustomer(id) {
@@ -1657,8 +1659,8 @@
         pushUndoState();
         customers = customers.filter(x => x.id !== id);
         delete chats[id];
-        localStorage.setItem('mc_v23_cust', JSON.stringify(customers));
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_cust', JSON.stringify(customers));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
 
         if (activeID === id) {
             activeID = null;
@@ -1763,7 +1765,6 @@
                     const isInPlaceEditing = (!m.deleted && inlineEditCardIndex === i);
 
                     if (isInPlaceEditing) {
-                        // DIRECT IN-PAGE EDITABLE INVOICE CARD (NO POPUP!)
                         const editRowsHTML = (m.items || []).map((it, idx) => `
                             <tr>
                                 <td><input type="text" class="card-inline-inp" value="${escapeHTML(it.name)}" oninput="onCardCellEdit(${i}, ${idx}, 'name', this)"></td>
@@ -1891,7 +1892,7 @@
         }
     }
 
-    // --- EDIT RECORD (INVOICE EDITS IN-PLACE ON PAGE; OTHERS LOAD IN CHAT BOX) ---
+    // --- EDIT RECORD ---
     function editRecord(i) {
         const cust = getValidCustomer();
         if (!cust) return;
@@ -1925,8 +1926,7 @@
         }
 
         syncBoxExpansion();
-        inp.focus();
-        inp.setSelectionRange(inp.value.length, inp.value.length);
+        focusAtEnd(inp);
     }
 
     function delMsg(i) {
@@ -1940,7 +1940,7 @@
 
         pushUndoState();
         chats[cust.id][i].deleted = true;
-        localStorage.setItem('mc_v23_chats', JSON.stringify(chats));
+        localStorage.setItem('mc_v24_chats', JSON.stringify(chats));
         renderMessages();
     }
 
@@ -2324,7 +2324,7 @@
     }
 
     document.addEventListener('pointerdown', e => {
-        if (!e.target.closest('.hdr-input-row')) {
+        if (!e.target.closest('.hdr-unified-row')) {
             document.getElementById('match-dropdown').style.display = 'none';
         }
         if (!e.target.closest('#threeDotsBtn') && !e.target.closest('#hdrMenuDropdown')) {
